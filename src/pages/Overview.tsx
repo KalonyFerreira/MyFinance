@@ -1,0 +1,52 @@
+import { useNavigate } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { useFinance } from "../lib/finance-context";
+import { empty } from "../components/ui/Empty";
+import { TxRow } from "../components/TxRow";
+import { CATS } from "../lib/constants";
+import { brl } from "../lib/format";
+import { Money } from "../components/ui/Money";
+import { Tilt } from "../components/ui/Tilt";
+import { Donut } from "../components/ui/Donut";
+
+export default function Overview() {
+  const nav = useNavigate();
+  const { list, income, expense, byCat } = useFinance();
+  const donutData = Object.entries(byCat);
+  return (
+                <>
+                  <section className="mb-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Tilt className="card bg-gradient-to-br from-white/10 to-white/[0.03] p-5">
+                      <p className="text-sm text-[var(--muted)]">Saldo do mês</p>
+                      <p className="mt-2 text-3xl font-semibold"><Money value={income - expense} /></p>
+                      <p className="mt-2 text-xs text-[var(--muted)]">{income ? `Você gastou ${Math.round((expense / income) * 100)}% das receitas` : "Sem receitas neste mês"}</p>
+                    </Tilt>
+                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Receitas</p><p className="mt-2 text-3xl font-semibold text-[var(--pos)]"><Money value={income} /></p></div>
+                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Despesas</p><p className="mt-2 text-3xl font-semibold text-[var(--neg)]"><Money value={expense} /></p></div>
+                  </section>
+                  <section className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                    <div className="card lg:col-span-2 flex flex-col items-center p-5">
+                      <p className="mb-4 self-start text-sm text-[var(--muted)]">Despesas por categoria</p>
+                      {donutData.length ? (
+                        <>
+                          <div className="relative h-44 w-44">
+                            <Donut data={donutData} />
+                            <div className="absolute inset-0 grid place-items-center text-center"><div><p className="text-xs text-[var(--muted)]">Total</p><p className="text-sm font-semibold"><Money value={expense} /></p></div></div>
+                          </div>
+                          <ul className="mt-5 w-full space-y-2 text-sm">
+                            {donutData.map(([c, v]) => (
+                              <li key={c} className="flex items-center justify-between"><span className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[c] }} />{c}</span><span className="text-[var(--muted)]">{brl(v)}</span></li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : empty("Sem despesas neste mês.")}
+                    </div>
+                    <div className="card lg:col-span-3 p-5">
+                      <div className="mb-2 flex items-center justify-between"><p className="text-sm text-[var(--muted)]">Últimas transações</p><button onClick={() => nav("/transacoes")} className="text-xs text-[var(--accent)] hover:underline">Ver todas</button></div>
+                      <ul><AnimatePresence initial={false}>{list.slice(0, 5).map((t) => <TxRow key={t.id} t={t} />)}</AnimatePresence></ul>
+                      {list.length === 0 && empty("Nenhuma transação neste mês. Pressione N para criar a primeira.")}
+                    </div>
+                  </section>
+                </>
+  );
+}

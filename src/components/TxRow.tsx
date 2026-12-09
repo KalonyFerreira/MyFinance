@@ -1,0 +1,25 @@
+import { motion } from "framer-motion";
+import type { Tx } from "../lib/types";
+import { CATS, EASE } from "../lib/constants";
+import { brl } from "../lib/format";
+import { useFinance } from "../lib/finance-context";
+
+  export function TxRow({ t }: { t: Tx }) {
+  const { del } = useFinance();
+  return (
+    <motion.li key={t.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.3, ease: EASE }}
+      className="group flex items-center justify-between rounded-2xl px-3 py-3 transition hover:bg-white/5">
+      <div className="flex items-center gap-3">
+        <span className="grid h-9 w-9 place-items-center rounded-xl text-sm font-semibold text-[#0b1020]" style={{ background: CATS[t.cat] }}>{t.cat[0]}</span>
+        <div>
+          <p className="text-sm font-medium">{t.desc}</p>
+          <p className="text-xs text-[var(--muted)]">{t.cat} · {t.date.split("-").reverse().join("/")}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-3">
+        <span className={`text-sm font-medium ${t.type === "in" ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{t.type === "in" ? "+" : "−"} {brl(t.value)}</span>
+        <button onClick={() => del(t)} aria-label={`Excluir ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] lg:opacity-0 transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:group-hover:opacity-100">✕</button>
+      </div>
+    </motion.li>
+  );
+}

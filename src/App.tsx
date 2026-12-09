@@ -1,0 +1,38 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { FinanceProvider } from "./lib/FinanceProvider";
+import { useAuth } from "./lib/auth-context";
+import { envOk } from "./lib/supabase";
+import { Sk } from "./components/ui/Feedback";
+import Login from "./pages/Login";
+import { Layout } from "./components/layout/Layout";
+import { NAV } from "./components/layout/nav";
+import Overview from "./pages/Overview";
+import Transactions from "./pages/Transactions";
+import Goals from "./pages/Goals";
+import Placeholder from "./pages/Placeholder";
+
+export default function App() {
+  const { user, loading } = useAuth();
+  if (!envOk) return (
+    <div className="grid min-h-dvh place-items-center p-4"><div className="glass max-w-md rounded-3xl p-7 text-sm leading-relaxed">
+      <h1 className="mb-2 text-lg font-semibold">Falta configurar o Supabase</h1>
+      Crie o arquivo <code>.env.local</code> na raiz do projeto com <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> e reinicie o <code>npm run dev</code>.
+    </div></div>
+  );
+  if (loading) return <div className="grid min-h-dvh place-items-center"><Sk c="h-12 w-48" /></div>;
+  if (!user) return <Login />;
+  const soon = NAV.flatMap((g) => g.items).filter((i) => i.soon);
+  return (
+    <FinanceProvider key={user.id} userId={user.id}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Overview />} />
+          <Route path="transacoes" element={<Transactions />} />
+          <Route path="metas" element={<Goals />} />
+          {soon.map((i) => <Route key={i.to} path={i.to.slice(1)} element={<Placeholder />} />)}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </FinanceProvider>
+  );
+}
