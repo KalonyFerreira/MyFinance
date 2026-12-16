@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import type { Account, Goal, Kind, Toast, Transfer, Tx } from "./types";
+import type { Account, Bill, Goal, Recurring, Kind, Toast, Transfer, Tx } from "./types";
 import type { NewTx } from "./finance-context";
 import { FinanceCtx } from "./finance-context";
 import { LOCAL_SEED_MAX_ID } from "../data/seed";
@@ -13,6 +13,25 @@ type GRow = { id: string; name: string; target: number | string; deadline: strin
 type CRow = { id: string; goal_id: string; amount: number | string; created_at: string };
 const toRow = (t: Tx, userId: string) => ({ id: t.id, user_id: userId, description: t.desc, amount: t.value, type: t.type, category: t.cat, date: t.date, account_id: t.acc });
 const uid = () => "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
+
+// Datas de uma recorrência que já venceram e ainda não viraram lançamento
+function occurrences(r: Recurring, today: string): string[] {
+  const out: string[] = [];
+  const [y0, m0, d0] = r.start.split("-").map(Number);
+  for (let k = 0; k < 600; k++) {
+    let d: Date;
+    if (r.freq === "weekly") d = new Date(Date.UTC(y0, m0 - 1, d0 + 7 * k));
+    else {
+      const ym = new Date(Date.UTC(y0, m0 - 1 + (r.freq === "yearly" ? 12 * k : k), 1));
+      const dim = new Date(Date.UTC(ym.getUTCFullYear(), ym.getUTCMonth() + 1, 0)).getUTCDate();
+      d = new Date(Date.UTC(ym.getUTCFullYear(), ym.getUTCMonth(), Math.min(d0, dim)));
+    }
+    const s = d.toISOString().slice(0, 10);
+    if (s > today || (r.end && s > r.end)) break;
+    if (!r.last || s > r.last) out.push(s);
+  }
+  return out;
+}
 
 // Traz para a conta o que o usuário lançou antes no navegador (ignora os dados de exemplo antigos)
 async function importLocal(userId: string): Promise<Tx[]> {
@@ -39,6 +58,8 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   const [goals, setGoals] = useState<Goal[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [bills, setBills] = useState<Bill[]>([]);
+  const [recurring, setRecurring] = useState<Recurring[]>([]);
   const setModalOpen = (o: boolean) => { setModalOpenRaw(o); if (!o) setEditing(null); };
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -52,13 +73,15 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [t, b, g, c, a, tr] = await Promise.all([
+      const [t, b, g, c, a, tr, bl, rc] = await Promise.all([
         supabase.from("transactions").select("*").order("date", { ascending: false }).order("created_at", { ascending: false }),
         supabase.from("budgets").select("category, monthly_limit"),
         supabase.from("goals").select("id, name, target, deadline").order("created_at"),
         supabase.from("goal_contributions").select("id, goal_id, amount, created_at").order("created_at", { ascending: false }),
         supabase.from("accounts").select("id, name, kind, initial_balance").order("created_at"),
         supabase.from("transfers").select("id, from_account, to_account, amount, date, note").order("date", { ascending: false }).order("created_at", { ascending: false }),
+        supabase.from("bills").select("id, description, amount, type, category, due_date, paid, account_id").order("due_date"),
+        supabase.from("recurring").select("id, description, amount, type, category, frequency, start_date, end_date, last_generated, account_id").order("created_at"),
       ]);
       if (!alive) return;
       if (t.error || b.error) setToast({ id: Date.now(), msg: "Não foi possível carregar seus dados." });
@@ -72,6 +95,8 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
         contributions: cs.filter((x) => x.goal_id === r.id).map((x) => ({ id: x.id, amount: Number(x.amount), date: x.created_at })) })));
       setAccounts((a.data ?? []).map((r) => ({ id: r.id, name: r.name, kind: r.kind, initial: Number(r.initial_balance) })));
       setTransfers((tr.data ?? []).map((r) => ({ id: r.id, from: r.from_account, to: r.to_account, amount: Number(r.amount), date: r.date, note: r.note ?? "" })));
+      setBills((bl.data ?? []).map((r) => ({ id: r.id, desc: r.description, value: Number(r.amount), type: r.type, cat: r.category, due: r.due_date, paid: r.paid, acc: r.account_id })));
+      setRecurring((rc.data ?? []).map((r) => ({ id: r.id, desc: r.description, value: Number(r.amount), type: r.type, cat: r.category, freq: r.frequency, start: r.start_date, end: r.end_date, last: r.last_generated, acc: r.account_id })));
       setReady(true);
     })();
     return () => { alive = false; };
@@ -161,6 +186,56 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     notify("Transferência excluída");
   };
 
+  const today = new Date().toLocaleDateString("sv-SE");
+  const pending = recurring.map((r) => ({ r, dates: occurrences(r, today) })).filter((p) => p.dates.length);
+  const addBill = (b: Omit<Bill, "id" | "paid">) => {
+    const bill: Bill = { ...b, id: uid(), paid: false };
+    setBills((p) => [...p, bill]);
+    supabase.from("bills").insert({ id: bill.id, user_id: userId, description: bill.desc, amount: bill.value, type: bill.type, category: bill.cat, due_date: bill.due, account_id: bill.acc }).then(({ error }) => {
+      if (error) { setBills((p) => p.filter((x) => x.id !== bill.id)); notify("Não foi possível salvar o vencimento."); }
+    });
+    notify("Vencimento cadastrado");
+  };
+  const payBill = (b: Bill) => {
+    const tx: Tx = { id: uid(), desc: b.desc, value: b.value, type: b.type, cat: b.cat, date: today, acc: b.acc };
+    setBills((p) => p.map((x) => (x.id === b.id ? { ...x, paid: true } : x)));
+    setTxs((p) => [tx, ...p]);
+    Promise.all([supabase.from("transactions").insert(toRow(tx, userId)), supabase.from("bills").update({ paid: true }).eq("id", b.id)]).then(([r1, r2]) => {
+      if (r1.error || r2.error) { setBills((p) => p.map((x) => (x.id === b.id ? { ...x, paid: false } : x))); setTxs((p) => p.filter((x) => x.id !== tx.id)); notify("Não foi possível concluir."); }
+    });
+    notify(b.type === "out" ? "Pagamento registrado" : "Recebimento registrado");
+  };
+  const delBill = (b: Bill) => {
+    setBills((p) => p.filter((x) => x.id !== b.id));
+    supabase.from("bills").delete().eq("id", b.id).then(({ error }) => { if (error) { setBills((p) => [...p, b]); notify("Não foi possível excluir."); } });
+    notify("Vencimento excluído");
+  };
+  const addRecurring = (r: Omit<Recurring, "id" | "last">) => {
+    const rec: Recurring = { ...r, id: uid(), last: null };
+    setRecurring((p) => [...p, rec]);
+    supabase.from("recurring").insert({ id: rec.id, user_id: userId, description: rec.desc, amount: rec.value, type: rec.type, category: rec.cat, frequency: rec.freq, start_date: rec.start, end_date: rec.end, account_id: rec.acc }).then(({ error }) => {
+      if (error) { setRecurring((p) => p.filter((x) => x.id !== rec.id)); notify("Não foi possível salvar a recorrência."); }
+    });
+    notify("Recorrência criada");
+  };
+  const delRecurring = (r: Recurring) => {
+    setRecurring((p) => p.filter((x) => x.id !== r.id));
+    supabase.from("recurring").delete().eq("id", r.id).then(({ error }) => { if (error) { setRecurring((p) => [...p, r]); notify("Não foi possível excluir."); } });
+    notify("Recorrência excluída");
+  };
+  const generate = () => {
+    if (!pending.length) return;
+    const snap = { txs, recurring };
+    const made = pending.flatMap(({ r, dates }) => dates.map((date): Tx => ({ id: uid(), desc: r.desc, value: r.value, type: r.type, cat: r.cat, date, acc: r.acc })));
+    setTxs((p) => [...made, ...p]);
+    setRecurring((p) => p.map((r) => { const q = pending.find((x) => x.r.id === r.id); return q ? { ...r, last: q.dates[q.dates.length - 1] } : r; }));
+    supabase.from("transactions").insert(made.map((t) => toRow(t, userId))).then(async ({ error }) => {
+      if (error) { setTxs(snap.txs); setRecurring(snap.recurring); notify("Não foi possível gerar os lançamentos."); return; }
+      await Promise.all(pending.map(({ r, dates }) => supabase.from("recurring").update({ last_generated: dates[dates.length - 1] }).eq("id", r.id)));
+    });
+    notify(`${made.length} lançamento(s) gerado(s)`);
+  };
+
   const del = (t: Tx) => {
     setTxs((p) => p.filter((x) => x.id !== t.id));
     supabase.from("transactions").delete().eq("id", t.id).then(({ error }) => {
@@ -190,7 +265,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     });
   };
   return (
-    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, notify, toast, setToast, modalOpen, setModalOpen }}>
+    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, bills, addBill, payBill, delBill, recurring, addRecurring, delRecurring, pending, generate, notify, toast, setToast, modalOpen, setModalOpen }}>
       {children}
     </FinanceCtx.Provider>
   );

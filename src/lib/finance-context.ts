@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Account, Goal, Kind, Toast, Transfer, Tx } from "./types";
+import type { Account, Bill, Goal, Recurring, Kind, Toast, Transfer, Tx } from "./types";
 
 export type NewTx = { desc: string; value: string; type: Kind; cat: string; acc: string | null };
 export type Finance = {
@@ -11,6 +11,9 @@ export type Finance = {
   accounts: Account[]; transfers: Transfer[]; balances: Record<string, number>;
   addAccount: (name: string, kind: string, initial: number) => void; delAccount: (a: Account) => void;
   transfer: (from: string, to: string, amount: number, note: string) => void; delTransfer: (x: Transfer) => void;
+  bills: Bill[]; addBill: (b: Omit<Bill, "id" | "paid">) => void; payBill: (b: Bill) => void; delBill: (b: Bill) => void;
+  recurring: Recurring[]; addRecurring: (r: Omit<Recurring, "id" | "last">) => void; delRecurring: (r: Recurring) => void;
+  pending: { r: Recurring; dates: string[] }[]; generate: () => void;
   editing: Tx | null; openEdit: (t: Tx) => void; update: (id: string, f: NewTx) => boolean;
   prev: { income: number; expense: number }; total: number;
   goals: Goal[]; addGoal: (name: string, target: number, deadline: string | null) => void;

@@ -11,6 +11,8 @@ import Transactions from "./pages/Transactions";
 import Goals from "./pages/Goals";
 import Budgets from "./pages/Budgets";
 import Accounts from "./pages/Accounts";
+import Bills from "./pages/Bills";
+import Recurring from "./pages/Recurring";
 import Placeholder from "./pages/Placeholder";
 
 export default function App() {
@@ -30,6 +32,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
           <Route path="transacoes" element={<Transactions />} />
+          <Route path="vencimentos" element={<Bills />} />
+          <Route path="recorrentes" element={<Recurring />} />
           <Route path="contas" element={<Accounts />} />
           <Route path="orcamentos" element={<Budgets />} />
           <Route path="metas" element={<Goals />} />

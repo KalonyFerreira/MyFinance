@@ -8,3 +8,7 @@ export type Goal = { id: string; name: string; target: number; deadline: string 
 
 export type Account = { id: string; name: string; kind: string; initial: number };
 export type Transfer = { id: string; from: string; to: string; amount: number; date: string; note: string };
+
+export type Bill = { id: string; desc: string; value: number; type: Kind; cat: string; due: string; paid: boolean; acc: string | null };
+export type Freq = "weekly" | "monthly" | "yearly";
+export type Recurring = { id: string; desc: string; value: number; type: Kind; cat: string; freq: Freq; start: string; end: string | null; last: string | null; acc: string | null };

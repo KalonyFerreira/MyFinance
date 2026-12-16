@@ -13,7 +13,8 @@ const delta = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : "−
 
 export default function Overview() {
   const nav = useNavigate();
-  const { list, income, expense, byCat, prev, total } = useFinance();
+  const { list, income, expense, byCat, prev, total, bills } = useFinance();
+  const upcoming = bills.filter((b) => !b.paid).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 3);
   const donutData = Object.entries(byCat);
   return (
                 <>
@@ -50,6 +51,12 @@ export default function Overview() {
                       {list.length === 0 && empty("Nenhuma transação neste mês. Pressione N para criar a primeira.")}
                     </div>
                   </section>
-                </>
+                  <section className="card mt-4 p-5">
+        <div className="mb-2 flex items-center justify-between"><p className="text-sm text-[var(--muted)]">Próximos vencimentos</p><button onClick={() => nav("/vencimentos")} className="text-xs text-[var(--accent)] hover:underline">Ver todos</button></div>
+        {upcoming.length ? (
+          <ul>{upcoming.map((b) => <li key={b.id} className="flex items-center justify-between py-2 text-sm"><span>{b.desc}</span><span className="text-[var(--muted)]">{b.due.split("-").reverse().join("/")} · {brl(b.value)}</span></li>)}</ul>
+        ) : empty("Nenhum vencimento pendente.")}
+      </section>
+    </>
   );
 }
