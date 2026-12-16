@@ -1,13 +1,16 @@
 import { createContext, useContext } from "react";
-import type { Goal, Kind, Toast, Tx } from "./types";
+import type { Account, Goal, Kind, Toast, Transfer, Tx } from "./types";
 
-export type NewTx = { desc: string; value: string; type: Kind; cat: string };
+export type NewTx = { desc: string; value: string; type: Kind; cat: string; acc: string | null };
 export type Finance = {
   month: string; setMonth: (m: string) => void; ready: boolean;
   list: Tx[]; income: number; expense: number; byCat: Record<string, number>;
   budgets: Record<string, number>; setBudget: (cat: string, v: number) => void;
   del: (t: Tx) => void; add: (f: NewTx) => boolean; notify: (m: string, undo?: () => void) => void;
   toast: Toast | null; setToast: (t: Toast | null) => void;
+  accounts: Account[]; transfers: Transfer[]; balances: Record<string, number>;
+  addAccount: (name: string, kind: string, initial: number) => void; delAccount: (a: Account) => void;
+  transfer: (from: string, to: string, amount: number, note: string) => void; delTransfer: (x: Transfer) => void;
   editing: Tx | null; openEdit: (t: Tx) => void; update: (id: string, f: NewTx) => boolean;
   prev: { income: number; expense: number }; total: number;
   goals: Goal[]; addGoal: (name: string, target: number, deadline: string | null) => void;

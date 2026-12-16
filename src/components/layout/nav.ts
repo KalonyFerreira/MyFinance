@@ -6,7 +6,7 @@ export const NAV: { group: string; items: NavDef[] }[] = [
   { group: "Principal", items: [{ to: "/", label: "Visão geral", icon: LayoutDashboard }] },
   { group: "Finanças", items: [
     { to: "/transacoes", label: "Transações", icon: ArrowLeftRight },
-    { to: "/contas", label: "Contas e carteiras", icon: Wallet, soon: "Fase 4" },
+    { to: "/contas", label: "Contas e carteiras", icon: Wallet },
     { to: "/vencimentos", label: "Contas e vencimentos", icon: CalendarClock, soon: "Fase 6" },
     { to: "/recorrentes", label: "Recorrências", icon: Repeat, soon: "Fase 6" },
   ] },
