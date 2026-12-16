@@ -10,6 +10,10 @@
   --text: #e8ebf4;
   --muted: #8f98b3;
   --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(255, 255, 255, 0.06);
+  --card: rgba(255, 255, 255, 0.04);
+  --drawer: rgba(23, 27, 39, 0.92);
+  color-scheme: dark;
 
   /* Acento e cores semânticas (suaves, sem neon) */
   --accent: #7aa7ff;
@@ -41,7 +45,7 @@ body {
 
 /* Glass: só em elementos flutuantes (sidebar, modais, avisos) */
 .glass {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--glass);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid var(--line);
@@ -50,7 +54,7 @@ body {
 
 /* Superfície de dados: mais sólida, sem blur */
 .card {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
 }
@@ -58,3 +62,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ===== Tema claro ===== */
+[data-theme="light"] {
+  --bg: #eef1f8; --surface: #ffffff; --surface-2: #e4e9f4;
+  --text: #151a2b; --muted: #5c6580; --line: rgba(15, 23, 42, 0.1);
+  --accent: #2f6fed; --pos: #17915f; --neg: #d9444a; --warn: #a96a00;
+  --glass: rgba(255, 255, 255, 0.72); --card: rgba(255, 255, 255, 0.72); --drawer: rgba(255, 255, 255, 0.94);
+  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 60px -28px rgba(30, 45, 90, 0.35);
+  color-scheme: light;
+}
+[data-theme="light"] body {
+  background:
+    radial-gradient(1000px 650px at 0% 0%, rgba(120, 150, 230, 0.35), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, rgba(150, 190, 240, 0.4), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="light"] :is(.bg-white\/5, .bg-white\/10, .bg-white\/12, .bg-white\/15, .bg-white\/20) { background-color: rgba(15, 23, 42, 0.06); }
+[data-theme="light"] :is(.hover\:bg-white\/5:hover, .hover\:bg-white\/10:hover, .hover\:bg-white\/15:hover, .hover\:bg-white\/20:hover) { background-color: rgba(15, 23, 42, 0.11); }
+[data-theme="light"] .border-white\/10 { border-color: var(--line); }
+[data-theme="light"] .hover\:text-white:hover { color: var(--text); }
+[data-theme="light"] .text-\[\#0b1020\] { color: #fff; }

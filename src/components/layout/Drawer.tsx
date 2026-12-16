@@ -21,7 +21,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 0.35, ease: EASE }}
             drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={{ left: 0.5, right: 0 }}
             onDragEnd={(_, i) => { if (i.offset.x < -80 || i.velocity.x < -500) onClose(); }}
-            style={{ background: "rgba(23,27,39,.9)" }}
+            style={{ background: "var(--drawer)" }}
             className="glass absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col rounded-r-3xl p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
             <div className="mb-4 flex items-center justify-between px-2">
               <span className="flex items-center gap-3 text-lg font-semibold">

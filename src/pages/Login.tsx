@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { EASE } from "../lib/constants";
 import { useAuth } from "../lib/auth-context";
 import { FIELD } from "../components/ui/styles";
+import { PasswordField } from "../components/ui/PasswordField";
 import { Pills } from "../components/ui/Pills";
 
 export default function Login() {
@@ -30,7 +31,7 @@ export default function Login() {
         </div>
         {reset ? <p className="text-sm text-[var(--muted)]">Informe seu e-mail e enviaremos um link para você criar uma nova senha.</p> : <Pills items={[["in", "Entrar"], ["up", "Criar conta"]]} value={mode} onChange={setMode} id="auth" />}
         <input className={FIELD} type="email" autoComplete="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        {!reset && <input className={FIELD} type="password" autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Senha (mínimo 6 caracteres)" value={password} onChange={(e) => setPassword(e.target.value)} required />}
+        {!reset && <PasswordField autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Senha (mínimo 6 caracteres)" value={password} onChange={(e) => setPassword(e.target.value)} required />}
         <AnimatePresence>
           {msg && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className={`text-sm ${msg.ok ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{msg.text}</motion.p>}
         </AnimatePresence>

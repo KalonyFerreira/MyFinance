@@ -19,7 +19,7 @@ export const NAV: { group: string; items: NavDef[] }[] = [
     { to: "/insights", label: "Insights", icon: Sparkles },
   ] },
   { group: "Preferências", items: [
-    { to: "/configuracoes", label: "Configurações", icon: Settings, soon: "Fase 4" },
-    { to: "/perfil", label: "Perfil", icon: User, soon: "Fase 3" },
+    { to: "/configuracoes", label: "Configurações", icon: Settings },
+    { to: "/perfil", label: "Perfil", icon: User },
   ] },
 ];
