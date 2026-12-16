@@ -9,6 +9,7 @@ import { NAV } from "./components/layout/nav";
 import Overview from "./pages/Overview";
 import Transactions from "./pages/Transactions";
 import Goals from "./pages/Goals";
+import Budgets from "./pages/Budgets";
 import Placeholder from "./pages/Placeholder";
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
           <Route path="transacoes" element={<Transactions />} />
+          <Route path="orcamentos" element={<Budgets />} />
           <Route path="metas" element={<Goals />} />
           {soon.map((i) => <Route key={i.to} path={i.to.slice(1)} element={<Placeholder />} />)}
           <Route path="*" element={<Navigate to="/" replace />} />

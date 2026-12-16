@@ -9,9 +9,11 @@ import { Money } from "../components/ui/Money";
 import { Tilt } from "../components/ui/Tilt";
 import { Donut } from "../components/ui/Donut";
 
+const delta = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : "−"}${Math.round((Math.abs(cur - prev) / prev) * 100)}% vs mês anterior` : "Sem dados do mês anterior");
+
 export default function Overview() {
   const nav = useNavigate();
-  const { list, income, expense, byCat } = useFinance();
+  const { list, income, expense, byCat, prev, total } = useFinance();
   const donutData = Object.entries(byCat);
   return (
                 <>
@@ -20,9 +22,10 @@ export default function Overview() {
                       <p className="text-sm text-[var(--muted)]">Saldo do mês</p>
                       <p className="mt-2 text-3xl font-semibold"><Money value={income - expense} /></p>
                       <p className="mt-2 text-xs text-[var(--muted)]">{income ? `Você gastou ${Math.round((expense / income) * 100)}% das receitas` : "Sem receitas neste mês"}</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">Saldo total: {brl(total)}</p>
                     </Tilt>
-                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Receitas</p><p className="mt-2 text-3xl font-semibold text-[var(--pos)]"><Money value={income} /></p></div>
-                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Despesas</p><p className="mt-2 text-3xl font-semibold text-[var(--neg)]"><Money value={expense} /></p></div>
+                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Receitas</p><p className="mt-2 text-3xl font-semibold text-[var(--pos)]"><Money value={income} /></p><p className="mt-2 text-xs text-[var(--muted)]">{delta(income, prev.income)}</p></div>
+                    <div className="card p-5"><p className="text-sm text-[var(--muted)]">Despesas</p><p className="mt-2 text-3xl font-semibold text-[var(--neg)]"><Money value={expense} /></p><p className="mt-2 text-xs text-[var(--muted)]">{delta(expense, prev.expense)}</p></div>
                   </section>
                   <section className="grid grid-cols-1 lg:grid-cols-5 gap-4">
                     <div className="card lg:col-span-2 flex flex-col items-center p-5">

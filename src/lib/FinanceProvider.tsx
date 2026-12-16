@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import type { Kind, Toast, Tx } from "./types";
+import type { Goal, Kind, Toast, Tx } from "./types";
 import type { NewTx } from "./finance-context";
 import { FinanceCtx } from "./finance-context";
 import { LOCAL_SEED_MAX_ID } from "../data/seed";
@@ -9,6 +9,8 @@ import { supabase } from "./supabase";
 const DEFAULT_BUDGETS: Record<string, number> = { Moradia: 1200, Mercado: 600, Lazer: 200, Transporte: 250, Outros: 150 };
 type Row = { id: string; description: string; amount: number | string; type: Kind; category: string; date: string };
 const fromRow = (r: Row): Tx => ({ id: r.id, desc: r.description, value: Number(r.amount), type: r.type, cat: r.category, date: r.date });
+type GRow = { id: string; name: string; target: number | string; deadline: string | null };
+type CRow = { id: string; goal_id: string; amount: number | string; created_at: string };
 const toRow = (t: Tx, userId: string) => ({ id: t.id, user_id: userId, description: t.desc, amount: t.value, type: t.type, category: t.cat, date: t.date });
 const uid = () => "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
 
@@ -32,7 +34,10 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   const [txs, setTxs] = useState<Tx[]>([]);
   const [saved, setSaved] = useState<Record<string, number>>({});
   const [month, setMonth] = useState("2026-12");
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpenRaw] = useState(false);
+  const [editing, setEditing] = useState<Tx | null>(null);
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const setModalOpen = (o: boolean) => { setModalOpenRaw(o); if (!o) setEditing(null); };
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -45,9 +50,11 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [t, b] = await Promise.all([
+      const [t, b, g, c] = await Promise.all([
         supabase.from("transactions").select("*").order("date", { ascending: false }).order("created_at", { ascending: false }),
         supabase.from("budgets").select("category, monthly_limit"),
+        supabase.from("goals").select("id, name, target, deadline").order("created_at"),
+        supabase.from("goal_contributions").select("id, goal_id, amount, created_at").order("created_at", { ascending: false }),
       ]);
       if (!alive) return;
       if (t.error || b.error) setToast({ id: Date.now(), msg: "Não foi possível carregar seus dados." });
@@ -56,6 +63,9 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
       if (!alive) return;
       setTxs(loaded);
       setSaved(Object.fromEntries((b.data ?? []).map((x) => [x.category as string, Number(x.monthly_limit)])));
+      const cs = (c.data ?? []) as CRow[];
+      setGoals(((g.data ?? []) as GRow[]).map((r) => ({ id: r.id, name: r.name, target: Number(r.target), deadline: r.deadline,
+        contributions: cs.filter((x) => x.goal_id === r.id).map((x) => ({ id: x.id, amount: Number(x.amount), date: x.created_at })) })));
       setReady(true);
     })();
     return () => { alive = false; };
@@ -64,6 +74,49 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   const list = txs.filter((t) => t.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date));
   const sum = (k: Kind) => list.filter((t) => t.type === k).reduce((s, t) => s + t.value, 0);
   const byCat = list.filter((t) => t.type === "out").reduce<Record<string, number>>((m, t) => ({ ...m, [t.cat]: (m[t.cat] || 0) + t.value }), {});
+
+  const [y, m] = month.split("-").map(Number);
+  const pm = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+  const monthSum = (mm: string, k: Kind) => txs.filter((t) => t.date.startsWith(mm) && t.type === k).reduce((s, t) => s + t.value, 0);
+  const prev = { income: monthSum(pm, "in"), expense: monthSum(pm, "out") };
+  const total = txs.reduce((s, t) => s + (t.type === "in" ? t.value : -t.value), 0);
+
+  const openEdit = (t: Tx) => { setEditing(t); setModalOpenRaw(true); };
+  const update = (id: string, f: NewTx) => {
+    const old = txs.find((x) => x.id === id);
+    const value = parseFloat(f.value.replace(",", "."));
+    if (!old || !f.desc.trim() || !(value > 0)) return false;
+    const nt: Tx = { ...old, desc: f.desc.trim(), value, type: f.type, cat: f.cat };
+    setTxs((p) => p.map((x) => (x.id === id ? nt : x)));
+    supabase.from("transactions").update({ description: nt.desc, amount: nt.value, type: nt.type, category: nt.cat }).eq("id", id).then(({ error }) => {
+      if (error) { setTxs((p) => p.map((x) => (x.id === id ? old : x))); notify("Não foi possível salvar a edição."); }
+    });
+    setModalOpen(false); notify("Transação atualizada");
+    return true;
+  };
+  const addGoal = (name: string, target: number, deadline: string | null) => {
+    const goal: Goal = { id: uid(), name, target, deadline, contributions: [] };
+    setGoals((p) => [...p, goal]);
+    supabase.from("goals").insert({ id: goal.id, user_id: userId, name, target, deadline }).then(({ error }) => {
+      if (error) { setGoals((p) => p.filter((x) => x.id !== goal.id)); notify("Não foi possível criar a meta."); }
+    });
+    notify("Meta criada");
+  };
+  const delGoal = (g: Goal) => {
+    setGoals((p) => p.filter((x) => x.id !== g.id));
+    supabase.from("goals").delete().eq("id", g.id).then(({ error }) => {
+      if (error) { setGoals((p) => [...p, g]); notify("Não foi possível excluir a meta."); }
+    });
+    notify("Meta excluída");
+  };
+  const contribute = (goalId: string, amount: number) => {
+    const c = { id: uid(), amount, date: new Date().toISOString() };
+    setGoals((p) => p.map((g) => (g.id === goalId ? { ...g, contributions: [c, ...g.contributions] } : g)));
+    supabase.from("goal_contributions").insert({ id: c.id, goal_id: goalId, user_id: userId, amount }).then(({ error }) => {
+      if (error) { setGoals((p) => p.map((g) => (g.id === goalId ? { ...g, contributions: g.contributions.filter((x) => x.id !== c.id) } : g))); notify("Não foi possível registrar o aporte."); }
+    });
+    notify("Aporte registrado");
+  };
 
   const del = (t: Tx) => {
     setTxs((p) => p.filter((x) => x.id !== t.id));
@@ -94,7 +147,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     });
   };
   return (
-    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, notify, toast, setToast, modalOpen, setModalOpen }}>
+    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, notify, toast, setToast, modalOpen, setModalOpen }}>
       {children}
     </FinanceCtx.Provider>
   );
