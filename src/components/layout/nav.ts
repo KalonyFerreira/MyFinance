@@ -15,8 +15,8 @@ export const NAV: { group: string; items: NavDef[] }[] = [
     { to: "/metas", label: "Metas", icon: Target },
   ] },
   { group: "Inteligência", items: [
-    { to: "/relatorios", label: "Relatórios", icon: BarChart3, soon: "Fase 7" },
-    { to: "/insights", label: "Insights", icon: Sparkles, soon: "Fase 7" },
+    { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
+    { to: "/insights", label: "Insights", icon: Sparkles },
   ] },
   { group: "Preferências", items: [
     { to: "/configuracoes", label: "Configurações", icon: Settings, soon: "Fase 4" },

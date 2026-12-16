@@ -6,6 +6,7 @@ import { EASE, INC, OUT } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { FIELD } from "../components/ui/styles";
+import { DateField } from "../components/ui/DateField";
 import { Pills } from "../components/ui/Pills";
 import { Select } from "../components/ui/Select";
 import { empty } from "../components/ui/Empty";
@@ -56,8 +57,8 @@ export default function Recurring() {
               <input className={FIELD} placeholder="Valor" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} />
               <Select value={f.cat} options={f.type === "out" ? OUT : INC} onChange={(c) => setF({ ...f, cat: c })} />
               <Select value={label(f.freq)} options={FREQ.map(([, l]) => l)} onChange={(l) => setF({ ...f, freq: FREQ.find(([, x]) => x === l)![0] })} />
-              <label className="text-xs text-[var(--muted)]">Início<input className={`${FIELD} mt-1`} type="date" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></label>
-              <label className="text-xs text-[var(--muted)]">Término (opcional)<input className={`${FIELD} mt-1`} type="date" value={f.end} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
+              <DateField label="Início" value={f.start} onChange={(v) => setF({ ...f, start: v })} />
+              <DateField label="Término (opcional)" value={f.end} onChange={(v) => setF({ ...f, end: v })} />
               {err && <p className="text-sm text-[var(--neg)] md:col-span-2">{err}</p>}
               <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-2">Criar recorrência</button>
             </div>

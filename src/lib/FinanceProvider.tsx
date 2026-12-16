@@ -265,7 +265,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     });
   };
   return (
-    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, bills, addBill, payBill, delBill, recurring, addRecurring, delRecurring, pending, generate, notify, toast, setToast, modalOpen, setModalOpen }}>
+    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, bills, addBill, payBill, delBill, recurring, addRecurring, delRecurring, pending, generate, all: txs, notify, toast, setToast, modalOpen, setModalOpen }}>
       {children}
     </FinanceCtx.Provider>
   );

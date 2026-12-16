@@ -14,6 +14,7 @@ export type Finance = {
   bills: Bill[]; addBill: (b: Omit<Bill, "id" | "paid">) => void; payBill: (b: Bill) => void; delBill: (b: Bill) => void;
   recurring: Recurring[]; addRecurring: (r: Omit<Recurring, "id" | "last">) => void; delRecurring: (r: Recurring) => void;
   pending: { r: Recurring; dates: string[] }[]; generate: () => void;
+  all: Tx[];
   editing: Tx | null; openEdit: (t: Tx) => void; update: (id: string, f: NewTx) => boolean;
   prev: { income: number; expense: number }; total: number;
   goals: Goal[]; addGoal: (name: string, target: number, deadline: string | null) => void;

@@ -5,6 +5,7 @@ import { EASE } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { FIELD } from "../components/ui/styles";
+import { DateField } from "../components/ui/DateField";
 import { empty } from "../components/ui/Empty";
 
 const daysLeft = (d: string | null) => {
@@ -45,7 +46,7 @@ export default function Goals() {
             <div className="grid gap-3 p-5 md:grid-cols-4">
               <input className={`${FIELD} md:col-span-2`} placeholder="Nome (ex.: Viagem, Notebook)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <input className={FIELD} placeholder="Valor desejado" inputMode="decimal" value={form.target} onChange={(e) => setForm({ ...form, target: e.target.value })} />
-              <input className={FIELD} type="date" aria-label="Prazo" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
+              <DateField label="Prazo (opcional)" value={form.deadline} onChange={(v) => setForm({ ...form, deadline: v })} />
               <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-4">Criar meta</button>
             </div>
           </motion.form>

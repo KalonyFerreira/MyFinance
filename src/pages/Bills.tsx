@@ -6,6 +6,7 @@ import { EASE, INC, OUT } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { FIELD } from "../components/ui/styles";
+import { DateField } from "../components/ui/DateField";
 import { Pills } from "../components/ui/Pills";
 import { Select } from "../components/ui/Select";
 import { empty } from "../components/ui/Empty";
@@ -45,7 +46,7 @@ export default function Bills() {
               <input className={FIELD} placeholder="Descrição (ex.: Internet)" value={f.desc} onChange={(e) => setF({ ...f, desc: e.target.value })} />
               <input className={FIELD} placeholder="Valor" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} />
               <Select value={f.cat} options={f.type === "out" ? OUT : INC} onChange={(c) => setF({ ...f, cat: c })} />
-              <input className={FIELD} type="date" aria-label="Vencimento" value={f.due} onChange={(e) => setF({ ...f, due: e.target.value })} />
+              <DateField label="Vencimento" value={f.due} onChange={(v) => setF({ ...f, due: v })} />
               {err && <p className="text-sm text-[var(--neg)] md:col-span-2">{err}</p>}
               <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-2">Cadastrar</button>
             </div>

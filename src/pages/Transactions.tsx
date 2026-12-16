@@ -14,7 +14,7 @@ export default function Transactions() {
   const [query, setQuery] = useState("");
   const shown = list.filter((t) => (filter === "all" || t.type === filter) && t.desc.toLowerCase().includes(query.toLowerCase()));
   const exportCsv = () => {
-    const rows = [["Data", "Descrição", "Categoria", "Tipo", "Valor"], ...shown.map((t) => [t.date, t.desc, t.cat, t.type === "in" ? "Receita" : "Despesa", t.value.toFixed(2).replace(".", ",")])];
+    const rows = [["Data", "Descrição", "Categoria", "Tipo", "Valor"], ...shown.map((t) => [t.date.split("-").reverse().join("/"), t.desc, t.cat, t.type === "in" ? "Receita" : "Despesa", t.value.toFixed(2).replace(".", ",")])];
     const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));

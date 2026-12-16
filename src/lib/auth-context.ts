@@ -7,6 +7,9 @@ export type Auth = {
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signUp: (email: string, password: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
+  recovering: boolean;
+  resetPassword: (email: string) => Promise<AuthResult>;
+  updatePassword: (password: string) => Promise<AuthResult>;
 };
 export const AuthCtx = createContext<Auth | null>(null);
 export function useAuth() {

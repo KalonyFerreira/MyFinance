@@ -4,6 +4,9 @@ import { useAuth } from "./lib/auth-context";
 import { envOk } from "./lib/supabase";
 import { Sk } from "./components/ui/Feedback";
 import Login from "./pages/Login";
+import NewPassword from "./pages/NewPassword";
+import Reports from "./pages/Reports";
+import Insights from "./pages/Insights";
 import { Layout } from "./components/layout/Layout";
 import { NAV } from "./components/layout/nav";
 import Overview from "./pages/Overview";
@@ -16,7 +19,7 @@ import Recurring from "./pages/Recurring";
 import Placeholder from "./pages/Placeholder";
 
 export default function App() {
-  const { user, loading } = useAuth();
+  const { user, loading, recovering } = useAuth();
   if (!envOk) return (
     <div className="grid min-h-dvh place-items-center p-4"><div className="glass max-w-md rounded-3xl p-7 text-sm leading-relaxed">
       <h1 className="mb-2 text-lg font-semibold">Falta configurar o Supabase</h1>
@@ -24,6 +27,7 @@ export default function App() {
     </div></div>
   );
   if (loading) return <div className="grid min-h-dvh place-items-center"><Sk c="h-12 w-48" /></div>;
+  if (recovering) return <NewPassword />;
   if (!user) return <Login />;
   const soon = NAV.flatMap((g) => g.items).filter((i) => i.soon);
   return (
@@ -32,6 +36,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
           <Route path="transacoes" element={<Transactions />} />
+          <Route path="relatorios" element={<Reports />} />
+          <Route path="insights" element={<Insights />} />
           <Route path="vencimentos" element={<Bills />} />
           <Route path="recorrentes" element={<Recurring />} />
           <Route path="contas" element={<Accounts />} />
