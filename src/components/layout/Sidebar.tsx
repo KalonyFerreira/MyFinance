@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronsLeft, LogOut } from "lucide-react";
 import { useAuth } from "../../lib/auth-context";
 import { NAV } from "./nav";
+import { Logo } from "../Logo";
 import { NavItem } from "./NavItem";
 import { EASE } from "../../lib/constants";
 import { useStored } from "../../lib/useStored";
@@ -13,8 +14,7 @@ export function Sidebar() {
   return (
     <motion.aside initial={false} animate={{ width: collapsed ? 84 : 264 }} transition={{ duration: 0.35, ease: EASE }} className="glass hidden shrink-0 flex-col rounded-3xl p-3 lg:flex">
       <div className={`mb-6 flex items-center gap-3 px-2 pt-2 ${collapsed ? "justify-center" : ""}`}>
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#7aa7ff] to-[#5fd0e0] font-bold text-[#0b1020]">M</div>
-        {!collapsed && <span className="text-lg font-semibold">MyFinance</span>}
+        <Logo size={38} text={!collapsed} />
       </div>
       <nav className={`flex-1 space-y-4 ${collapsed ? "" : "overflow-y-auto"}`}>
         {NAV.slice(0, -1).map((g) => (

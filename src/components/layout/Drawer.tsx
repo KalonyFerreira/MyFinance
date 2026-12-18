@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LogOut, X } from "lucide-react";
 import { useAuth } from "../../lib/auth-context";
 import { NAV } from "./nav";
+import { Logo } from "../Logo";
 import { NavItem } from "./NavItem";
 import { EASE } from "../../lib/constants";
 
@@ -24,9 +25,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
             style={{ background: "var(--drawer)" }}
             className="glass absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col rounded-r-3xl p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
             <div className="mb-4 flex items-center justify-between px-2">
-              <span className="flex items-center gap-3 text-lg font-semibold">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#7aa7ff] to-[#5fd0e0] font-bold text-[#0b1020]">M</span>MyFinance
-              </span>
+              <span className="flex items-center gap-3"><Logo size={36} /></span>
               <button onClick={onClose} aria-label="Fechar menu" className="rounded-lg p-2 text-[var(--muted)] hover:bg-white/10"><X size={20} /></button>
             </div>
             <nav className="flex-1 space-y-4 overflow-y-auto">

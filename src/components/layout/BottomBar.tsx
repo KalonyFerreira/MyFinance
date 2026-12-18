@@ -1,31 +1,30 @@
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeftRight, LayoutDashboard, Menu, PieChart, Target } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, PieChart, User, Wallet } from "lucide-react";
 import { EASE } from "../../lib/constants";
 
 const TABS = [
-  { to: "/", label: "Início", icon: LayoutDashboard },
+  { to: "/", label: "Visão geral", icon: LayoutDashboard },
   { to: "/transacoes", label: "Transações", icon: ArrowLeftRight },
+  { to: "/contas", label: "Carteiras", icon: Wallet },
   { to: "/orcamentos", label: "Orçamentos", icon: PieChart },
-  { to: "/metas", label: "Metas", icon: Target },
+  { to: "/perfil", label: "Perfil", icon: User },
 ];
 
-export function BottomBar({ onMenu }: { onMenu: () => void }) {
-  const base = "relative flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px]";
+export function BottomBar() {
   return (
-    <nav className="glass fixed inset-x-0 bottom-0 z-30 flex rounded-t-3xl border-x-0 border-b-0 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+    <nav className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex rounded-full p-1.5 lg:hidden">
       {TABS.map(({ to, label, icon: Icon }) => (
-        <NavLink key={to} to={to} end={to === "/"} className={base}>
+        <NavLink key={to} to={to} end={to === "/"} className="relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px]">
           {({ isActive }) => (
             <>
-              {isActive && <motion.span layoutId="bb" className="absolute inset-x-2 inset-y-0 rounded-xl bg-white/10" transition={{ duration: 0.35, ease: EASE }} />}
-              <Icon size={21} strokeWidth={1.8} className={`relative ${isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"}`} />
-              <span className={`relative ${isActive ? "" : "text-[var(--muted)]"}`}>{label}</span>
+              {isActive && <motion.span layoutId="bb" className="absolute inset-0 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/15 shadow-[0_0_20px_-4px_var(--accent)]" transition={{ duration: 0.35, ease: EASE }} />}
+              <Icon size={20} strokeWidth={1.7} className={`relative ${isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"}`} />
+              <span className={`relative ${isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"}`}>{label}</span>
             </>
           )}
         </NavLink>
       ))}
-      <button onClick={onMenu} className={`${base} text-[var(--muted)] active:scale-95`}><Menu size={21} strokeWidth={1.8} /><span>Menu</span></button>
     </nav>
   );
 }

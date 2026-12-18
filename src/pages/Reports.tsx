@@ -53,7 +53,7 @@ export default function Reports() {
             return (
               <li key={r.c}>
                 <div className="mb-1 flex items-center justify-between text-sm">
-                  <span className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[r.c] }} />{r.c}</span>
+                  <span className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATS[r.c] }} />{r.c}</span>
                   <span>{brl(r.now)} <span className={`ml-2 text-xs ${d === null ? "text-[var(--muted)]" : d > 0 ? "text-[var(--neg)]" : "text-[var(--pos)]"}`}>{d === null ? (r.now ? "novo" : "") : `${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%`}</span></span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" style={{ background: CATS[r.c] }} initial={{ width: 0 }} animate={{ width: `${(r.now / top) * 100}%` }} transition={{ duration: 0.8, ease: EASE }} /></div>

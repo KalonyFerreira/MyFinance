@@ -10,6 +10,7 @@ import Login from "./pages/Login";
 import NewPassword from "./pages/NewPassword";
 import Reports from "./pages/Reports";
 import Profile from "./pages/Profile";
+import Onboarding from "./pages/Onboarding";
 import Settings from "./pages/Settings";
 import Insights from "./pages/Insights";
 import { Layout } from "./components/layout/Layout";
@@ -36,6 +37,7 @@ export default function App() {
   if (loading) return <div className="grid min-h-dvh place-items-center"><Sk c="h-12 w-48" /></div>;
   if (recovering) return <NewPassword />;
   if (!user) return <Login />;
+  if (!user.user_metadata?.onboarded) return <Onboarding />;
   const soon = NAV.flatMap((g) => g.items).filter((i) => i.soon);
   return (
     <FinanceProvider key={user.id} userId={user.id}>

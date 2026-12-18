@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Download } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { useFinance } from "../lib/finance-context";
 import { empty } from "../components/ui/Empty";
@@ -23,8 +24,8 @@ export default function Transactions() {
   return (
                 <div className="card p-5">
                   <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar transação" className={`${FIELD} max-w-xs`} />
-                    <div className="flex items-center gap-3"><Pills items={FILTERS} value={filter} onChange={setFilter} id="filter" /><button onClick={exportCsv} className="rounded-full bg-white/10 px-4 py-1.5 text-sm transition hover:bg-white/15 active:scale-95">Exportar CSV</button></div>
+                    <div className="flex gap-2 sm:max-w-xs sm:flex-1"><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar transação" className={FIELD} /><button onClick={exportCsv} aria-label="Exportar CSV" title="Exportar CSV" className="grid w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-[var(--muted)] transition hover:bg-white/15 hover:text-white active:scale-95"><Download size={18} /></button></div>
+                    <div className="overflow-x-auto"><Pills items={FILTERS} value={filter} onChange={setFilter} id="filter" /></div>
                   </div>
                   <ul><AnimatePresence initial={false}>{shown.map((t) => <TxRow key={t.id} t={t} />)}</AnimatePresence></ul>
                   {shown.length === 0 && empty("Nada encontrado com esses filtros.")}

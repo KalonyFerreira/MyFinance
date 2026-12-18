@@ -13,7 +13,7 @@ export default function Budgets() {
                     return (
                       <div key={c} className="card p-5">
                         <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-2 font-medium"><i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[c] }} />{c}</span>
+                          <span className="flex items-center gap-2 font-medium"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATS[c] }} />{c}</span>
                           <div className="flex items-center gap-2 text-sm">
                             <button onClick={() => step(-1)} aria-label={`Diminuir limite de ${c}`} className="h-7 w-7 rounded-lg bg-white/10 transition hover:bg-white/20 active:scale-90">−</button>
                             <span className="w-24 text-center text-[var(--muted)]">{brl(lim)}</span>

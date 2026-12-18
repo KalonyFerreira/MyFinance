@@ -21,7 +21,7 @@ export default function NewPassword() {
   };
   return (
     <div className="grid min-h-dvh place-items-center p-4">
-      <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="glass w-full max-w-sm space-y-4 rounded-3xl p-7">
+      <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-sm space-y-4 rounded-3xl p-7">
         <h1 className="text-lg font-semibold">Criar nova senha</h1>
         <PasswordField autoComplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)" value={pw} onChange={(e) => setPw(e.target.value)} required />
         <PasswordField autoComplete="new-password" placeholder="Repita a nova senha" value={pw2} onChange={(e) => setPw2(e.target.value)} required />

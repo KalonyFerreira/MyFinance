@@ -1,45 +1,77 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Gauge, Lock, Mail, Tags, Target } from "lucide-react";
 import { EASE } from "../lib/constants";
 import { useAuth } from "../lib/auth-context";
 import { FIELD } from "../components/ui/styles";
 import { PasswordField } from "../components/ui/PasswordField";
-import { Pills } from "../components/ui/Pills";
+import { Logo } from "../components/Logo";
+
+type Mode = "in" | "up" | "reset";
+const COPY: Record<Mode, [string, string, string]> = {
+  in: ["Bem-vindo de volta", "Entre para acessar sua conta", "Entrar na conta"],
+  up: ["Crie sua conta", "Leva menos de um minuto", "Criar conta"],
+  reset: ["Recuperar senha", "Enviaremos um link para o seu e-mail", "Enviar link de recuperação"],
+};
+const FEATURES: [typeof Gauge, string][] = [[Gauge, "Visão geral instantânea"], [Tags, "Categorias e orçamentos"], [Target, "Metas e planejamento"]];
 
 export default function Login() {
   const { signIn, signUp, resetPassword } = useAuth();
-  const [reset, setReset] = useState(false);
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<Mode>("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  const go = (m: Mode) => { setMode(m); setMsg(null); };
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true); setMsg(null);
-    const r = reset ? await resetPassword(email) : mode === "in" ? await signIn(email, password) : await signUp(email, password);
+    const r = mode === "reset" ? await resetPassword(email) : mode === "in" ? await signIn(email, password) : await signUp(email, password);
     setBusy(false);
     if (r.error) setMsg({ text: r.error, ok: false });
     else if (r.info) setMsg({ text: r.info, ok: true });
   };
+  const link = "text-[var(--accent)] hover:underline";
+
   return (
-    <div className="grid min-h-dvh place-items-center p-4">
-      <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="glass w-full max-w-sm space-y-4 rounded-3xl p-7">
-        <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#7aa7ff] to-[#5fd0e0] font-bold text-[#0b1020]">M</div>
-          <div><h1 className="text-lg font-semibold">MyFinance</h1><p className="text-xs text-[var(--muted)]">Suas finanças, em qualquer tela.</p></div>
+    <div className="grid min-h-dvh lg:grid-cols-2">
+      <div className="hidden flex-col justify-center gap-10 px-16 lg:flex">
+        <div className="flex items-center gap-3"><Logo size={44} /></div>
+        <div>
+          <h1 className="max-w-lg text-5xl font-semibold leading-[1.1] tracking-tight">Controle suas finanças em um só lugar.</h1>
+          <p className="mt-5 max-w-md text-lg text-[var(--muted)]">Receitas, despesas, contas e orçamentos em tempo real, com a simplicidade que você precisa.</p>
         </div>
-        {reset ? <p className="text-sm text-[var(--muted)]">Informe seu e-mail e enviaremos um link para você criar uma nova senha.</p> : <Pills items={[["in", "Entrar"], ["up", "Criar conta"]]} value={mode} onChange={setMode} id="auth" />}
-        <input className={FIELD} type="email" autoComplete="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        {!reset && <PasswordField autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Senha (mínimo 6 caracteres)" value={password} onChange={(e) => setPassword(e.target.value)} required />}
-        <AnimatePresence>
-          {msg && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className={`text-sm ${msg.ok ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{msg.text}</motion.p>}
-        </AnimatePresence>
-        <button disabled={busy} className="w-full rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[#0b1020] transition hover:brightness-110 active:scale-95 disabled:opacity-60">{busy ? "Aguarde..." : reset ? "Enviar link de recuperação" : mode === "in" ? "Entrar" : "Criar conta"}</button>
-        {(reset || mode === "in") && (
-          <button type="button" onClick={() => { setReset(!reset); setMsg(null); }} className="w-full text-center text-sm text-[var(--accent)] hover:underline">{reset ? "Voltar ao login" : "Esqueci a senha"}</button>
-        )}
-      </motion.form>
+        <ul className="card max-w-sm divide-y divide-[var(--line)]">
+          {FEATURES.map(([Icon, text]) => <li key={text} className="flex items-center gap-3 px-5 py-3.5 text-sm"><Icon size={18} className="text-[var(--accent)]" />{text}</li>)}
+        </ul>
+      </div>
+
+      <div className="grid place-items-center p-4">
+        <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-4 rounded-[28px] p-7 sm:p-9">
+          <div className="flex flex-col items-center gap-1 pb-1 text-center">
+            <img src="/logo-mark.png" alt="" className="h-14 w-14 object-contain lg:hidden" />
+            <h2 className="text-2xl font-semibold tracking-tight">{COPY[mode][0]}</h2>
+            <p className="text-sm text-[var(--muted)]">{COPY[mode][1]}</p>
+          </div>
+          <label className="block space-y-1.5"><span className="text-sm">E-mail</span>
+            <span className="relative block"><Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" /><input className={`${FIELD} pl-10`} type="email" autoComplete="email" placeholder="exemplo@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required /></span>
+          </label>
+          {mode !== "reset" && (
+            <label className="block space-y-1.5"><span className="text-sm">Senha</span>
+              <PasswordField icon={<Lock size={16} />} autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Mínimo 6 caracteres" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            </label>
+          )}
+          {mode === "in" && <div className="text-right text-sm"><button type="button" onClick={() => go("reset")} className={link}>Esqueceu a senha?</button></div>}
+          <AnimatePresence>
+            {msg && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className={`text-sm ${msg.ok ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{msg.text}</motion.p>}
+          </AnimatePresence>
+          <button disabled={busy} className="btn-glow flex w-full items-center justify-center gap-2 py-3">{busy ? "Aguarde..." : <>{COPY[mode][2]}<ArrowRight size={16} /></>}</button>
+          <p className="text-center text-sm text-[var(--muted)]">
+            {mode === "in" ? <>Não tem uma conta? <button type="button" onClick={() => go("up")} className={link}>Criar conta grátis</button></> : <>{mode === "up" ? "Já tem conta? " : ""}<button type="button" onClick={() => go("in")} className={link}>{mode === "up" ? "Entrar" : "Voltar ao login"}</button></>}
+          </p>
+          <p className="flex items-center justify-center gap-1.5 pt-1 text-xs text-[var(--muted)]"><Lock size={12} />Conexão segura</p>
+        </motion.form>
+      </div>
     </div>
   );
 }

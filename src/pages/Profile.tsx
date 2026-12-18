@@ -4,6 +4,8 @@ import { useAuth } from "../lib/auth-context";
 import { useFinance } from "../lib/finance-context";
 import { supabase } from "../lib/supabase";
 import { FIELD } from "../components/ui/styles";
+import { Select } from "../components/ui/Select";
+import { GOALS } from "../lib/constants";
 import { DateField } from "../components/ui/DateField";
 import { PasswordField } from "../components/ui/PasswordField";
 
@@ -17,15 +19,16 @@ type Msg = { area: "p" | "s"; text: string; ok: boolean };
 export default function Profile() {
   const { user, updatePassword } = useAuth();
   const { all, accounts, goals } = useFinance();
-  const meta = (user?.user_metadata ?? {}) as { full_name?: string; phone?: string; birth?: string };
-  const [f, setF] = useState({ name: meta.full_name ?? "", phone: meta.phone ?? "", birth: meta.birth ?? "" });
+  const meta = (user?.user_metadata ?? {}) as { full_name?: string; phone?: string; birth?: string; job?: string; city?: string; uf?: string; goal?: string };
+  const [f, setF] = useState({ name: meta.full_name ?? "", phone: meta.phone ?? "", birth: meta.birth ?? "", job: meta.job ?? "", city: meta.city ?? "", uf: meta.uf ?? "", goal: meta.goal ?? "" });
   const [pw, setPw] = useState({ a: "", b: "" });
   const [msg, setMsg] = useState<Msg | null>(null);
   const initials = (f.name || user?.email || "?").split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((s) => s[0].toUpperCase()).join("");
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), phone: f.phone, birth: f.birth } });
+    if (f.name.trim().split(/\s+/).filter(Boolean).length < 2 || f.phone.replace(/\D/g, "").length < 10 || !f.birth) return setMsg({ area: "p", ok: false, text: "Nome completo, telefone e data de nascimento são obrigatórios." });
+    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), phone: f.phone, birth: f.birth, job: f.job.trim(), city: f.city.trim(), uf: f.uf, goal: f.goal } });
     setMsg({ area: "p", ok: !error, text: error ? "Não foi possível salvar. Tente de novo." : "Dados salvos." });
   };
   const savePassword = async (e: React.FormEvent) => {
@@ -64,6 +67,9 @@ export default function Profile() {
             <input className={`${FIELD} opacity-70 md:col-span-2`} value={user?.email ?? ""} readOnly aria-label="E-mail (não editável)" />
             <input className={FIELD} placeholder="Telefone (DDD + número)" inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: maskPhone(e.target.value) })} />
             <DateField label="Data de nascimento" value={f.birth} onChange={(v) => setF({ ...f, birth: v })} />
+            <input className={FIELD} placeholder="Profissão (opcional)" value={f.job} onChange={(e) => setF({ ...f, job: e.target.value })} />
+            <div className="grid grid-cols-3 gap-3"><input className={`${FIELD} col-span-2`} placeholder="Cidade (opcional)" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /><input className={`${FIELD} uppercase`} placeholder="UF" maxLength={2} value={f.uf} onChange={(e) => setF({ ...f, uf: e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase() })} /></div>
+            <div className="md:col-span-2"><Select value={f.goal || "Objetivo principal (opcional)"} options={GOALS} onChange={(g) => setF({ ...f, goal: g })} /></div>
           </div>
           {note("p")}
           <button className="rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95">Salvar dados</button>
