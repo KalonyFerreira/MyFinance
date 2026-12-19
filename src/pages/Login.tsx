@@ -69,7 +69,6 @@ export default function Login() {
           <p className="text-center text-sm text-[var(--muted)]">
             {mode === "in" ? <>Não tem uma conta? <button type="button" onClick={() => go("up")} className={link}>Criar conta grátis</button></> : <>{mode === "up" ? "Já tem conta? " : ""}<button type="button" onClick={() => go("in")} className={link}>{mode === "up" ? "Entrar" : "Voltar ao login"}</button></>}
           </p>
-          <p className="flex items-center justify-center gap-1.5 pt-1 text-xs text-[var(--muted)]"><Lock size={12} />Conexão segura</p>
         </motion.form>
       </div>
     </div>

@@ -8,6 +8,7 @@ export type Finance = {
   budgets: Record<string, number>; setBudget: (cat: string, v: number) => void;
   del: (t: Tx) => void; add: (f: NewTx) => boolean; notify: (m: string, undo?: () => void) => void;
   toast: Toast | null; setToast: (t: Toast | null) => void;
+  outCats: string[]; addBudget: (name: string, limit: number) => boolean; delBudget: (cat: string) => void;
   accounts: Account[]; transfers: Transfer[]; balances: Record<string, number>;
   addAccount: (name: string, kind: string, initial: number) => void; delAccount: (a: Account) => void;
   transfer: (from: string, to: string, amount: number, note: string) => void; delTransfer: (x: Transfer) => void;

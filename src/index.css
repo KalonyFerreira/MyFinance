@@ -90,9 +90,9 @@ body {
 /* ===== Visual v2 ===== */
 .card { border-radius: 22px; box-shadow: inset 0 1px 0 var(--hi); }
 .hero {
-  border: 1px solid rgba(69, 174, 255, 0.5);
-  background: linear-gradient(160deg, rgba(69, 174, 255, 0.14), rgba(255, 255, 255, 0.04) 60%);
-  box-shadow: 0 0 0 1px rgba(69, 174, 255, 0.08), 0 0 44px -10px rgba(69, 174, 255, 0.45), inset 0 1px 0 var(--hi);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(69, 174, 255, 0.1), rgba(255, 255, 255, 0.03) 65%);
+  box-shadow: inset 0 1px 0 var(--hi);
 }
 .sheet {
   background: var(--sheet);
@@ -102,11 +102,11 @@ body {
   box-shadow: var(--shadow-float);
 }
 .btn-glow {
-  background: linear-gradient(180deg, #63c4ff, #2f8fe8);
+  background: var(--accent);
   color: #06101f;
   font-weight: 600;
   border-radius: 9999px;
-  box-shadow: 0 10px 26px -8px rgba(69, 174, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s, filter 0.15s;
 }
 .btn-glow:hover { filter: brightness(1.08); }

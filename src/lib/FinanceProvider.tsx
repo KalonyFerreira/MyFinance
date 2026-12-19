@@ -5,12 +5,15 @@ import type { NewTx } from "./finance-context";
 import { FinanceCtx } from "./finance-context";
 import { LOCAL_SEED_MAX_ID } from "../data/seed";
 import { supabase } from "./supabase";
+import { CATS, OUT, PALETTE } from "./constants";
 
 const DEFAULT_BUDGETS: Record<string, number> = { Moradia: 1200, Mercado: 600, Lazer: 200, Transporte: 250, Outros: 150 };
 type Row = { id: string; description: string; amount: number | string; type: Kind; category: string; date: string; account_id: string | null };
 const fromRow = (r: Row): Tx => ({ id: r.id, desc: r.description, value: Number(r.amount), type: r.type, cat: r.category, date: r.date, acc: r.account_id });
 type GRow = { id: string; name: string; target: number | string; deadline: string | null };
 type CRow = { id: string; goal_id: string; amount: number | string; created_at: string };
+type BRow = { category: string; monthly_limit: number | string; color: string | null };
+const defaultMonth = () => { const d = new Date().toLocaleDateString("sv-SE").slice(0, 7); return d >= "2026-01" && d <= "2027-12" ? d : "2026-12"; };
 const toRow = (t: Tx, userId: string) => ({ id: t.id, user_id: userId, description: t.desc, amount: t.value, type: t.type, category: t.cat, date: t.date, account_id: t.acc });
 const uid = () => "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
 
@@ -52,7 +55,7 @@ async function importLocal(userId: string): Promise<Tx[]> {
 export function FinanceProvider({ children, userId }: { children: ReactNode; userId: string }) {
   const [txs, setTxs] = useState<Tx[]>([]);
   const [saved, setSaved] = useState<Record<string, number>>({});
-  const [month, setMonth] = useState("2026-12");
+  const [month, setMonth] = useState(defaultMonth);
   const [modalOpen, setModalOpenRaw] = useState(false);
   const [editing, setEditing] = useState<Tx | null>(null);
   const [goals, setGoals] = useState<Goal[]>([]);
@@ -75,7 +78,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     (async () => {
       const [t, b, g, c, a, tr, bl, rc] = await Promise.all([
         supabase.from("transactions").select("*").order("date", { ascending: false }).order("created_at", { ascending: false }),
-        supabase.from("budgets").select("category, monthly_limit"),
+        supabase.from("budgets").select("category, monthly_limit, color"),
         supabase.from("goals").select("id, name, target, deadline").order("created_at"),
         supabase.from("goal_contributions").select("id, goal_id, amount, created_at").order("created_at", { ascending: false }),
         supabase.from("accounts").select("id, name, kind, initial_balance").order("created_at"),
@@ -89,7 +92,20 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
       if (!t.error && loaded.length === 0) loaded = await importLocal(userId);
       if (!alive) return;
       setTxs(loaded);
-      setSaved(Object.fromEntries((b.data ?? []).map((x) => [x.category as string, Number(x.monthly_limit)])));
+      let rows = (b.data ?? []) as BRow[];
+      if (!b.error) {
+        const { data: u } = await supabase.auth.getUser();
+        if (!u.user?.user_metadata?.budgets_seeded) {
+          const missing = Object.entries(DEFAULT_BUDGETS).filter(([c]) => !rows.some((r) => r.category === c));
+          if (missing.length) {
+            const { error } = await supabase.from("budgets").insert(missing.map(([category, monthly_limit]) => ({ user_id: userId, category, monthly_limit })));
+            if (!error) rows = [...rows, ...missing.map(([category, monthly_limit]): BRow => ({ category, monthly_limit, color: null }))];
+          }
+          await supabase.auth.updateUser({ data: { budgets_seeded: true } });
+        }
+      }
+      rows.forEach((r) => { if (r.color && !CATS[r.category]) CATS[r.category] = r.color; });
+      setSaved(Object.fromEntries(rows.map((r) => [r.category, Number(r.monthly_limit)])));
       const cs = (c.data ?? []) as CRow[];
       setGoals(((g.data ?? []) as GRow[]).map((r) => ({ id: r.id, name: r.name, target: Number(r.target), deadline: r.deadline,
         contributions: cs.filter((x) => x.goal_id === r.id).map((x) => ({ id: x.id, amount: Number(x.amount), date: x.created_at })) })));
@@ -258,6 +274,27 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     setModalOpen(false); notify("Transação salva");
     return true;
   };
+  const outCats = Array.from(new Set([...OUT, ...Object.keys(saved)]));
+  const addBudget = (name: string, limit: number) => {
+    if (Object.keys(saved).some((c) => c.toLowerCase() === name.toLowerCase())) return false;
+    const taken = Object.values(CATS);
+    const color = CATS[name] ? null : PALETTE.find((c) => !taken.includes(c)) ?? "#a3a9c2";
+    if (color) CATS[name] = color;
+    setSaved((b) => ({ ...b, [name]: limit }));
+    supabase.from("budgets").insert({ user_id: userId, category: name, monthly_limit: limit, color }).then(({ error }) => {
+      if (error) { setSaved((b) => { const n = { ...b }; delete n[name]; return n; }); notify("Não foi possível criar o orçamento."); }
+    });
+    notify("Orçamento criado");
+    return true;
+  };
+  const delBudget = (cat: string) => {
+    const old = saved[cat];
+    setSaved((b) => { const n = { ...b }; delete n[cat]; return n; });
+    supabase.from("budgets").delete().eq("category", cat).then(({ error }) => {
+      if (error) { setSaved((b) => ({ ...b, [cat]: old })); notify("Não foi possível excluir o orçamento."); }
+    });
+    notify("Orçamento excluído");
+  };
   const setBudget = (cat: string, v: number) => {
     setSaved((b) => ({ ...b, [cat]: v }));
     supabase.from("budgets").upsert({ user_id: userId, category: cat, monthly_limit: v }, { onConflict: "user_id,category" }).then(({ error }) => {
@@ -265,7 +302,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
     });
   };
   return (
-    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: { ...DEFAULT_BUDGETS, ...saved }, setBudget, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, bills, addBill, payBill, delBill, recurring, addRecurring, delRecurring, pending, generate, all: txs, notify, toast, setToast, modalOpen, setModalOpen }}>
+    <FinanceCtx.Provider value={{ month, setMonth, ready, list, income: sum("in"), expense: sum("out"), byCat, budgets: saved, setBudget, addBudget, delBudget, outCats, del, add, editing, openEdit, update, prev, total, goals, addGoal, delGoal, contribute, accounts, transfers, balances, addAccount, delAccount, transfer, delTransfer, bills, addBill, payBill, delBill, recurring, addRecurring, delRecurring, pending, generate, all: txs, notify, toast, setToast, modalOpen, setModalOpen }}>
       {children}
     </FinanceCtx.Provider>
   );

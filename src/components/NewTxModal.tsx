@@ -8,7 +8,7 @@ import { Pills } from "./ui/Pills";
 import { Select } from "./ui/Select";
 
 export function NewTxModal() {
-  const { modalOpen: open, setModalOpen: setOpen, accounts, add, editing, update } = useFinance();
+  const { modalOpen: open, setModalOpen: setOpen, accounts, outCats, add, editing, update } = useFinance();
   const [err, setErr] = useState("");
   const [form, setForm] = useState({ desc: "", value: "", type: "out" as Kind, cat: "Moradia", acc: "" });
   const shake = useAnimationControls();
@@ -38,7 +38,7 @@ export function NewTxModal() {
                 <Pills<Kind> items={[["out", "Despesa"], ["in", "Receita"]]} value={form.type} onChange={(t) => setForm({ ...form, type: t, cat: t === "out" ? OUT[0] : INC[0] })} id="seg" />
                 <input autoFocus className={FIELD} placeholder="Descrição" value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} />
                 <input className={FIELD} placeholder="Valor (ex.: 49,90)" inputMode="decimal" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />
-                <Select value={form.cat} options={form.type === "out" ? OUT : INC} onChange={(c) => setForm({ ...form, cat: c })} />
+                <Select value={form.cat} options={form.type === "out" ? outCats : INC} onChange={(c) => setForm({ ...form, cat: c })} />
                 {accounts.length > 0 && (
                   <Select value={accounts.find((a) => a.id === form.acc)?.name ?? "Sem conta"} options={["Sem conta", ...accounts.map((a) => a.name)]} onChange={(n) => setForm({ ...form, acc: accounts.find((a) => a.name === n)?.id ?? "" })} />
                 )}

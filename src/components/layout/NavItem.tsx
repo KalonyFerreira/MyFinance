@@ -9,7 +9,7 @@ export function NavItem({ item, collapsed = false, layoutId, onClick }: { item: 
     <NavLink to={item.to} end={item.to === "/"} onClick={onClick} aria-label={item.label} className="group relative block">
       {({ isActive }) => (
         <>
-          {isActive && <motion.span layoutId={layoutId} className="absolute inset-0 rounded-xl border border-[var(--accent)]/50 bg-[var(--accent)]/10 shadow-[0_0_22px_-6px_var(--accent)]" transition={{ duration: 0.35, ease: EASE }} />}
+          {isActive && <motion.span layoutId={layoutId} className="absolute inset-0 rounded-xl bg-[var(--accent)]/12" transition={{ duration: 0.35, ease: EASE }} />}
           <span className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${collapsed ? "justify-center" : ""} ${isActive ? "text-[var(--text)]" : "text-[var(--muted)] hover:text-[var(--text)]"}`}>
             <Icon size={19} strokeWidth={1.8} className={isActive ? "text-[var(--accent)]" : ""} />
             {!collapsed && <span>{item.label}</span>}

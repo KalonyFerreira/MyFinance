@@ -16,7 +16,7 @@ const diff = (d: string) => Math.round((new Date(`${d}T00:00:00`).getTime() - ne
 const br = (d: string) => d.split("-").reverse().join("/");
 
 export default function Bills() {
-  const { bills, addBill, payBill, delBill } = useFinance();
+  const { bills, addBill, payBill, delBill, outCats } = useFinance();
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ type: "out" as Kind, desc: "", value: "", cat: "Moradia", due: today() });
   const [err, setErr] = useState("");
@@ -45,7 +45,7 @@ export default function Bills() {
               <div className="md:col-span-2"><Pills<Kind> items={[["out", "A pagar"], ["in", "A receber"]]} value={f.type} onChange={(t) => setF({ ...f, type: t, cat: t === "out" ? OUT[0] : INC[0] })} id="billtype" /></div>
               <input className={FIELD} placeholder="Descrição (ex.: Internet)" value={f.desc} onChange={(e) => setF({ ...f, desc: e.target.value })} />
               <input className={FIELD} placeholder="Valor" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} />
-              <Select value={f.cat} options={f.type === "out" ? OUT : INC} onChange={(c) => setF({ ...f, cat: c })} />
+              <Select value={f.cat} options={f.type === "out" ? outCats : INC} onChange={(c) => setF({ ...f, cat: c })} />
               <DateField label="Vencimento" value={f.due} onChange={(v) => setF({ ...f, due: v })} />
               {err && <p className="text-sm text-[var(--neg)] md:col-span-2">{err}</p>}
               <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-2">Cadastrar</button>

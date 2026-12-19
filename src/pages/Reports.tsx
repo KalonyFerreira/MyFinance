@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CATS, EASE, MONTHS } from "../lib/constants";
+import { CATS, EASE, MONTH_NAMES } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import type { Kind, Tx } from "../lib/types";
@@ -10,7 +10,9 @@ const cats = (all: Tx[], m: string) => all.filter((t) => t.date.startsWith(m) &&
 
 export default function Reports() {
   const { all, month } = useFinance();
-  const series = MONTHS.map(([k, l]) => ({ k, l, inc: sum(all, k, "in"), exp: sum(all, k, "out") }));
+  const [yy, mm] = month.split("-").map(Number);
+  const base = mm <= 6 ? 1 : 7;
+  const series = Array.from({ length: 6 }, (_, i) => { const n = base + i, k = `${yy}-${String(n).padStart(2, "0")}`; return { k, l: MONTH_NAMES[n - 1], inc: sum(all, k, "in"), exp: sum(all, k, "out") }; });
   const max = Math.max(1, ...series.flatMap((s) => [s.inc, s.exp]));
   const cur = cats(all, month), old = cats(all, prevKey(month));
   const rows = Object.keys({ ...cur, ...old }).map((c) => ({ c, now: cur[c] || 0, was: old[c] || 0 })).sort((a, b) => b.now - a.now);

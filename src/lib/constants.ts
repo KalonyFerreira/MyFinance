@@ -11,3 +11,8 @@ export const FILTERS: [Filter, string][] = [["all", "Todas"], ["in", "Receitas"]
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const GOALS = ["Organizar meus gastos", "Economizar dinheiro", "Sair das dívidas", "Alcançar uma meta", "Acompanhar investimentos"];
+
+export const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+export const YEARS = [2026, 2027];
+// Cores extras para orçamentos novos (nenhuma repete as cores das categorias padrão)
+export const PALETTE = ["#b99cff", "#ff9de2", "#ffb36b", "#9be564", "#4fd1c5", "#e6a0ff", "#ffd166", "#8fb8ff", "#ff7a90", "#c3e88d", "#7fdbda", "#d4a5ff"];

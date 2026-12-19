@@ -16,7 +16,7 @@ const label = (f: Freq) => FREQ.find(([k]) => k === f)![1];
 const br = (d: string) => d.split("-").reverse().join("/");
 
 export default function Recurring() {
-  const { recurring, addRecurring, delRecurring, pending, generate } = useFinance();
+  const { recurring, addRecurring, delRecurring, pending, generate, outCats } = useFinance();
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ type: "out" as Kind, desc: "", value: "", cat: "Moradia", freq: "monthly" as Freq, start: new Date().toLocaleDateString("sv-SE"), end: "" });
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export default function Recurring() {
               <div className="md:col-span-2"><Pills<Kind> items={[["out", "Despesa"], ["in", "Receita"]]} value={f.type} onChange={(t) => setF({ ...f, type: t, cat: t === "out" ? OUT[0] : INC[0] })} id="rectype" /></div>
               <input className={FIELD} placeholder="Descrição (ex.: Aluguel, Salário)" value={f.desc} onChange={(e) => setF({ ...f, desc: e.target.value })} />
               <input className={FIELD} placeholder="Valor" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} />
-              <Select value={f.cat} options={f.type === "out" ? OUT : INC} onChange={(c) => setF({ ...f, cat: c })} />
+              <Select value={f.cat} options={f.type === "out" ? outCats : INC} onChange={(c) => setF({ ...f, cat: c })} />
               <Select value={label(f.freq)} options={FREQ.map(([, l]) => l)} onChange={(l) => setF({ ...f, freq: FREQ.find(([, x]) => x === l)![0] })} />
               <DateField label="Início" value={f.start} onChange={(v) => setF({ ...f, start: v })} />
               <DateField label="Término (opcional)" value={f.end} onChange={(v) => setF({ ...f, end: v })} />

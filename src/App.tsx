@@ -6,23 +6,20 @@ import { FinanceProvider } from "./lib/FinanceProvider";
 import { useAuth } from "./lib/auth-context";
 import { envOk } from "./lib/supabase";
 import { Sk } from "./components/ui/Feedback";
+import { Layout } from "./components/layout/Layout";
 import Login from "./pages/Login";
 import NewPassword from "./pages/NewPassword";
-import Reports from "./pages/Reports";
-import Profile from "./pages/Profile";
 import Onboarding from "./pages/Onboarding";
-import Settings from "./pages/Settings";
-import Insights from "./pages/Insights";
-import { Layout } from "./components/layout/Layout";
-import { NAV } from "./components/layout/nav";
 import Overview from "./pages/Overview";
 import Transactions from "./pages/Transactions";
-import Goals from "./pages/Goals";
-import Budgets from "./pages/Budgets";
 import Accounts from "./pages/Accounts";
-import Bills from "./pages/Bills";
-import Recurring from "./pages/Recurring";
-import Placeholder from "./pages/Placeholder";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import About from "./pages/About";
+import { Agenda, Analytics, Planning } from "./pages/Sections";
+
+// rotas antigas continuam funcionando (favoritos, links)
+const REDIRECTS: [string, string][] = [["orcamentos", "/planejamento"], ["metas", "/planejamento"], ["vencimentos", "/agenda"], ["recorrentes", "/agenda"], ["relatorios", "/analises"], ["insights", "/analises"]];
 
 export default function App() {
   const { user, loading, recovering } = useAuth();
@@ -38,23 +35,20 @@ export default function App() {
   if (recovering) return <NewPassword />;
   if (!user) return <Login />;
   if (!user.user_metadata?.onboarded) return <Onboarding />;
-  const soon = NAV.flatMap((g) => g.items).filter((i) => i.soon);
   return (
     <FinanceProvider key={user.id} userId={user.id}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
           <Route path="transacoes" element={<Transactions />} />
-          <Route path="perfil" element={<Profile />} />
-          <Route path="configuracoes" element={<Settings />} />
-          <Route path="relatorios" element={<Reports />} />
-          <Route path="insights" element={<Insights />} />
-          <Route path="vencimentos" element={<Bills />} />
-          <Route path="recorrentes" element={<Recurring />} />
           <Route path="contas" element={<Accounts />} />
-          <Route path="orcamentos" element={<Budgets />} />
-          <Route path="metas" element={<Goals />} />
-          {soon.map((i) => <Route key={i.to} path={i.to.slice(1)} element={<Placeholder />} />)}
+          <Route path="agenda" element={<Agenda />} />
+          <Route path="planejamento" element={<Planning />} />
+          <Route path="analises" element={<Analytics />} />
+          <Route path="configuracoes" element={<Settings />} />
+          <Route path="perfil" element={<Profile />} />
+          <Route path="sobre" element={<About />} />
+          {REDIRECTS.map(([p, to]) => <Route key={p} path={p} element={<Navigate to={to} replace />} />)}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

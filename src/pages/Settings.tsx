@@ -6,12 +6,14 @@ import { applyTheme, getTheme } from "../lib/theme";
 import type { Theme } from "../lib/theme";
 import { FIELD } from "../components/ui/styles";
 import { Pills } from "../components/ui/Pills";
+import { DevTools } from "../components/DevTools";
 
 const THEMES: [Theme, string][] = [["dark", "Escuro"], ["light", "Claro"], ["system", "Sistema"]];
 
 export default function Settings() {
   const { user, signOut } = useAuth();
   const fin = useFinance();
+  const isDev = !!user?.email && user.email === (import.meta.env.VITE_DEV_EMAIL as string | undefined);
   const [theme, setTheme] = useState<Theme>(getTheme());
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,6 +59,8 @@ export default function Settings() {
         <p className="text-sm text-[var(--muted)]">Atalhos de teclado</p>
         <p className="text-sm"><kbd className="rounded bg-white/10 px-1.5">N</kbd> nova transação · <kbd className="rounded bg-white/10 px-1.5">Esc</kbd> fechar janelas</p>
       </div>
+
+      {isDev && <DevTools />}
 
       <div className="card space-y-3 border-[var(--neg)]/40 p-5">
         <p className="text-sm text-[var(--neg)]">Zona de perigo</p>

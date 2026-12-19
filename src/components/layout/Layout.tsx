@@ -9,13 +9,12 @@ import { Drawer } from "./Drawer";
 import { Logo } from "../Logo";
 import { NewTxModal } from "../NewTxModal";
 import { Toaster } from "../Toaster";
-import { Pills } from "../ui/Pills";
+import { PeriodPicker } from "../PeriodPicker";
 import { Sk } from "../ui/Feedback";
-import { MONTHS } from "../../lib/constants";
 import { useFinance } from "../../lib/finance-context";
 import { useAuth } from "../../lib/auth-context";
 
-const MONTH_PAGES = ["/", "/transacoes", "/orcamentos", "/relatorios", "/insights"];
+const MONTH_PAGES = ["/", "/transacoes", "/planejamento", "/analises"];
 const at = (path: string, p: string) => (p === "/" ? path === "/" : path.startsWith(p));
 
 export function Layout() {
@@ -65,11 +64,11 @@ export function Layout() {
         <header className="mb-5 flex flex-col gap-4 lg:mb-6 lg:flex-row lg:items-center lg:justify-between">
           <motion.div key={title} initial={{ opacity: 0, y: 8, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.3 }}>
             {home ? (
-              <><h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Olá, {first} 👋</h1><p className="mt-0.5 text-sm text-[var(--muted)]">{hello}, veja seu resumo financeiro</p></>
+              <><h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Olá, {first}</h1><p className="mt-0.5 text-sm text-[var(--muted)]">{hello}</p></>
             ) : <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>}
           </motion.div>
           <div className="flex items-center gap-3">
-            {showMonth && <div className="min-w-0 overflow-x-auto"><Pills items={MONTHS} value={month} onChange={setMonth} id="month" /></div>}
+            {showMonth && <PeriodPicker value={month} onChange={setMonth} />}
             {canAdd && <button onClick={() => setModalOpen(true)} className="btn-glow hidden items-center gap-2 px-5 py-2.5 text-sm lg:inline-flex"><Plus size={16} />Nova transação</button>}
             <span className="hidden lg:block">{avatar}</span>
           </div>
@@ -82,7 +81,6 @@ export function Layout() {
       </main>
       <BottomBar />
       <Drawer open={drawer} onClose={() => setDrawer(false)} />
-      {canAdd && <button onClick={() => setModalOpen(true)} aria-label="Nova transação" className="btn-glow fixed right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-30 grid h-14 w-14 place-items-center lg:hidden"><Plus size={24} /></button>}
       <NewTxModal />
       <Toaster />
     </div>

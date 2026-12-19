@@ -11,7 +11,7 @@ import { useFinance } from "../lib/finance-context";
     <motion.li key={t.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.3, ease: EASE }}
       className="group flex items-center justify-between rounded-2xl px-3 py-3 transition hover:bg-white/5">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border text-sm font-semibold" style={{ color: CATS[t.cat], borderColor: `${CATS[t.cat]}99`, background: `${CATS[t.cat]}1f`, boxShadow: `0 0 14px -5px ${CATS[t.cat]}` }}>{t.cat[0]}</span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ color: CATS[t.cat], background: `${CATS[t.cat]}26` }}>{t.cat[0]}</span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{t.desc}</p>
           <p className="text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}</p>

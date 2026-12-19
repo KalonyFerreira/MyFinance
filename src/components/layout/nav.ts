@@ -1,25 +1,23 @@
-import { ArrowLeftRight, BarChart3, CalendarClock, LayoutDashboard, PieChart, Repeat, Settings, Sparkles, Target, User, Wallet } from "lucide-react";
+import { ArrowLeftRight, BarChart3, CalendarClock, Info, LayoutDashboard, Settings, Target, User, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type NavDef = { to: string; label: string; icon: LucideIcon; soon?: string };
 export const NAV: { group: string; items: NavDef[] }[] = [
-  { group: "Principal", items: [{ to: "/", label: "Visão geral", icon: LayoutDashboard }] },
-  { group: "Finanças", items: [
+  { group: "Principal", items: [
+    { to: "/", label: "Visão geral", icon: LayoutDashboard },
     { to: "/transacoes", label: "Transações", icon: ArrowLeftRight },
+  ] },
+  { group: "Finanças", items: [
     { to: "/contas", label: "Contas e carteiras", icon: Wallet },
-    { to: "/vencimentos", label: "Contas e vencimentos", icon: CalendarClock },
-    { to: "/recorrentes", label: "Recorrências", icon: Repeat },
+    { to: "/agenda", label: "Agenda", icon: CalendarClock },
   ] },
-  { group: "Planejamento", items: [
-    { to: "/orcamentos", label: "Orçamentos", icon: PieChart },
-    { to: "/metas", label: "Metas", icon: Target },
-  ] },
-  { group: "Inteligência", items: [
-    { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
-    { to: "/insights", label: "Insights", icon: Sparkles },
+  { group: "Planejar e analisar", items: [
+    { to: "/planejamento", label: "Planejamento", icon: Target },
+    { to: "/analises", label: "Análises", icon: BarChart3 },
   ] },
   { group: "Preferências", items: [
     { to: "/configuracoes", label: "Configurações", icon: Settings },
     { to: "/perfil", label: "Perfil", icon: User },
+    { to: "/sobre", label: "Sobre", icon: Info },
   ] },
 ];
