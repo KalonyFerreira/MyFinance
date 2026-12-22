@@ -18,7 +18,7 @@ type Msg = { area: "p" | "s"; text: string; ok: boolean };
 
 export default function Profile() {
   const { user, updatePassword } = useAuth();
-  const { all, accounts, goals } = useFinance();
+  const { all, recurring, goals } = useFinance();
   const meta = (user?.user_metadata ?? {}) as { full_name?: string; phone?: string; birth?: string; job?: string; city?: string; uf?: string; goal?: string };
   const [f, setF] = useState({ name: meta.full_name ?? "", phone: meta.phone ?? "", birth: meta.birth ?? "", job: meta.job ?? "", city: meta.city ?? "", uf: meta.uf ?? "", goal: meta.goal ?? "" });
   const [pw, setPw] = useState({ a: "", b: "" });
@@ -53,7 +53,7 @@ export default function Profile() {
         <p className="mt-4 text-lg font-semibold">{f.name || "Sem nome"}</p>
         <p className="break-all text-sm text-[var(--muted)]">{user?.email}</p>
         <dl className="mt-6 w-full space-y-2 text-left text-sm">
-          {[["Transações", all.length], ["Contas", accounts.length], ["Metas", goals.length]].map(([k, v]) => <div key={k} className="flex justify-between"><dt className="text-[var(--muted)]">{k}</dt><dd>{v}</dd></div>)}
+          {[["Transações", all.length], ["Recorrências", recurring.length], ["Metas", goals.length]].map(([k, v]) => <div key={k} className="flex justify-between"><dt className="text-[var(--muted)]">{k}</dt><dd>{v}</dd></div>)}
           <div className="flex justify-between"><dt className="text-[var(--muted)]">Conta criada em</dt><dd>{when(user?.created_at)}</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-[var(--muted)]">Último acesso</dt><dd className="text-right">{when(user?.last_sign_in_at, true)}</dd></div>
         </dl>

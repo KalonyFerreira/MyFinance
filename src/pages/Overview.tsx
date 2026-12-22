@@ -1,11 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeftRight, CreditCard, FileText, Plus, TrendingDown, TrendingUp } from "lucide-react";
+import { CreditCard, FileText, Plus, TrendingDown, TrendingUp } from "lucide-react";
 import { CATS } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { empty } from "../components/ui/Empty";
 import { TxRow } from "../components/TxRow";
+import { ScheduledRow } from "../components/ScheduledRow";
 import { BigMoney, Money } from "../components/ui/Money";
 import { Tilt } from "../components/ui/Tilt";
 import { Donut } from "../components/ui/Donut";
@@ -14,12 +15,14 @@ const delta = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : "−
 
 export default function Overview() {
   const nav = useNavigate();
-  const { list, income, expense, byCat, prev, total, bills, setModalOpen, month } = useFinance();
+  const { list, income, expense, byCat, prev, total, projected, scheduled, invoices, setModalOpen, month } = useFinance();
   const monthName = new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1).toLocaleDateString("pt-BR", { month: "long" });
   const net = income - expense;
   const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const upcoming = bills.filter((b) => !b.paid).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 3);
-  const shortcuts: [string, typeof FileText, string][] = [["Transferir", ArrowLeftRight, "/contas"], ["Extrato", FileText, "/transacoes"], ["Pagar", CreditCard, "/agenda"]];
+  const in10 = new Date(Date.now() + 10 * 864e5).toLocaleDateString("sv-SE");
+  const next = scheduled.filter((t) => t.date <= in10).slice(0, 5);
+  const dueInvoices = invoices.filter((i) => i.remaining > 0 && i.due <= in10);
+  const shortcuts: [string, typeof FileText, string][] = [["Extrato", FileText, "/transacoes"], ["Pagamentos", CreditCard, "/pagamentos"]];
   const stat = (label: string, Icon: typeof TrendingUp, tone: string, value: number, d: string) => (
     <div className="card flex flex-col justify-between p-4 lg:p-5">
       <p className="flex items-center gap-2 text-sm text-[var(--muted)]"><Icon size={16} className={tone} />{label}</p>
@@ -34,6 +37,7 @@ export default function Overview() {
           <p className="text-sm text-[var(--muted)]">Saldo atual</p>
           <p className="mt-1 text-4xl font-semibold tracking-tight"><BigMoney value={total} /></p>
           <span className={`mt-3 inline-flex rounded-lg px-2.5 py-1 text-xs font-medium ${net >= 0 ? "bg-[var(--pos)]/15 text-[var(--pos)]" : "bg-[var(--neg)]/15 text-[var(--neg)]"}`}>{net >= 0 ? "+" : "−"} {brl(Math.abs(net))} em {monthName}</span>
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-white/5 px-3 py-2 text-sm"><span className="text-[var(--muted)]">Saldo projetado · 30 dias</span><span className="font-semibold"><Money value={projected} /></span></div>
           <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-4 lg:hidden">
             <button onClick={() => setModalOpen(true)} className="btn-glow inline-flex items-center gap-1.5 px-4 py-2.5 text-sm"><Plus size={16} />Nova transação</button>
             {shortcuts.map(([label, Icon, to]) => (
@@ -73,12 +77,18 @@ export default function Overview() {
         </div>
       </section>
 
-      {upcoming.length > 0 && (
-        <section className="card p-5">
-          <div className="mb-2 flex items-center justify-between"><p className="text-sm font-medium">Próximos vencimentos</p><button onClick={() => nav("/agenda")} className="text-xs text-[var(--accent)] hover:underline">Ver todos</button></div>
-          <ul>{upcoming.map((b) => <li key={b.id} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="truncate">{b.desc}</span><span className="shrink-0 text-[var(--muted)]">{b.due.split("-").reverse().join("/")} · {brl(b.value)}</span></li>)}</ul>
-        </section>
-      )}
+      <section className="card p-5">
+        <div className="mb-2 flex items-center justify-between"><p className="text-sm font-medium">Próximos lançamentos</p><button onClick={() => nav("/transacoes")} className="text-xs text-[var(--accent)] hover:underline">Ver todos</button></div>
+        <ul><AnimatePresence initial={false}>{next.map((t) => <ScheduledRow key={t.id} t={t} />)}</AnimatePresence></ul>
+        {dueInvoices.length > 0 && (
+          <ul className="mt-1">{dueInvoices.map((i) => (
+            <li key={i.key} className="flex items-center justify-between gap-3 rounded-2xl px-3 py-3 text-sm hover:bg-white/5">
+              <span className="min-w-0"><span className="block truncate font-medium">Fatura {i.card.name}</span><span className="text-xs text-[var(--muted)]">vence {i.due.split("-").reverse().join("/")}{i.state === "overdue" ? " · atrasada" : ""}</span></span>
+              <span className="flex shrink-0 items-center gap-3"><span className="font-medium text-[var(--neg)]">− {brl(i.remaining)}</span><button onClick={() => nav("/pagamentos", { state: { tab: 1 } })} className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium hover:bg-white/15">Pagar</button></span>
+            </li>))}</ul>
+        )}
+        {next.length === 0 && dueInvoices.length === 0 && empty("Nenhum lançamento previsto nos próximos 10 dias.")}
+      </section>
     </div>
   );
 }

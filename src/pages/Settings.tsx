@@ -21,14 +21,14 @@ export default function Settings() {
 
   const choose = (t: Theme) => { setTheme(t); applyTheme(t); supabase.auth.updateUser({ data: { theme: t } }); };
   const backup = () => {
-    const data = { exportadoEm: new Date().toISOString(), transacoes: fin.all, orcamentos: fin.budgets, metas: fin.goals, contas: fin.accounts, transferencias: fin.transfers, vencimentos: fin.bills, recorrencias: fin.recurring };
+    const data = { exportadoEm: new Date().toISOString(), transacoes: fin.all, orcamentos: fin.budgets, metas: fin.goals, agendados: fin.scheduled, cartoes: fin.cards, comprasCartao: fin.purchases, pagamentosFatura: fin.payments, recorrencias: fin.recurring };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     a.download = "myfinance-backup.json"; a.click(); URL.revokeObjectURL(a.href);
   };
   const wipe = async () => {
     setBusy(true); setMsg("");
-    for (const table of ["transactions", "bills", "recurring", "goals", "transfers", "accounts", "budgets"]) {
+    for (const table of ["card_payments", "card_installments", "card_purchases", "cards", "transactions", "bills", "recurring", "goals", "transfers", "accounts", "budgets"]) {
       const { error } = await supabase.from(table).delete().not("user_id", "is", null);
       if (error) { setBusy(false); setMsg("Não foi possível apagar tudo. Tente de novo."); return; }
     }

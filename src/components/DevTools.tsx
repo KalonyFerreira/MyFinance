@@ -11,8 +11,8 @@ export function DevTools() {
   const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "";
   const rows: [string, string | number][] = [
     ["Modo", import.meta.env.MODE], ["Projeto Supabase", url.replace("https://", "")], ["ID do usuário", user?.id ?? "—"],
-    ["Transações", f.all.length], ["Contas", f.accounts.length], ["Transferências", f.transfers.length], ["Metas", f.goals.length],
-    ["Orçamentos", Object.keys(f.budgets).length], ["Vencimentos", f.bills.length], ["Recorrências", f.recurring.length],
+    ["Transações realizadas", f.all.length], ["Lançamentos futuros", f.scheduled.length], ["Metas", f.goals.length], ["Cartões", f.cards.length], ["Faturas", f.invoices.length],
+    ["Orçamentos", Object.keys(f.budgets).length], ["Recorrências", f.recurring.length],
   ];
   const test = async () => {
     setPing("testando...");

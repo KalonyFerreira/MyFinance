@@ -1,12 +1,12 @@
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
-import { LayoutDashboard, ArrowLeftRight, Target, User, Wallet } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, Target, User, CreditCard } from "lucide-react";
 import { EASE } from "../../lib/constants";
 
 const TABS = [
   { to: "/", label: "Visão geral", icon: LayoutDashboard },
   { to: "/transacoes", label: "Transações", icon: ArrowLeftRight },
-  { to: "/contas", label: "Carteiras", icon: Wallet },
+  { to: "/pagamentos", label: "Pagamentos", icon: CreditCard },
   { to: "/planejamento", label: "Planejamento", icon: Target },
   { to: "/perfil", label: "Perfil", icon: User },
 ];

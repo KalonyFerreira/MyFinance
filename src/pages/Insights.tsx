@@ -10,7 +10,7 @@ const COLOR: Record<Tone, string> = { pos: "var(--pos)", neg: "var(--neg)", warn
 const pct = (a: number, b: number) => Math.round((Math.abs(a - b) / b) * 100);
 
 export default function Insights() {
-  const { all, list, income, expense, byCat, prev, budgets, bills, month } = useFinance();
+  const { all, list, income, expense, byCat, prev, budgets, scheduled, month } = useFinance();
   const [y, m] = month.split("-").map(Number);
   const pm = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
   const prevCat = all.filter((t) => t.date.startsWith(pm) && t.type === "out").reduce<Record<string, number>>((o, t) => ({ ...o, [t.cat]: (o[t.cat] || 0) + t.value }), {});
@@ -42,7 +42,7 @@ export default function Insights() {
     else if (spent >= lim * 0.8) items.push({ tone: "warn", title: `${c} perto do limite`, text: `Já usou ${Math.round((spent / lim) * 100)}% do orçamento (${brl(spent)} de ${brl(lim)}).` });
   });
   const today = new Date().toLocaleDateString("sv-SE");
-  const late = bills.filter((b) => !b.paid && b.due < today);
+  const late = scheduled.filter((b) => b.type === "out" && b.date < today);
   if (late.length) items.push({ tone: "neg", title: `${late.length} vencimento(s) atrasado(s)`, text: `Total de ${brl(late.reduce((s, b) => s + b.value, 0))} em contas passadas do prazo.` });
 
   return (

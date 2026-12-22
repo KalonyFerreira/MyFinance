@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
-import { LayoutGrid, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Info, LayoutGrid, Plus } from "lucide-react";
 import { NAV } from "./nav";
 import { Sidebar } from "./Sidebar";
 import { BottomBar } from "./BottomBar";
@@ -15,13 +15,26 @@ import { useFinance } from "../../lib/finance-context";
 import { useAuth } from "../../lib/auth-context";
 
 const MONTH_PAGES = ["/", "/transacoes", "/planejamento", "/analises"];
+const INFO: Record<string, string> = {
+  "/": "Seu painel: o dinheiro disponível agora, a projeção dos próximos 30 dias e o que entra e sai neste mês.",
+  "/transacoes": "Tudo o que já aconteceu e o que está por vir. Use os filtros para ver lançamentos realizados, futuros ou ambos.",
+  "/pagamentos": "Tudo o que precisa ser pago ou recebido: contas pendentes, faturas de cartão, compras parceladas e recorrências. O saldo só diminui quando você paga.",
+  "/planejamento": "Defina limites de gasto por categoria (orçamentos) e acompanhe objetivos com aportes (metas).",
+  "/analises": "Gráficos e leituras do seu histórico: evolução por mês, comparação entre categorias e alertas úteis.",
+  "/configuracoes": "Tema, backup dos seus dados e opções de segurança da conta.",
+  "/perfil": "Seus dados pessoais e a troca de senha.",
+};
 const at = (path: string, p: string) => (p === "/" ? path === "/" : path.startsWith(p));
 
 export function Layout() {
   const { pathname } = useLocation();
   const { user } = useAuth();
-  const { ready, modalOpen, setModalOpen, month, setMonth, bills } = useFinance();
+  const { ready, modalOpen, setModalOpen, month, setMonth, scheduled, invoices } = useFinance();
   const [drawer, setDrawer] = useState(false);
+  const key = "/" + (pathname.split("/")[1] ?? "");
+  const info = INFO[key];
+  const [infoOpen, setInfoOpen] = useState(false);
+  useEffect(() => { const k = `myfinance:info:${key}`; setInfoOpen(!localStorage.getItem(k)); localStorage.setItem(k, "1"); }, [key]);
   const title = NAV.flatMap((g) => g.items).find((i) => at(pathname, i.to))?.label ?? "MyFinance";
   const home = pathname === "/";
   const showMonth = MONTH_PAGES.some((p) => at(pathname, p));
@@ -31,7 +44,7 @@ export function Layout() {
   const initials = (full || user?.email || "?").split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((s) => s[0].toUpperCase()).join("");
   const hour = new Date().getHours();
   const hello = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
-  const late = bills.some((b) => !b.paid && b.due < new Date().toLocaleDateString("sv-SE"));
+  const late = scheduled.some((b) => b.date < new Date().toLocaleDateString("sv-SE")) || invoices.some((i) => i.state === "overdue");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -63,9 +76,13 @@ export function Layout() {
         </div>
         <header className="mb-5 flex flex-col gap-4 lg:mb-6 lg:flex-row lg:items-center lg:justify-between">
           <motion.div key={title} initial={{ opacity: 0, y: 8, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.3 }}>
-            {home ? (
-              <><h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Olá, {first}</h1><p className="mt-0.5 text-sm text-[var(--muted)]">{hello}</p></>
-            ) : <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>}
+            <div className="flex items-center gap-2">
+              {home ? (
+                <div><h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Olá, {first}</h1><p className="mt-0.5 text-sm text-[var(--muted)]">{hello}</p></div>
+              ) : <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>}
+              {info && <button onClick={() => setInfoOpen(!infoOpen)} aria-label="Para que serve esta página?" className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--muted)] hover:bg-white/10 hover:text-[var(--text)]"><Info size={16} /></button>}
+            </div>
+            <AnimatePresence>{infoOpen && info && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">{info}</motion.p>}</AnimatePresence>
           </motion.div>
           <div className="flex items-center gap-3">
             {showMonth && <PeriodPicker value={month} onChange={setMonth} />}

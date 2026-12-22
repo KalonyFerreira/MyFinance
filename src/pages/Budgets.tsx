@@ -28,11 +28,11 @@ export default function Budgets() {
       <div className="flex justify-end"><button onClick={() => { setOpen(!open); setErr(""); }} className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium transition hover:bg-white/15 active:scale-95">{open ? "Cancelar" : "Novo orçamento"}</button></div>
       <AnimatePresence>
         {open && (
-          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card overflow-hidden">
-            <div className="grid gap-3 p-5 md:grid-cols-3">
+          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl overflow-hidden">
+            <div className="grid gap-3 p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] md:items-center">
               <input className={FIELD} placeholder="Categoria (ex.: Saúde, Assinaturas)" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
               <input className={FIELD} placeholder="Limite mensal" inputMode="decimal" value={f.limit} onChange={(e) => setF({ ...f, limit: e.target.value })} />
-              <button className="btn-glow py-2.5 text-sm">Criar orçamento</button>
+              <button className="btn-glow px-6 py-2.5 text-sm">Criar orçamento</button>
               {err && <p className="text-sm text-[var(--neg)] md:col-span-3">{err}</p>}
               <p className="text-xs text-[var(--muted)] md:col-span-3">A categoria ganha uma cor própria e passa a aparecer nas transações, nos gráficos e nos relatórios.</p>
             </div>

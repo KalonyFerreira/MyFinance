@@ -14,13 +14,13 @@ import { useFinance } from "../lib/finance-context";
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ color: CATS[t.cat], background: `${CATS[t.cat]}26` }}>{t.cat[0]}</span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{t.desc}</p>
-          <p className="text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}</p>
+          <p className="text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}{t.src === "card" ? " · cartão" : ""}</p>
         </div>
       </div>
       <div className="flex items-center gap-3">
         <span className={`text-sm font-medium ${t.type === "in" ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{t.type === "in" ? "+" : "−"} {brl(t.value)}</span>
-        <button onClick={() => openEdit(t)} aria-label={`Editar ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"><Pencil size={15} /></button>
-        <button onClick={() => del(t)} aria-label={`Excluir ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] lg:opacity-0 transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:group-hover:opacity-100">✕</button>
+        {t.src !== "card" && (<><button onClick={() => openEdit(t)} aria-label={`Editar ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"><Pencil size={15} /></button>
+        <button onClick={() => del(t)} aria-label={`Excluir ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] lg:opacity-0 transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:group-hover:opacity-100">✕</button></>)}
       </div>
     </motion.li>
   );

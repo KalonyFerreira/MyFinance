@@ -16,12 +16,11 @@ const label = (f: Freq) => FREQ.find(([k]) => k === f)![1];
 const br = (d: string) => d.split("-").reverse().join("/");
 
 export default function Recurring() {
-  const { recurring, addRecurring, delRecurring, pending, generate, outCats } = useFinance();
+  const { recurring, addRecurring, delRecurring, outCats } = useFinance();
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ type: "out" as Kind, desc: "", value: "", cat: "Moradia", freq: "monthly" as Freq, start: new Date().toLocaleDateString("sv-SE"), end: "" });
   const [confirm, setConfirm] = useState<string | null>(null);
   const [err, setErr] = useState("");
-  const count = pending.reduce((s, p) => s + p.dates.length, 0);
 
   const create = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,23 +33,12 @@ export default function Recurring() {
 
   return (
     <div className="space-y-4">
-      <AnimatePresence>
-        {count > 0 && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="card flex flex-wrap items-center justify-between gap-3 border-[var(--accent)]/40 p-5">
-            <div>
-              <p className="font-medium">{count} lançamento(s) pronto(s) para gerar</p>
-              <p className="text-xs text-[var(--muted)]">{pending.map((p) => `${p.r.desc} × ${p.dates.length}`).join(" · ")}</p>
-            </div>
-            <button onClick={generate} className="rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-[#0b1020] transition active:scale-95">Gerar agora</button>
-          </motion.div>
-        )}
-      </AnimatePresence>
       <div className="flex justify-end">
         <button onClick={() => { setOpen(!open); setErr(""); }} className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium transition hover:bg-white/15 active:scale-95">{open ? "Cancelar" : "Nova recorrência"}</button>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card">
+          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl">
             <div className="grid gap-3 p-5 md:grid-cols-2">
               <div className="md:col-span-2"><Pills<Kind> items={[["out", "Despesa"], ["in", "Receita"]]} value={f.type} onChange={(t) => setF({ ...f, type: t, cat: t === "out" ? OUT[0] : INC[0] })} id="rectype" /></div>
               <input className={FIELD} placeholder="Descrição (ex.: Aluguel, Salário)" value={f.desc} onChange={(e) => setF({ ...f, desc: e.target.value })} />
@@ -72,7 +60,7 @@ export default function Recurring() {
               <motion.li key={r.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.3, ease: EASE }} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-3 py-3 hover:bg-white/5">
                 <div>
                   <p className="text-sm font-medium">{r.desc}</p>
-                  <p className="text-xs text-[var(--muted)]">{label(r.freq)} · desde {br(r.start)}{r.end && ` até ${br(r.end)}`} · {r.last ? `último lançamento ${br(r.last)}` : "nenhum lançamento ainda"}</p>
+                  <p className="text-xs text-[var(--muted)]">{label(r.freq)} · desde {br(r.start)}{r.end && ` até ${br(r.end)}`} · {r.last ? `último lançamento ${br(r.last)}` : "gera lançamentos até 60 dias à frente"}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={`text-sm font-medium ${r.type === "in" ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{brl(r.value)}</span>

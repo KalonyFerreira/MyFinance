@@ -13,7 +13,7 @@ const tr = (m: string) =>
   : /not confirmed/i.test(m) ? "Confirme seu e-mail antes de entrar."
   : /different from the old/i.test(m) ? "Use uma senha diferente da anterior."
   : /rate limit|too many/i.test(m) ? "Muitas tentativas. Aguarde alguns minutos e tente de novo."
-  : m;
+  : "Não foi possível concluir. Tente novamente.";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);

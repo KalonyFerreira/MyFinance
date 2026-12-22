@@ -8,24 +8,23 @@ import { Pills } from "./ui/Pills";
 import { Select } from "./ui/Select";
 
 export function NewTxModal() {
-  const { modalOpen: open, setModalOpen: setOpen, accounts, outCats, add, editing, update } = useFinance();
+  const { modalOpen: open, setModalOpen: setOpen, outCats, add, editing, update } = useFinance();
   const [err, setErr] = useState("");
-  const [form, setForm] = useState({ desc: "", value: "", type: "out" as Kind, cat: "Moradia", acc: "" });
+  const [form, setForm] = useState({ desc: "", value: "", type: "out" as Kind, cat: "Moradia" });
   const shake = useAnimationControls();
   useEffect(() => {
     if (!open) return;
     setErr("");
-    setForm(editing ? { desc: editing.desc, value: String(editing.value).replace(".", ","), type: editing.type, cat: editing.cat, acc: editing.acc ?? "" } : { desc: "", value: "", type: "out", cat: "Moradia", acc: "" });
+    setForm(editing ? { desc: editing.desc, value: String(editing.value).replace(".", ","), type: editing.type, cat: editing.cat } : { desc: "", value: "", type: "out", cat: "Moradia" });
   }, [open, editing]);
   const save = (e: React.FormEvent) => {
     e.preventDefault();
-    const f = { ...form, acc: form.acc || null };
-    if (!(editing ? update(editing.id, f) : add(f))) {
+    if (!(editing ? update(editing.id, form) : add(form))) {
       setErr("Informe uma descrição e um valor maior que zero.");
       shake.start({ x: [0, -10, 10, -6, 6, 0], transition: { duration: 0.4 } });
       return;
     }
-    setForm({ desc: "", value: "", type: "out", cat: "Moradia", acc: "" }); setErr("");
+    setForm({ desc: "", value: "", type: "out", cat: "Moradia" }); setErr("");
   };
   return (
       <AnimatePresence>
@@ -39,9 +38,6 @@ export function NewTxModal() {
                 <input autoFocus className={FIELD} placeholder="Descrição" value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} />
                 <input className={FIELD} placeholder="Valor (ex.: 49,90)" inputMode="decimal" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />
                 <Select value={form.cat} options={form.type === "out" ? outCats : INC} onChange={(c) => setForm({ ...form, cat: c })} />
-                {accounts.length > 0 && (
-                  <Select value={accounts.find((a) => a.id === form.acc)?.name ?? "Sem conta"} options={["Sem conta", ...accounts.map((a) => a.name)]} onChange={(n) => setForm({ ...form, acc: accounts.find((a) => a.name === n)?.id ?? "" })} />
-                )}
               </motion.div>
               <AnimatePresence>{err && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-3 text-sm text-[var(--neg)]">{err}</motion.p>}</AnimatePresence>
               <button className="mt-4 w-full rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[#0b1020] transition hover:brightness-110 active:scale-95">Salvar transação</button>

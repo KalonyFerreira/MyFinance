@@ -12,14 +12,13 @@ import NewPassword from "./pages/NewPassword";
 import Onboarding from "./pages/Onboarding";
 import Overview from "./pages/Overview";
 import Transactions from "./pages/Transactions";
-import Accounts from "./pages/Accounts";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import About from "./pages/About";
-import { Agenda, Analytics, Planning } from "./pages/Sections";
+import { Analytics, Payments, Planning } from "./pages/Sections";
 
 // rotas antigas continuam funcionando (favoritos, links)
-const REDIRECTS: [string, string][] = [["orcamentos", "/planejamento"], ["metas", "/planejamento"], ["vencimentos", "/agenda"], ["recorrentes", "/agenda"], ["relatorios", "/analises"], ["insights", "/analises"]];
+const REDIRECTS: [string, string][] = [["contas", "/"], ["agenda", "/pagamentos"], ["orcamentos", "/planejamento"], ["metas", "/planejamento"], ["vencimentos", "/pagamentos"], ["recorrentes", "/pagamentos"], ["relatorios", "/analises"], ["insights", "/analises"]];
 
 export default function App() {
   const { user, loading, recovering } = useAuth();
@@ -41,8 +40,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
           <Route path="transacoes" element={<Transactions />} />
-          <Route path="contas" element={<Accounts />} />
-          <Route path="agenda" element={<Agenda />} />
+          <Route path="pagamentos" element={<Payments />} />
           <Route path="planejamento" element={<Planning />} />
           <Route path="analises" element={<Analytics />} />
           <Route path="configuracoes" element={<Settings />} />

@@ -42,12 +42,12 @@ export default function Goals() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card overflow-hidden">
-            <div className="grid gap-3 p-5 md:grid-cols-4">
-              <input className={`${FIELD} md:col-span-2`} placeholder="Nome (ex.: Viagem, Notebook)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl overflow-hidden">
+            <div className="grid gap-3 p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <input className={`${FIELD}`} placeholder="Nome (ex.: Viagem, Notebook)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <input className={FIELD} placeholder="Valor desejado" inputMode="decimal" value={form.target} onChange={(e) => setForm({ ...form, target: e.target.value })} />
               <DateField label="Prazo (opcional)" value={form.deadline} onChange={(v) => setForm({ ...form, deadline: v })} />
-              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-4">Criar meta</button>
+              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-3">Criar meta</button>
             </div>
           </motion.form>
         )}
