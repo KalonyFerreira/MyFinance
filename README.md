@@ -13,111 +13,139 @@
 
 # MyFinance
 
-Aplicativo de **controle financeiro pessoal** que funciona como um único produto no computador e no celular. Reúne o dinheiro disponível, a previsão dos próximos dias, transações, contas a pagar, cartões de crédito com parcelamento, orçamentos, metas e análises, tudo calculado a partir de uma única fonte de dados por usuário.
+**Controle financeiro pessoal, no computador e no celular.**
 
-Este é um **projeto pessoal de portfólio**, idealizado, projetado e desenvolvido por [Kalony Ferreira](https://github.com/KalonyFerreira): da identidade visual e da experiência de uso às regras financeiras, ao banco de dados e à publicação.
+O MyFinance mostra, em uma tela, o dinheiro que você tem hoje, o que ainda vai entrar e sair nos próximos dias e quanto vai sobrar depois de pagar as faturas. Ele reúne transações, contas a pagar, cartões com parcelamento, orçamentos, metas e análises, tudo calculado a partir de uma única fonte de dados.
 
 <!-- Demo: adicione aqui o link do deploy na Vercel -->
+
+## Visão do projeto
+
+### O problema
+
+Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonitas que obrigam a pessoa a fazer as contas sozinha, ou misturam coisas diferentes e passam números que não conferem. O exemplo mais comum é o cartão de crédito: a compra é lançada como despesa, depois o pagamento da fatura vira outra despesa, e o mesmo gasto aparece duas vezes.
+
+### O que quis resolver
+
+- **Saber o que realmente posso gastar.** Separar o dinheiro que existe agora (saldo atual) do que ainda vai acontecer (saldo projetado).
+- **Nunca contar o mesmo gasto duas vezes.** Compra, parcela, fatura e pagamento são coisas distintas e cada uma tem o seu papel.
+- **Um produto só, em qualquer tela.** Nada de versão reduzida no celular: todas as funções existem nos dois formatos, com layouts pensados para cada um.
+
+### Decisões de desenvolvimento
+
+- **Sem servidor próprio.** O aplicativo fala direto com o Supabase, e o isolamento entre usuários é garantido pelo banco, não por código no navegador.
+- **Uma fonte de verdade.** Saldos, totais, faturas e projeções são valores derivados dos lançamentos, nunca cópias guardadas.
+- **Regras financeiras isoladas e testadas.** A lógica de parcelas, faturas e pagamentos fica separada da interface, o que permite testá-la sozinha.
+- **Interface com identidade própria,** com tema escuro e claro, vidro fosco aplicado com moderação e animações curtas e funcionais.
 
 ## Funcionalidades
 
 | Área | O que o aplicativo oferece |
 |---|---|
-| **Visão geral** | Saldo atual (o dinheiro efetivamente disponível), saldo projetado para 30 dias em destaque separado, resultado do mês, receitas e despesas com comparativo mensal, despesas por categoria e próximos lançamentos, incluindo faturas a vencer |
+| **Visão geral** | Saldo atual, saldo projetado para 30 dias em destaque separado, resultado do mês, receitas e despesas com comparativo mensal, despesas por categoria e próximos lançamentos, incluindo faturas a vencer |
 | **Transações** | Criação, edição e exclusão (com desfazer), busca, filtros de realizadas e futuras, janelas de 10, 30 e 90 dias, receitas previstas e despesas pendentes, exportação em CSV |
-| **Central de pagamentos** | Contas pendentes (pagar, receber e **antecipar**), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
+| **Central de pagamentos** | Contas pendentes (pagar, receber e antecipar), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
 | **Planejamento** | Orçamentos por categoria, criados e excluídos pelo usuário, cada um com cor própria; metas com prazo, aportes e histórico |
 | **Análises** | Relatórios com evolução por semestre e comparação de categorias com o mês anterior; insights calculados somente com os dados reais do usuário |
 | **Conta** | Cadastro e login, recuperação de senha, cadastro inicial guiado, perfil com dados pessoais e troca de senha |
 | **Configurações** | Tema escuro, claro ou do sistema; backup completo dos dados; encerramento de sessão em todos os aparelhos; exclusão dos dados financeiros |
 | **Experiência** | Navegação própria para desktop e celular, seletor de período por ano, semestre e mês, datas no padrão brasileiro, explicação curta de cada área, instalável como aplicativo (PWA) |
 
-## Arquitetura
-
-### Visão geral
-
-O MyFinance é uma **aplicação de página única** (SPA) em React e TypeScript, sem servidor próprio. O navegador conversa diretamente com o Supabase, que fornece autenticação e um banco PostgreSQL. Como não há camada intermediária, o isolamento entre usuários e a integridade dos dados são responsabilidade do banco, por meio de regras de acesso por linha e restrições de integridade. A hospedagem é estática, na Vercel.
-
-### Fonte única de verdade
-
-Todas as telas leem os mesmos registros, mantidos por um provedor de estado central. Home, transações e central de pagamentos nunca guardam cópias próprias dos números: saldos, totais, faturas e projeções são **valores derivados**, recalculados a partir dos lançamentos. É isso que impede que um mesmo valor apareça duas vezes ou que duas telas discordem.
-
-As alterações são **otimistas**: a interface muda na hora e a gravação segue em segundo plano; se o servidor recusar, a mudança é desfeita e o usuário é avisado.
-
-### Modelo financeiro
-
-- **Lançamentos realizados e programados** convivem no mesmo conjunto, diferenciados pela situação (realizado ou pendente) e por um vencimento. Pagar ou antecipar uma despesa **atualiza o lançamento original**, sem criar um segundo registro.
-- **Saldo atual** considera só o que já aconteceu: lançamentos realizados e pagamentos de fatura. Lançamentos futuros e compras no cartão não o alteram.
-- **Saldo projetado** soma ao saldo atual as receitas futuras e subtrai as despesas futuras e as faturas que vencem na janela de 30 dias.
-- **Recorrências** são regras, não lançamentos. Elas geram lançamentos pendentes com vencimento até 60 dias à frente, de forma idempotente (o mesmo vencimento nunca é gerado duas vezes), e todas as telas passam a enxergá-los automaticamente.
-
-### Cartões de crédito
-
-Compra, parcela, fatura e pagamento são **eventos distintos**, e a fatura não é armazenada: é calculada a partir das parcelas e dos pagamentos, o que elimina totais desatualizados.
-
-- A data de fechamento decide em qual fatura a compra entra; o vencimento depende da relação entre fechamento e vencimento do cartão.
-- O valor é dividido em centavos, e a última parcela absorve a diferença de arredondamento.
-- Para orçamentos e gráficos, a **compra à vista** conta no mês da compra e cada **parcela** conta no mês da fatura em que aparece. O **pagamento da fatura reduz o saldo, mas não é uma nova despesa**, evitando contagem em duplicidade.
-- Faturas podem ser pagas integral ou parcialmente; o restante permanece em aberto e uma fatura vencida com saldo devedor é sinalizada como atrasada.
-
-### Interface e experiência
-
-- **Navegação adaptativa:** barra lateral fixa e recolhível no desktop; no celular, barra inferior flutuante com as áreas principais e menu lateral com todas as demais.
-- **Design system próprio:** tokens de cor, raio, sombra e movimento, tema escuro e claro, efeito *glass* aplicado com moderação, animações curtas e com propósito, respeitando a preferência de movimento reduzido do sistema.
-- **Responsividade real:** cada tela tem composição própria para desktop e celular, em vez de apenas reduzir o layout.
-- **Explicação contextual:** cada área traz uma descrição curta, exibida na primeira visita e acessível depois por um ícone.
-
-### Qualidade
-
-A lógica financeira mais sensível (parcelamento, vencimentos de fatura, competência, pagamentos parciais e quitação) é coberta por **testes automatizados**, que verificam, entre outros pontos, compras que atravessam meses e anos e a ausência de duplicidade em saldos e gráficos. O projeto também passa por análise estática e auditoria de dependências.
+<!-- Quando houver capturas de tela, salve em docs/screenshots/ e referencie aqui. -->
 
 ## Tecnologias
 
-| Camada | Tecnologias |
+| Tecnologia | Como é usada no projeto |
 |---|---|
-| Interface | React, TypeScript, Vite, React Router, Tailwind CSS, Framer Motion, Lucide |
-| Dados e autenticação | Supabase (Auth e PostgreSQL com Row Level Security) |
-| Hospedagem | Vercel |
+| **React e TypeScript** | Interface em componentes, com tipagem nas regras financeiras para evitar erros de valor, data e situação |
+| **Vite** | Ambiente de desenvolvimento e compilação de produção |
+| **React Router** | Navegação entre áreas, com redirecionamento de endereços antigos |
+| **Tailwind CSS** | Design system próprio com variáveis de cor, raio, sombra e tema claro e escuro |
+| **Framer Motion** | Transições entre telas, valores animados, abas e janelas |
+| **Supabase (Auth)** | Cadastro, login, sessões e recuperação de senha |
+| **Supabase (PostgreSQL)** | Persistência, Row Level Security e restrições de integridade |
+| **Vercel** | Hospedagem estática com cabeçalhos de segurança |
+| **Testes automatizados** | Verificação da lógica de parcelas, faturas e pagamentos |
 
-## Segurança
+## Aprendizados na prática
 
-- **Isolamento por usuário no banco:** todas as tabelas usam Row Level Security; cada pessoa só enxerga e altera os próprios registros.
-- **Autenticação delegada** ao Supabase Auth (hash de senhas, sessões e recuperação de senha); o aplicativo nunca guarda senhas.
-- **Somente a chave pública** do serviço existe no navegador; nenhuma chave privilegiada faz parte do aplicativo.
-- **Cabeçalhos de segurança** na hospedagem: política de conteúdo (CSP), proteção contra clickjacking, bloqueio de tipo de conteúdo, política de referência, permissões e HSTS.
-- **Integridade no servidor:** restrições de tamanho e de valores válidos no próprio banco, além da validação nos formulários.
-- **Mínimo necessário:** as atualizações enviam apenas os campos permitidos e as mensagens de erro exibidas ao usuário são genéricas.
-- **Dependências** sem vulnerabilidades conhecidas na última auditoria.
+- **Modelagem de dados financeiros.** Aprendi, errando e corrigindo, a diferença entre *caixa* (o que saiu da conta) e *competência* (a que mês o gasto pertence), e como o cartão de crédito vive nesses dois mundos ao mesmo tempo.
+- **Segurança desde o banco.** Entendi na prática por que uma chave exposta no navegador só é segura se o banco isolar cada usuário, e passei a pensar em permissões antes de pensar em telas.
+- **Estado compartilhado e otimista.** Construí uma interface que responde na hora e desfaz a mudança quando o servidor recusa, sem deixar a tela e os dados divergirem.
+- **Dinheiro e arredondamento.** Trabalhar com centavos inteiros, dividir parcelas e fechar a conta sem diferença de um centavo.
+- **Responsividade de verdade.** Projetar duas navegações diferentes para o mesmo produto, em vez de apenas encolher o layout.
+- **Testar o que importa.** Descobrir que os testes mais valiosos são os da regra de negócio, e que um teste que falha pode estar errado tanto quanto o código.
+- **Ciclo completo.** Do desenho da interface ao banco, à publicação e à correção de problemas reais em produção.
 
-Pontos de atenção assumidos: não há criptografia adicional por coluna (os dados contam com a criptografia em trânsito e em repouso do provedor), nem proteção contra bots ou limitação de requisições além da que o serviço de autenticação já aplica.
+## Desafios técnicos
 
-## Interface
+**Regras financeiras**
+- Saldo atual, saldo projetado e despesas do mês respondem a perguntas diferentes e precisam de regras próprias.
+- Uma compra no cartão não reduz o saldo; o pagamento da fatura reduz, mas não pode virar uma nova despesa nos gráficos e orçamentos.
+- Compra à vista conta no mês da compra; cada parcela conta no mês da fatura em que aparece, e as parcelas precisam somar exatamente o valor total.
+- Faturas parcialmente pagas, vencidas ou que atravessam meses e anos precisam manter o saldo restante correto.
 
-<!-- Quando houver capturas, salve em docs/screenshots/ e referencie aqui. -->
+**Arquitetura**
+- Garantir que Home, Transações e Central de pagamentos leiam os mesmos registros e nunca discordem.
+- Fazer as recorrências gerarem lançamentos futuros sem duplicar o mesmo vencimento, mesmo se o aplicativo for aberto várias vezes.
+- Migrar de um modelo com contas, transferências e vencimentos em tabelas separadas para um modelo único, sem perder dados.
 
-| Visão geral (desktop) | Visão geral (celular) |
-|---|---|
-| _captura pendente_ | _captura pendente_ |
+**Persistência**
+- Atualizações otimistas com reversão quando a gravação falha.
+- Isolamento por usuário e limites de valores aplicados no próprio banco.
+- Evolução do banco em etapas versionadas, preservando o que já existia.
 
-| Central de pagamentos | Planejamento |
-|---|---|
-| _captura pendente_ | _captura pendente_ |
+**Experiência do usuário**
+- Navegação que funciona bem no polegar (celular) e no mouse (desktop) sem esconder nenhuma função.
+- Formulários e listas que cabem em telas pequenas, sem cortar opções.
+- Explicar áreas e regras financeiras sem poluir a tela.
 
-## Roadmap
+## Em evolução
 
-**Planejado (ainda não implementado):**
+O que ainda estou estudando e pretendo aprimorar:
 
-- Uso offline com sincronização segura
+- Uso offline com sincronização segura dos dados
 - Proteção contra bots no cadastro e no login
 - Testes automatizados da interface e integração contínua
-- Juros e rotativo no cartão; edição de compras já registradas
+- Juros e rotativo no cartão, e edição de compras já registradas
 - Notificações de vencimentos
 - Exportação de relatórios em PDF
+
+## Executar localmente
+
+**Pré-requisitos:** Node.js (versão LTS), Git e uma conta gratuita no [Supabase](https://supabase.com).
+
+```bash
+git clone https://github.com/KalonyFerreira/myfinance.git
+cd myfinance
+npm install
+```
+
+1. No Supabase, crie um projeto e execute, **em ordem numérica**, os scripts SQL da pasta `supabase/migrations` no *SQL Editor*.
+2. Crie o arquivo `.env.local` na raiz do projeto, com os dados de *Project Settings > API*:
+
+```env
+VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica
+# Opcional: e-mail que enxerga as ferramentas de desenvolvedor em Configurações
+VITE_DEV_EMAIL=
+```
+
+3. Inicie:
+
+```bash
+npm run dev                 # desenvolvimento
+npm run build               # compilação de produção
+npm run lint                # análise estática
+node tests/cards.test.mts   # testes da lógica de cartões (Node 22 ou superior)
+```
+
+> Use apenas a chave **pública** do Supabase. Variáveis `VITE_*` ficam visíveis no navegador; chaves privadas nunca devem entrar no projeto.
+>
+> Para publicar na Vercel, cadastre as mesmas variáveis no projeto e, no Supabase, informe o endereço do site em *Authentication > URL Configuration*.
 
 ## Desenvolvedor
 
 **Kalony Ferreira** · Estudante de Ciência da Computação na UNICSUL · [GitHub](https://github.com/KalonyFerreira)
 
-## Direitos
-
-MyFinance é um projeto pessoal apresentado como portfólio. Todos os direitos reservados: o código, a identidade visual e a marca não podem ser copiados, redistribuídos ou reutilizados sem autorização do autor.
+O MyFinance é um projeto pessoal de portfólio. Todos os direitos reservados: o código, a identidade visual e a marca não podem ser copiados, redistribuídos ou reutilizados sem autorização do autor.

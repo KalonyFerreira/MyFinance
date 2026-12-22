@@ -5,7 +5,7 @@ import type { Theme } from "./lib/theme";
 import { FinanceProvider } from "./lib/FinanceProvider";
 import { useAuth } from "./lib/auth-context";
 import { envOk } from "./lib/supabase";
-import { Sk } from "./components/ui/Feedback";
+import { Logo } from "./components/Logo";
 import { Layout } from "./components/layout/Layout";
 import Login from "./pages/Login";
 import NewPassword from "./pages/NewPassword";
@@ -30,7 +30,7 @@ export default function App() {
       Crie o arquivo <code>.env.local</code> na raiz do projeto com <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> e reinicie o <code>npm run dev</code>.
     </div></div>
   );
-  if (loading) return <div className="grid min-h-dvh place-items-center"><Sk c="h-12 w-48" /></div>;
+  if (loading) return <div className="grid min-h-dvh place-items-center"><div className="flex animate-pulse items-center gap-3"><Logo size={48} /></div></div>;
   if (recovering) return <NewPassword />;
   if (!user) return <Login />;
   if (!user.user_metadata?.onboarded) return <Onboarding />;

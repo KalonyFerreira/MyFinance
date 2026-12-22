@@ -1,0 +1,49 @@
+warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/DevTools.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/NewTxModal.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/BottomBar.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/Layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/nav.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/AuthProvider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/FinanceProvider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/finance-context.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/format.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/types.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/About.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Bills.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Budgets.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Goals.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Insights.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Overview.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Recurring.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Sections.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Settings.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Transactions.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vercel.json', LF will be replaced by CRLF the next time Git touches it
+ .env.example                        |   6 [32m+[m[31m-[m
+ src/App.tsx                         |   4 [32m+[m[31m-[m
+ src/components/DevTools.tsx         |   4 [32m+[m[31m-[m
+ src/components/NewTxModal.tsx       |  14 [32m+[m[31m-[m
+ src/components/layout/BottomBar.tsx |   4 [32m+[m[31m-[m
+ src/components/layout/Layout.tsx    |  31 [32m++++[m[31m-[m
+ src/components/layout/nav.ts        |   5 [32m+[m[31m-[m
+ src/lib/AuthProvider.tsx            |   2 [32m+[m[31m-[m
+ src/lib/FinanceProvider.tsx         | 252 [32m++++++++++++++++[m[31m--------------------[m
+ src/lib/finance-context.ts          |  21 [32m++[m[31m-[m
+ src/lib/format.ts                   |   2 [32m+[m
+ src/lib/types.ts                    |   2 [32m+[m[31m-[m
+ src/pages/About.tsx                 |  62 [32m++++++[m[31m---[m
+ src/pages/Bills.tsx                 |  72 [32m++++[m[31m-------[m
+ src/pages/Budgets.tsx               |   6 [32m+[m[31m-[m
+ src/pages/Goals.tsx                 |   8 [32m+[m[31m-[m
+ src/pages/Insights.tsx              |   4 [32m+[m[31m-[m
+ src/pages/Overview.tsx              |  22 [32m++[m[31m--[m
+ src/pages/Profile.tsx               |   4 [32m+[m[31m-[m
+ src/pages/Recurring.tsx             |  18 [32m+[m[31m--[m
+ src/pages/Sections.tsx              |   2 [32m+[m[31m-[m
+ src/pages/Settings.tsx              |   2 [32m+[m[31m-[m
+ src/pages/Transactions.tsx          |  73 [32m++++++++[m[31m---[m
+ vercel.json                         |  17 [32m++[m[31m-[m
+ 24 files changed, 332 insertions(+), 305 deletions(-)
