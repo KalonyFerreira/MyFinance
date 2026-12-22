@@ -42,7 +42,7 @@ export default function Goals() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl overflow-hidden">
+          <motion.form onSubmit={create} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl">
             <div className="grid gap-3 p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
               <input className={`${FIELD}`} placeholder="Nome (ex.: Viagem, Notebook)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <input className={FIELD} placeholder="Valor desejado" inputMode="decimal" value={form.target} onChange={(e) => setForm({ ...form, target: e.target.value })} />

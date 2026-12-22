@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Gauge, Lock, Mail, Tags, Target } from "lucide-react";
 import { EASE } from "../lib/constants";
@@ -49,7 +50,7 @@ export default function Login() {
       <div className="grid place-items-center p-4">
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-4 rounded-[28px] p-7 sm:p-9">
           <div className="flex flex-col items-center gap-1 pb-1 text-center">
-            <img src="/logo-mark.png" alt="" className="h-14 w-14 object-contain lg:hidden" />
+            <img src={logoMark} alt="" className="h-14 w-14 object-contain lg:hidden" />
             <h2 className="text-2xl font-semibold tracking-tight">{COPY[mode][0]}</h2>
             <p className="text-sm text-[var(--muted)]">{COPY[mode][1]}</p>
           </div>

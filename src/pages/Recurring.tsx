@@ -38,7 +38,7 @@ export default function Recurring() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.form onSubmit={create} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl">
+          <motion.form onSubmit={create} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl">
             <div className="grid gap-3 p-5 md:grid-cols-2">
               <div className="md:col-span-2"><Pills<Kind> items={[["out", "Despesa"], ["in", "Receita"]]} value={f.type} onChange={(t) => setF({ ...f, type: t, cat: t === "out" ? OUT[0] : INC[0] })} id="rectype" /></div>
               <input className={FIELD} placeholder="Descrição (ex.: Aluguel, Salário)" value={f.desc} onChange={(e) => setF({ ...f, desc: e.target.value })} />

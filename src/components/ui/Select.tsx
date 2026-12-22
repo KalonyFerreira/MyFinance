@@ -5,7 +5,7 @@ import { FIELD } from "./styles";
 
 export function Select({ value, options, onChange }: { value: string; options: string[]; onChange: (v: string) => void }) {
   const [o, setO] = useState(false);
-  const dot = (c: string) => <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATS[c] }} />;
+  const dot = (c: string) => (CATS[c] ? <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATS[c] }} /> : null);
   return (
     <div className="relative">
       <button type="button" onClick={() => setO(!o)} className={`${FIELD} flex items-center justify-between`}>

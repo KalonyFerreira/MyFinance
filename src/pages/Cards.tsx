@@ -40,7 +40,7 @@ export default function Cards() {
     setB({ ...b, desc: "", total: "", n: "À vista (1x)" }); setErr(""); setShowBuy(false);
   };
   const btn = "rounded-full bg-white/10 px-5 py-2 text-sm font-medium transition hover:bg-white/15 active:scale-95";
-  const form = "card max-w-3xl overflow-hidden";
+  const form = "card max-w-3xl";
 
   return (
     <div className="space-y-4">
@@ -50,7 +50,7 @@ export default function Cards() {
       </div>
       <AnimatePresence>
         {showCard && (
-          <motion.form onSubmit={createCard} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className={form}>
+          <motion.form onSubmit={createCard} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }} className={form}>
             <div className="grid gap-3 p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
               <input className={FIELD} placeholder="Nome (ex.: Nubank)" value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} />
               <input className={FIELD} placeholder="Dia do fechamento" inputMode="numeric" value={c.closing} onChange={(e) => setC({ ...c, closing: e.target.value.replace(/\D/g, "").slice(0, 2) })} />
@@ -61,7 +61,7 @@ export default function Cards() {
           </motion.form>
         )}
         {showBuy && (
-          <motion.form onSubmit={buy} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease: EASE }} className={form}>
+          <motion.form onSubmit={buy} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }} className={form}>
             <div className="grid gap-3 p-5 md:grid-cols-2">
               <Select value={cards.find((x) => x.id === cardId)?.name ?? ""} options={cards.map((x) => x.name)} onChange={(name) => setB({ ...b, card: cards.find((x) => x.name === name)!.id })} />
               <DateField label="Data da compra" value={b.date} onChange={(v) => setB({ ...b, date: v })} />

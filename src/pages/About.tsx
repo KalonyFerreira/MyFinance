@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import logoMark from "../assets/logo-mark.png";
 import { ArrowUpRight, Code2, User } from "lucide-react";
 import pkg from "../../package.json";
 import { EASE } from "../lib/constants";
@@ -15,7 +16,7 @@ export default function About() {
   return (
     <div className="mx-auto max-w-4xl space-y-4 pb-4">
       <motion.section {...rise(0)} className="card flex flex-col items-center gap-3 p-8 text-center">
-        <img src="/logo-mark.png" alt="" className="h-20 w-20 object-contain" />
+        <img src={logoMark} alt="" className="h-20 w-20 object-contain" />
         <h2 className="text-3xl font-semibold tracking-tight">My<span className="text-[var(--accent)]">Finance</span></h2>
         <p className="text-sm font-medium text-[var(--muted)]">Controle financeiro pessoal</p>
         <p className="max-w-lg text-sm leading-relaxed text-[var(--muted)]">Uma maneira mais simples e organizada de acompanhar suas finanças, controlar seus gastos e planejar seus objetivos.</p>

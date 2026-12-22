@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE, GOALS } from "../lib/constants";
 import { useAuth } from "../lib/auth-context";
@@ -39,7 +40,7 @@ export default function Onboarding() {
     <div className="grid min-h-dvh place-items-center p-4">
       <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-5 rounded-3xl p-7">
         <div className="flex items-center gap-3">
-          <img src="/logo-mark.png" alt="" className="h-12 w-12 object-contain" />
+          <img src={logoMark} alt="" className="h-12 w-12 object-contain" />
           <div><h1 className="text-lg font-semibold">Bem-vindo ao MyFinance</h1><p className="text-xs text-[var(--muted)]">Vamos completar seu cadastro · passo {step + 1} de 2</p></div>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full bg-[var(--accent)]" animate={{ width: step === 0 ? "50%" : "100%" }} transition={{ duration: 0.4, ease: EASE }} /></div>
