@@ -6,7 +6,9 @@ import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { FIELD } from "../components/ui/styles";
 import { DateField } from "../components/ui/DateField";
+import { Plus } from "lucide-react";
 import { Pills } from "../components/ui/Pills";
+import { Stat } from "../components/ui/Stat";
 import { Select } from "../components/ui/Select";
 import { ScheduledRow } from "../components/ScheduledRow";
 import { empty } from "../components/ui/Empty";
@@ -30,10 +32,8 @@ export default function Bills() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--muted)]">A receber <span className="font-medium text-[var(--pos)]">{brl(income)}</span> · a pagar <span className="font-medium text-[var(--neg)]">{brl(outgo)}</span></p>
-        <button onClick={() => { setOpen(!open); setErr(""); }} className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium transition hover:bg-white/15 active:scale-95">{open ? "Cancelar" : "Novo lançamento futuro"}</button>
-      </div>
+      <div className="grid grid-cols-2 gap-3"><Stat label="A receber" value={brl(income)} tone="text-[var(--pos)]" /><Stat label="A pagar" value={brl(outgo)} tone="text-[var(--neg)]" /></div>
+      <button onClick={() => { setOpen(!open); setErr(""); }} className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/5 px-5 py-2.5 text-sm font-medium transition hover:bg-white/10 active:scale-95"><Plus size={16} />{open ? "Cancelar" : "Novo lançamento futuro"}</button>
       <AnimatePresence>
         {open && (
           <motion.form onSubmit={create} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }} className="card max-w-3xl">
@@ -49,7 +49,7 @@ export default function Bills() {
           </motion.form>
         )}
       </AnimatePresence>
-      <div className="card p-5">
+      <div className="card px-4 py-2 sm:px-5">
         <ul><AnimatePresence initial={false}>{scheduled.map((t) => <ScheduledRow key={t.id} t={t} />)}</AnimatePresence></ul>
         {scheduled.length === 0 && empty("Nada agendado. Cadastre contas a pagar, recebimentos ou crie uma recorrência.")}
       </div>

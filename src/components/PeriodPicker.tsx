@@ -19,7 +19,7 @@ export function PeriodPicker({ value, onChange }: { value: string; onChange: (m:
         {open && (
           <>
             <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-            <motion.div initial={{ opacity: 0, scale: 0.96, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: -6 }} transition={{ duration: 0.2, ease: EASE }} style={{ originY: 0 }} className="sheet absolute left-0 z-40 mt-2 w-72 space-y-3 rounded-2xl p-4 lg:left-auto lg:right-0">
+            <motion.div initial={{ opacity: 0, scale: 0.96, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: -6 }} transition={{ duration: 0.2, ease: EASE }} style={{ originY: 0 }} className="sheet absolute right-0 z-40 mt-2 w-72 space-y-3 rounded-2xl p-4">
               <Pills items={YEARS.map((n): [string, string] => [String(n), String(n)])} value={vy} onChange={setVy} id="py" />
               <Pills items={[["0", "1º semestre"], ["1", "2º semestre"]]} value={sem} onChange={setSem} id="ps" />
               <div className="grid grid-cols-3 gap-2">

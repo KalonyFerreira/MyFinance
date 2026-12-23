@@ -74,8 +74,8 @@ export function Layout() {
             {avatar}
           </div>
         </div>
-        <header className="mb-5 flex flex-col gap-4 lg:mb-6 lg:flex-row lg:items-center lg:justify-between">
-          <motion.div key={title} initial={{ opacity: 0, y: 8, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.3 }}>
+        <header className="mb-5 flex items-start justify-between gap-3 lg:mb-6 lg:items-center">
+          <motion.div className="min-w-0" key={title} initial={{ opacity: 0, y: 8, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.3 }}>
             <div className="flex items-center gap-2">
               {home ? (
                 <div><h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Olá, {first}</h1><p className="mt-0.5 text-sm text-[var(--muted)]">{hello}</p></div>
@@ -84,7 +84,7 @@ export function Layout() {
             </div>
             <AnimatePresence>{infoOpen && info && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">{info}</motion.p>}</AnimatePresence>
           </motion.div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {showMonth && <PeriodPicker value={month} onChange={setMonth} />}
             {canAdd && <button onClick={() => setModalOpen(true)} className="btn-glow hidden items-center gap-2 px-5 py-2.5 text-sm lg:inline-flex"><Plus size={16} />Nova transação</button>}
             <span className="hidden lg:block">{avatar}</span>

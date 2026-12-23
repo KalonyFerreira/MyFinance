@@ -7,6 +7,7 @@ import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { FIELD } from "../components/ui/styles";
 import { Pills } from "../components/ui/Pills";
+import { ScrollRow } from "../components/ui/ScrollRow";
 import { empty } from "../components/ui/Empty";
 
 const FILTERS: [string, string][] = [["due", "Em aberto"], ["future", "Futuras"], ["paid", "Pagas"]];
@@ -31,7 +32,7 @@ export default function Invoices() {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto"><Pills items={FILTERS} value={f} onChange={setF} id="invf" /></div>
+      <ScrollRow><Pills items={FILTERS} value={f} onChange={setF} id="invf" /></ScrollRow>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <AnimatePresence initial={false}>
           {shown.map((i) => (

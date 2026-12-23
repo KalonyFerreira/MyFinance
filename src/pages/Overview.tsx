@@ -10,16 +10,18 @@ import { ScheduledRow } from "../components/ScheduledRow";
 import { BigMoney, Money } from "../components/ui/Money";
 import { Tilt } from "../components/ui/Tilt";
 import { Donut } from "../components/ui/Donut";
+import { usePrefs } from "../lib/prefs";
 
 const delta = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : "−"}${Math.round((Math.abs(cur - prev) / prev) * 100)}% vs mês anterior` : "");
 
 export default function Overview() {
   const nav = useNavigate();
+  const pref = usePrefs();
   const { list, income, expense, byCat, prev, total, projected, scheduled, invoices, setModalOpen, month } = useFinance();
   const monthName = new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1).toLocaleDateString("pt-BR", { month: "long" });
   const net = income - expense;
   const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const in10 = new Date(Date.now() + 10 * 864e5).toLocaleDateString("sv-SE");
+  const in10 = new Date(Date.now() + pref.days * 864e5).toLocaleDateString("sv-SE");
   const next = scheduled.filter((t) => t.date <= in10).slice(0, 5);
   const dueInvoices = invoices.filter((i) => i.remaining > 0 && i.due <= in10);
   const shortcuts: [string, typeof FileText, string][] = [["Extrato", FileText, "/transacoes"], ["Pagamentos", CreditCard, "/pagamentos"]];
@@ -31,7 +33,7 @@ export default function Overview() {
   );
 
   return (
-    <div className="space-y-3 lg:space-y-4">
+    <div className="flex flex-col gap-3 lg:gap-4">
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tilt className="hero col-span-2 rounded-[26px] p-5">
           <p className="text-sm text-[var(--muted)]">Saldo atual</p>
@@ -49,7 +51,7 @@ export default function Overview() {
         {stat("Despesas", TrendingDown, "text-[var(--neg)]", expense, delta(expense, prev.expense))}
       </section>
 
-      <section className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+      <section style={{ order: pref.dueFirst ? 2 : 1 }} className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         <div className="card p-5">
           <p className="text-sm font-medium">Despesas por categoria</p>
           {cats.length ? (
@@ -70,14 +72,14 @@ export default function Overview() {
           ) : empty("Sem despesas neste mês.")}
         </div>
 
-        <div className="card p-5">
+        <div className={`card p-5 ${pref.latestFirst ? "order-first" : ""}`}>
           <div className="mb-2 flex items-center justify-between"><p className="text-sm font-medium">Últimas transações</p><button onClick={() => nav("/transacoes")} className="text-xs text-[var(--accent)] hover:underline">Ver todas</button></div>
           <ul><AnimatePresence initial={false}>{list.slice(0, 5).map((t) => <TxRow key={t.id} t={t} />)}</AnimatePresence></ul>
           {list.length === 0 && empty("Nenhuma transação neste mês.")}
         </div>
       </section>
 
-      <section className="card p-5">
+      <section style={{ order: pref.dueFirst ? 1 : 2 }} className="card p-5">
         <div className="mb-2 flex items-center justify-between"><p className="text-sm font-medium">Próximos lançamentos</p><button onClick={() => nav("/transacoes")} className="text-xs text-[var(--accent)] hover:underline">Ver todos</button></div>
         <ul><AnimatePresence initial={false}>{next.map((t) => <ScheduledRow key={t.id} t={t} />)}</AnimatePresence></ul>
         {dueInvoices.length > 0 && (

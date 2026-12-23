@@ -1,12 +1,12 @@
 import { useState } from "react";
 import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
-import { EASE, GOALS } from "../lib/constants";
+import { EASE, GOALS, ROUTINES, SPENDS } from "../lib/constants";
 import { useAuth } from "../lib/auth-context";
 import { supabase } from "../lib/supabase";
 import { FIELD } from "../components/ui/styles";
 import { DateField } from "../components/ui/DateField";
-import { Select } from "../components/ui/Select";
+import { Choice } from "../components/ui/Choice";
 
 const maskPhone = (s: string) => {
   const d = s.replace(/\D/g, "").slice(0, 11);
@@ -18,7 +18,7 @@ export default function Onboarding() {
   const { user } = useAuth();
   const m = (user?.user_metadata ?? {}) as Record<string, string | undefined>;
   const [step, setStep] = useState(0);
-  const [f, setF] = useState({ name: m.full_name ?? "", birth: m.birth ?? "", phone: m.phone ?? "", job: m.job ?? "", city: m.city ?? "", uf: m.uf ?? "", goal: m.goal ?? "" });
+  const [f, setF] = useState({ name: m.full_name ?? "", birth: m.birth ?? "", phone: m.phone ?? "", goal: m.goal ?? "", routine: m.routine ?? "", spend: m.spend ?? "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -31,7 +31,7 @@ export default function Onboarding() {
   };
   const finish = async () => {
     setBusy(true); setErr("");
-    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, job: f.job.trim(), city: f.city.trim(), uf: f.uf, goal: f.goal, onboarded: true } });
+    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, goal: f.goal, routine: f.routine, spend: f.spend, onboarded: true } });
     setBusy(false);
     if (error) setErr("Não foi possível salvar. Tente de novo.");
   };
@@ -56,12 +56,10 @@ export default function Onboarding() {
               </>
             ) : (
               <>
-                <L t="Profissão (opcional)"><input className={FIELD} autoComplete="organization-title" value={f.job} onChange={(e) => setF({ ...f, job: e.target.value })} /></L>
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="col-span-2"><L t="Cidade (opcional)"><input className={FIELD} autoComplete="address-level2" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></L></div>
-                  <L t="UF"><input className={`${FIELD} uppercase`} maxLength={2} value={f.uf} onChange={(e) => setF({ ...f, uf: e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase() })} /></L>
-                </div>
-                <L t="Objetivo principal (opcional)"><Select value={f.goal || "Escolha uma opção"} options={GOALS} onChange={(g) => setF({ ...f, goal: g })} /></L>
+                <Choice label="Objetivo principal" options={GOALS} value={f.goal} onChange={(v) => setF({ ...f, goal: v })} />
+                <Choice label="Rotina de acompanhamento" options={ROUTINES} value={f.routine} onChange={(v) => setF({ ...f, routine: v })} />
+                <Choice label="Meio principal de gastos" options={SPENDS} value={f.spend} onChange={(v) => setF({ ...f, spend: v })} />
+                <p className="text-xs text-[var(--muted)]">Tudo opcional. Usamos suas respostas só para destacar o que importa para você.</p>
               </>
             )}
           </motion.div>

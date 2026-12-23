@@ -16,3 +16,6 @@ export const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ag
 export const YEARS = [2026, 2027];
 // Cores extras para orçamentos novos (nenhuma repete as cores das categorias padrão)
 export const PALETTE = ["#b99cff", "#ff9de2", "#ffb36b", "#9be564", "#4fd1c5", "#e6a0ff", "#ffd166", "#8fb8ff", "#ff7a90", "#c3e88d", "#7fdbda", "#d4a5ff"];
+
+export const ROUTINES = ["Diário rápido", "Semanal", "Mensal / vencimentos"];
+export const SPENDS = ["Cartão e faturas", "Contas fixas e recorrências", "Pix e débito"];

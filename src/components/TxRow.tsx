@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Pencil } from "lucide-react";
 import type { Tx } from "../lib/types";
 import { CATS, EASE } from "../lib/constants";
 import { brl, dateLabel } from "../lib/format";
+import { RowMenu } from "./RowMenu";
 import { useFinance } from "../lib/finance-context";
 
   export function TxRow({ t }: { t: Tx }) {
@@ -17,10 +17,9 @@ import { useFinance } from "../lib/finance-context";
           <p className="text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}{t.src === "card" ? " · cartão" : ""}</p>
         </div>
       </div>
-      <div className="flex items-center gap-3">
-        <span className={`text-sm font-medium ${t.type === "in" ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{t.type === "in" ? "+" : "−"} {brl(t.value)}</span>
-        {t.src !== "card" && (<><button onClick={() => openEdit(t)} aria-label={`Editar ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"><Pencil size={15} /></button>
-        <button onClick={() => del(t)} aria-label={`Excluir ${t.desc}`} className="rounded-lg px-2 py-1 text-[var(--muted)] lg:opacity-0 transition hover:bg-white/10 hover:text-white focus:opacity-100 lg:group-hover:opacity-100">✕</button></>)}
+      <div className="flex shrink-0 items-center gap-1.5">
+        <span className={`shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums ${t.type === "in" ? "text-[var(--pos)]" : "text-[var(--neg)]"}`}>{t.type === "in" ? "+" : "−"} {brl(t.value)}</span>
+        {t.src !== "card" ? <RowMenu label={t.desc} onEdit={() => openEdit(t)} onDelete={() => del(t)} /> : <span className="w-8 shrink-0" />}
       </div>
     </motion.li>
   );
