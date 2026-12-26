@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 import { Pills } from "../components/ui/Pills";
@@ -8,7 +8,9 @@ import Budgets from "./Budgets";
 import Goals from "./Goals";
 import Bills from "./Bills";
 import Recurring from "./Recurring";
-import Reports from "./Reports";
+import { Sk } from "../components/ui/Feedback";
+
+const Charts = lazy(() => import("./Charts"));
 import Invoices from "./Invoices";
 import Cards from "./Cards";
 import Insights from "./Insights";
@@ -28,4 +30,4 @@ export function Payments() {
   const { paymentsTab } = usePrefs();
   return <Tabbed id="t-pay" initial={paymentsTab} tabs={[["Pendentes", <Bills />], ["Faturas", <Invoices />], ["Cartões", <Cards />], ["Recorrências", <Recurring />]]} />;
 }
-export function Analytics() { return <Tabbed id="t-analytics" tabs={[["Relatórios", <Reports />], ["Insights", <Insights />]]} />; }
+export function Analytics() { return <Tabbed id="t-analytics" tabs={[["Gráficos", <Suspense fallback={<Sk c="h-64" />}><Charts /></Suspense>], ["Insights", <Insights />]]} />; }

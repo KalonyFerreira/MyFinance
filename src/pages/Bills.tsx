@@ -32,7 +32,7 @@ export default function Bills() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3"><Stat label="A receber" value={brl(income)} tone="text-[var(--pos)]" /><Stat label="A pagar" value={brl(outgo)} tone="text-[var(--neg)]" /></div>
+      <div className="grid grid-cols-2 gap-3"><Stat label="A receber" amount={income} tone="text-[var(--pos)]" /><Stat label="A pagar" amount={outgo} tone="text-[var(--neg)]" /></div>
       <button onClick={() => { setOpen(!open); setErr(""); }} className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/5 px-5 py-2.5 text-sm font-medium transition hover:bg-white/10 active:scale-95"><Plus size={16} />{open ? "Cancelar" : "Novo lançamento futuro"}</button>
       <AnimatePresence>
         {open && (

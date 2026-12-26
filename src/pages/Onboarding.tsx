@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Aurora } from "../components/ui/Aurora";
 import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE, GOALS, ROUTINES, SPENDS } from "../lib/constants";
@@ -37,7 +38,8 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="grid min-h-dvh place-items-center p-4">
+    <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden p-4">
+      <Aurora />
       <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-5 rounded-3xl p-7">
         <div className="flex items-center gap-3">
           <img src={logoMark} alt="" className="h-12 w-12 object-contain" />

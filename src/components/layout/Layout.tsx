@@ -16,11 +16,11 @@ import { useAuth } from "../../lib/auth-context";
 
 const MONTH_PAGES = ["/", "/transacoes", "/planejamento", "/analises"];
 const INFO: Record<string, string> = {
-  "/": "Seu painel: o dinheiro disponível agora, a projeção dos próximos 30 dias e o que entra e sai neste mês.",
+  "/": "Seu início: o dinheiro disponível agora, a projeção dos próximos 30 dias e o que entra e sai neste mês.",
   "/transacoes": "Tudo o que já aconteceu e o que está por vir. Use os filtros para ver lançamentos realizados, futuros ou ambos.",
   "/pagamentos": "Tudo o que precisa ser pago ou recebido: contas pendentes, faturas de cartão, compras parceladas e recorrências. O saldo só diminui quando você paga.",
   "/planejamento": "Defina limites de gasto por categoria (orçamentos) e acompanhe objetivos com aportes (metas).",
-  "/analises": "Gráficos e leituras do seu histórico: evolução por mês, comparação entre categorias e alertas úteis.",
+  "/analises": "Gráficos interativos do seu histórico (filtre por período, categoria e tipo) e insights calculados com os seus dados.",
   "/configuracoes": "Tema, backup dos seus dados e opções de segurança da conta.",
   "/perfil": "Seus dados pessoais e a troca de senha.",
 };

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { CreditCard, FileText, Plus, TrendingDown, TrendingUp } from "lucide-react";
-import { CATS } from "../lib/constants";
+import { CATS, EASE } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { empty } from "../components/ui/Empty";
@@ -12,6 +12,8 @@ import { Tilt } from "../components/ui/Tilt";
 import { Donut } from "../components/ui/Donut";
 import { usePrefs } from "../lib/prefs";
 
+const STAGGER = { hide: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } } };
+const RISE = { hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } } };
 const delta = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : "−"}${Math.round((Math.abs(cur - prev) / prev) * 100)}% vs mês anterior` : "");
 
 export default function Overview() {
@@ -33,8 +35,8 @@ export default function Overview() {
   );
 
   return (
-    <div className="flex flex-col gap-3 lg:gap-4">
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <motion.div className="flex flex-col gap-3 lg:gap-4" variants={STAGGER} initial="hide" animate="show">
+      <motion.section variants={RISE} className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tilt className="hero col-span-2 rounded-[26px] p-5">
           <p className="text-sm text-[var(--muted)]">Saldo atual</p>
           <p className="mt-1 text-4xl font-semibold tracking-tight"><BigMoney value={total} /></p>
@@ -49,9 +51,9 @@ export default function Overview() {
         </Tilt>
         {stat("Receitas", TrendingUp, "text-[var(--pos)]", income, delta(income, prev.income))}
         {stat("Despesas", TrendingDown, "text-[var(--neg)]", expense, delta(expense, prev.expense))}
-      </section>
+      </motion.section>
 
-      <section style={{ order: pref.dueFirst ? 2 : 1 }} className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+      <motion.section variants={RISE} style={{ order: pref.dueFirst ? 2 : 1 }} className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         <div className="card p-5">
           <p className="text-sm font-medium">Despesas por categoria</p>
           {cats.length ? (
@@ -77,9 +79,9 @@ export default function Overview() {
           <ul><AnimatePresence initial={false}>{list.slice(0, 5).map((t) => <TxRow key={t.id} t={t} />)}</AnimatePresence></ul>
           {list.length === 0 && empty("Nenhuma transação neste mês.")}
         </div>
-      </section>
+      </motion.section>
 
-      <section style={{ order: pref.dueFirst ? 1 : 2 }} className="card p-5">
+      <motion.section variants={RISE} style={{ order: pref.dueFirst ? 1 : 2 }} className="card p-5">
         <div className="mb-2 flex items-center justify-between"><p className="text-sm font-medium">Próximos lançamentos</p><button onClick={() => nav("/transacoes")} className="text-xs text-[var(--accent)] hover:underline">Ver todos</button></div>
         <ul><AnimatePresence initial={false}>{next.map((t) => <ScheduledRow key={t.id} t={t} />)}</AnimatePresence></ul>
         {dueInvoices.length > 0 && (
@@ -90,7 +92,7 @@ export default function Overview() {
             </li>))}</ul>
         )}
         {next.length === 0 && dueInvoices.length === 0 && empty("Nenhum lançamento previsto nos próximos 10 dias.")}
-      </section>
-    </div>
+      </motion.section>
+    </motion.div>
   );
 }

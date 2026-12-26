@@ -4,7 +4,7 @@ import { LayoutDashboard, ArrowLeftRight, Target, User, CreditCard } from "lucid
 import { EASE } from "../../lib/constants";
 
 const TABS = [
-  { to: "/", label: "Visão geral", icon: LayoutDashboard },
+  { to: "/", label: "Início", icon: LayoutDashboard },
   { to: "/transacoes", label: "Transações", icon: ArrowLeftRight },
   { to: "/pagamentos", label: "Pagamentos", icon: CreditCard },
   { to: "/planejamento", label: "Planejamento", icon: Target },

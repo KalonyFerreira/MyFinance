@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Aurora } from "../components/ui/Aurora";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE } from "../lib/constants";
 import { Logo } from "../components/Logo";
@@ -21,7 +22,8 @@ export default function NewPassword() {
     if (r.error) setErr(r.error);
   };
   return (
-    <div className="grid min-h-dvh place-items-center p-4">
+    <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden p-4">
+      <Aurora />
       <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-sm space-y-4 rounded-3xl p-7">
         <div className="flex items-center gap-3"><Logo size={40} /></div>
         <h1 className="text-lg font-semibold">Criar nova senha</h1>

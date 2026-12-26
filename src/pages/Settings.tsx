@@ -19,7 +19,7 @@ export default function Settings() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
 
-  const choose = (t: Theme) => { setTheme(t); applyTheme(t); supabase.auth.updateUser({ data: { theme: t } }); };
+  const choose = (t: Theme) => { setTheme(t); applyTheme(t, true); supabase.auth.updateUser({ data: { theme: t } }); };
   const backup = () => {
     const data = { exportadoEm: new Date().toISOString(), transacoes: fin.all, orcamentos: fin.budgets, metas: fin.goals, agendados: fin.scheduled, cartoes: fin.cards, comprasCartao: fin.purchases, pagamentosFatura: fin.payments, recorrencias: fin.recurring };
     const a = document.createElement("a");

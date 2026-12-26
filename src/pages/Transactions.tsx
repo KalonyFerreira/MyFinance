@@ -92,7 +92,7 @@ export default function Transactions() {
 
       {status !== "paid" && (
         <>
-          <div className="grid grid-cols-2 gap-3"><Stat label="Receitas previstas" value={brl(expected)} tone="text-[var(--pos)]" /><Stat label="Despesas pendentes" value={brl(due)} tone="text-[var(--neg)]" /></div>
+          <div className="grid grid-cols-2 gap-3"><Stat label="Receitas previstas" amount={expected} tone="text-[var(--pos)]" /><Stat label="Despesas pendentes" amount={due} tone="text-[var(--neg)]" /></div>
           <div className="card p-5">
             <p className="mb-1 text-sm font-medium">Futuras <span className="font-normal text-[var(--muted)]">· {future.length}</span></p>
             <ul><AnimatePresence initial={false}>{future.map((t) => <ScheduledRow key={t.id} t={t} />)}</AnimatePresence></ul>

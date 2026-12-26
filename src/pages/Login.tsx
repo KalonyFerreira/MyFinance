@@ -7,6 +7,7 @@ import { useAuth } from "../lib/auth-context";
 import { FIELD } from "../components/ui/styles";
 import { PasswordField } from "../components/ui/PasswordField";
 import { Logo } from "../components/Logo";
+import { Aurora } from "../components/ui/Aurora";
 
 type Mode = "in" | "up" | "reset";
 const COPY: Record<Mode, [string, string, string]> = {
@@ -35,7 +36,8 @@ export default function Login() {
   const link = "text-[var(--accent)] hover:underline";
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
+    <div className="relative isolate grid min-h-dvh overflow-hidden lg:grid-cols-2">
+      <Aurora />
       <div className="hidden flex-col justify-center gap-10 px-16 lg:flex">
         <div className="flex items-center gap-3"><Logo size={44} /></div>
         <div>

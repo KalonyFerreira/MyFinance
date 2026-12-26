@@ -42,14 +42,14 @@ Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonit
 
 | Área | O que o aplicativo oferece |
 |---|---|
-| **Visão geral** | Saldo atual, saldo projetado para 30 dias em destaque separado, resultado do mês, receitas e despesas com comparativo mensal, despesas por categoria e próximos lançamentos, incluindo faturas a vencer |
+| **Início** | Saldo atual, saldo projetado para 30 dias em destaque separado, resultado do mês, receitas e despesas com comparativo mensal, despesas por categoria e próximos lançamentos, incluindo faturas a vencer |
 | **Transações** | Criação, edição e exclusão (com desfazer), busca, filtros de realizadas e futuras, janelas de 10, 30 e 90 dias, receitas previstas e despesas pendentes, exportação em CSV |
-| **Central de pagamentos** | Contas pendentes (pagar, receber e antecipar), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
+| **Pagamentos** | Contas pendentes (pagar, receber e antecipar), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
 | **Planejamento** | Orçamentos por categoria, criados e excluídos pelo usuário, cada um com cor própria; metas com prazo, aportes e histórico |
-| **Análises** | Relatórios com evolução por semestre e comparação de categorias com o mês anterior; insights calculados somente com os dados reais do usuário |
+| **Relatórios** | Gráficos interativos com tooltips e legendas (receitas versus despesas, evolução do saldo, despesas por categoria, comparação entre períodos, distribuição por dia da semana e acompanhamento de orçamentos), filtros de período, intervalo de datas, categoria e tipo, e insights calculados somente com os dados reais do usuário |
 | **Conta** | Cadastro e login, recuperação de senha, cadastro inicial guiado, perfil com dados pessoais e troca de senha |
 | **Configurações** | Tema escuro, claro ou do sistema; backup completo dos dados; encerramento de sessão em todos os aparelhos; exclusão dos dados financeiros |
-| **Experiência** | Navegação própria para desktop e celular, seletor de período por ano, semestre e mês, datas no padrão brasileiro, explicação curta de cada área, instalável como aplicativo (PWA) |
+| **Experiência** | Navegação própria para desktop e celular, seletor de período por ano, semestre e mês, datas no padrão brasileiro, explicação curta de cada área, troca suave entre tema claro e escuro, fundo animado na entrada, respeito à preferência de movimento reduzido, instalável como aplicativo (PWA) |
 
 <!-- Quando houver capturas de tela, salve em docs/screenshots/ e referencie aqui. -->
 
@@ -65,7 +65,7 @@ Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonit
 | **Supabase (Auth)** | Cadastro, login, sessões e recuperação de senha |
 | **Supabase (PostgreSQL)** | Persistência, Row Level Security e restrições de integridade |
 | **Vercel** | Hospedagem estática com cabeçalhos de segurança |
-| **Testes automatizados** | Verificação da lógica de parcelas, faturas e pagamentos |
+| **Testes automatizados** | Verificação da lógica de parcelas, faturas, pagamentos e análises |
 
 ## Aprendizados na prática
 
@@ -86,7 +86,7 @@ Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonit
 - Faturas parcialmente pagas, vencidas ou que atravessam meses e anos precisam manter o saldo restante correto.
 
 **Arquitetura**
-- Garantir que Home, Transações e Central de pagamentos leiam os mesmos registros e nunca discordem.
+- Garantir que Início, Transações e Pagamentos leiam os mesmos registros e nunca discordem.
 - Fazer as recorrências gerarem lançamentos futuros sem duplicar o mesmo vencimento, mesmo se o aplicativo for aberto várias vezes.
 - Migrar de um modelo com contas, transferências e vencimentos em tabelas separadas para um modelo único, sem perder dados.
 
@@ -137,7 +137,8 @@ VITE_DEV_EMAIL=
 npm run dev                 # desenvolvimento
 npm run build               # compilação de produção
 npm run lint                # análise estática
-node tests/cards.test.mts   # testes da lógica de cartões (Node 22 ou superior)
+node tests/cards.test.mts       # testes de cartões, parcelas e faturas (Node 22 ou superior)
+node tests/analytics.test.mts   # testes de períodos, saldo e categorias
 ```
 
 > Use apenas a chave **pública** do Supabase. Variáveis `VITE_*` ficam visíveis no navegador; chaves privadas nunca devem entrar no projeto.
