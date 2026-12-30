@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Aurora } from "../components/ui/Aurora";
 import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE, GOALS, ROUTINES, SPENDS } from "../lib/constants";
@@ -8,6 +7,7 @@ import { supabase } from "../lib/supabase";
 import { FIELD } from "../components/ui/styles";
 import { DateField } from "../components/ui/DateField";
 import { Choice } from "../components/ui/Choice";
+import { LEGAL_VERSION } from "../lib/legal";
 
 const maskPhone = (s: string) => {
   const d = s.replace(/\D/g, "").slice(0, 11);
@@ -22,24 +22,28 @@ export default function Onboarding() {
   const [f, setF] = useState({ name: m.full_name ?? "", birth: m.birth ?? "", phone: m.phone ?? "", goal: m.goal ?? "", routine: m.routine ?? "", spend: m.spend ?? "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const hasConsent = Boolean(user?.user_metadata?.consent);
 
   const next = () => {
     const today = new Date().toLocaleDateString("sv-SE");
     if (f.name.trim().split(/\s+/).filter(Boolean).length < 2) return setErr("Informe seu nome e sobrenome.");
     if (!f.birth || f.birth > today || f.birth < "1900-01-01") return setErr("Informe uma data de nascimento válida (dd/mm/aaaa).");
-    if (f.phone.replace(/\D/g, "").length < 10) return setErr("Informe um celular com DDD.");
+    const adult = `${Number(today.slice(0, 4)) - 18}${today.slice(4)}`;
+    if (f.birth > adult) return setErr("O MyFinance é destinado a maiores de 18 anos.");
+    if (f.phone && f.phone.replace(/\D/g, "").length < 10) return setErr("Informe o celular com DDD ou deixe em branco.");
+    if (!hasConsent && !agree) return setErr("Aceite os Termos de Uso e a Política de Privacidade para continuar.");
     setErr(""); setStep(1);
   };
   const finish = async () => {
     setBusy(true); setErr("");
-    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, goal: f.goal, routine: f.routine, spend: f.spend, onboarded: true } });
+    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, goal: f.goal, routine: f.routine, spend: f.spend, onboarded: true, ...(hasConsent ? {} : { consent: { version: LEGAL_VERSION, at: new Date().toISOString() } }) } });
     setBusy(false);
     if (error) setErr("Não foi possível salvar. Tente de novo.");
   };
 
   return (
-    <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden p-4">
-      <Aurora />
+    <div className="grid min-h-dvh place-items-center p-4">
       <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-5 rounded-3xl p-7">
         <div className="flex items-center gap-3">
           <img src={logoMark} alt="" className="h-12 w-12 object-contain" />
@@ -53,8 +57,14 @@ export default function Onboarding() {
               <>
                 <L t="Nome completo *"><input className={FIELD} autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></L>
                 <L t="Data de nascimento *"><DateField label="Nascimento" value={f.birth} onChange={(v) => setF({ ...f, birth: v })} /></L>
-                <L t="Celular com DDD *"><input className={FIELD} inputMode="tel" autoComplete="tel" placeholder="(11) 91234-5678" value={f.phone} onChange={(e) => setF({ ...f, phone: maskPhone(e.target.value) })} /></L>
-                <p className="text-xs text-[var(--muted)]">Campos com * são obrigatórios. Seus dados ficam só na sua conta e você pode apagá-los em Configurações.</p>
+                <L t="Celular com DDD (opcional)"><input className={FIELD} inputMode="tel" autoComplete="tel" placeholder="(11) 91234-5678" value={f.phone} onChange={(e) => setF({ ...f, phone: maskPhone(e.target.value) })} /></L>
+                <p className="text-xs leading-relaxed text-[var(--muted)]">Usamos a data de nascimento só para confirmar a maioridade. Seus dados ficam na sua conta e você pode exportá-los ou excluí-los em Configurações.</p>
+                {!hasConsent && (
+                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--muted)]">
+                    <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                    <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Termos de Uso</a> e a <a href="/privacidade" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Política de Privacidade</a>.</span>
+                  </label>
+                )}
               </>
             ) : (
               <>

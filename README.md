@@ -47,7 +47,8 @@ Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonit
 | **Pagamentos** | Contas pendentes (pagar, receber e antecipar), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
 | **Planejamento** | Orçamentos por categoria, criados e excluídos pelo usuário, cada um com cor própria; metas com prazo, aportes e histórico |
 | **Relatórios** | Gráficos interativos com tooltips e legendas (receitas versus despesas, evolução do saldo, despesas por categoria, comparação entre períodos, distribuição por dia da semana e acompanhamento de orçamentos), filtros de período, intervalo de datas, categoria e tipo, e insights calculados somente com os dados reais do usuário |
-| **Conta** | Cadastro e login, recuperação de senha, cadastro inicial guiado, perfil com dados pessoais e troca de senha |
+| **Conta e segurança** | Cadastro e login por e-mail ou com Google e Apple, política de senha com medidor de força, recuperação de senha com link de uso único, troca de senha com confirmação da senha atual e desconexão dos outros aparelhos, cadastro inicial guiado e perfil com dados pessoais |
+| **Privacidade (LGPD)** | Termos de Uso e Política de Privacidade públicos, aceite registrado com versão e data, confirmação de maioridade, coleta mínima de dados, exportação dos dados, exclusão dos dados financeiros e exclusão completa da conta |
 | **Configurações** | Tema escuro, claro ou do sistema; backup completo dos dados; encerramento de sessão em todos os aparelhos; exclusão dos dados financeiros |
 | **Experiência** | Navegação própria para desktop e celular, seletor de período por ano, semestre e mês, datas no padrão brasileiro, explicação curta de cada área, troca suave entre tema claro e escuro, fundo animado na entrada, respeito à preferência de movimento reduzido, instalável como aplicativo (PWA) |
 
@@ -127,8 +128,8 @@ npm install
 ```env
 VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica
-# Opcional: e-mail que enxerga as ferramentas de desenvolvedor em Configurações
-VITE_DEV_EMAIL=
+# Opcional: logins sociais já ativados no Supabase (google, apple)
+VITE_OAUTH_PROVIDERS=
 ```
 
 3. Inicie:
@@ -139,6 +140,7 @@ npm run build               # compilação de produção
 npm run lint                # análise estática
 node tests/cards.test.mts       # testes de cartões, parcelas e faturas (Node 22 ou superior)
 node tests/analytics.test.mts   # testes de períodos, saldo e categorias
+node tests/demo.test.mts        # testes de recorrências, senhas e do gerador de dados de teste
 ```
 
 > Use apenas a chave **pública** do Supabase. Variáveis `VITE_*` ficam visíveis no navegador; chaves privadas nunca devem entrar no projeto.

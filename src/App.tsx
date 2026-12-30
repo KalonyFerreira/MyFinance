@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { applyTheme } from "./lib/theme";
 import type { Theme } from "./lib/theme";
 import { FinanceProvider } from "./lib/FinanceProvider";
@@ -15,6 +15,8 @@ import Transactions from "./pages/Transactions";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import About from "./pages/About";
+import Admin from "./pages/Admin";
+import Legal from "./pages/Legal";
 import { Analytics, Payments, Planning } from "./pages/Sections";
 
 // rotas antigas continuam funcionando (favoritos, links)
@@ -22,8 +24,10 @@ const REDIRECTS: [string, string][] = [["contas", "/"], ["agenda", "/pagamentos"
 
 export default function App() {
   const { user, loading, recovering } = useAuth();
+  const { pathname } = useLocation();
   const savedTheme = user?.user_metadata?.theme as Theme | undefined;
   useEffect(() => { if (savedTheme) applyTheme(savedTheme); }, [savedTheme]);
+  if (pathname === "/privacidade" || pathname === "/termos") return <Legal kind={pathname.slice(1) as "privacidade" | "termos"} />;
   if (!envOk) return (
     <div className="grid min-h-dvh place-items-center p-4"><div className="glass max-w-md rounded-3xl p-7 text-sm leading-relaxed">
       <h1 className="mb-2 text-lg font-semibold">Falta configurar o Supabase</h1>
@@ -46,6 +50,7 @@ export default function App() {
           <Route path="configuracoes" element={<Settings />} />
           <Route path="perfil" element={<Profile />} />
           <Route path="sobre" element={<About />} />
+          <Route path="admin" element={<Admin />} />
           {REDIRECTS.map(([p, to]) => <Route key={p} path={p} element={<Navigate to={to} replace />} />)}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

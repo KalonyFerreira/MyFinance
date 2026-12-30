@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { CreditCard, FileText, Plus, TrendingDown, TrendingUp } from "lucide-react";
-import { CATS, EASE } from "../lib/constants";
+import { EASE } from "../lib/constants";
 import { brl } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { empty } from "../components/ui/Empty";
@@ -9,7 +9,7 @@ import { TxRow } from "../components/TxRow";
 import { ScheduledRow } from "../components/ScheduledRow";
 import { BigMoney, Money } from "../components/ui/Money";
 import { Tilt } from "../components/ui/Tilt";
-import { Donut } from "../components/ui/Donut";
+import { Pie } from "../components/ui/PieChart";
 import { usePrefs } from "../lib/prefs";
 
 const STAGGER = { hide: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } } };
@@ -57,20 +57,7 @@ export default function Overview() {
         <div className="card p-5">
           <p className="text-sm font-medium">Despesas por categoria</p>
           {cats.length ? (
-            <div className="mt-4 flex items-center gap-5">
-              <div className="relative h-32 w-32 shrink-0 sm:h-40 sm:w-40">
-                <Donut data={cats} />
-                <div className="absolute inset-0 grid place-items-center text-center"><div><p className="text-[10px] text-[var(--muted)] sm:text-xs">Total</p><p className="text-xs font-semibold sm:text-sm"><Money value={expense} /></p></div></div>
-              </div>
-              <ul className="min-w-0 flex-1 space-y-2.5">
-                {cats.map(([c, v]) => (
-                  <li key={c} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="flex min-w-0 items-center gap-2.5"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATS[c] }} /><span className="truncate">{c}</span></span>
-                    <span className="shrink-0 font-medium">{brl(v)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <div className="mt-4"><Pie data={cats} total={expense} label="Total" /></div>
           ) : empty("Sem despesas neste mês.")}
         </div>
 

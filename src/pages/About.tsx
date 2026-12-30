@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Code2, User } from "lucide-react";
 import logoMark from "../assets/logo-mark.png";
 import pkg from "../../package.json";
@@ -50,7 +51,7 @@ export default function About() {
         </motion.section>
       </div>
 
-      <motion.footer {...rise(3)} className="pt-2 text-center text-xs text-[var(--muted)] lg:col-span-5">Projeto independente · © 2026 Kalony Ferreira · MyFinance · Versão {pkg.version}</motion.footer>
+      <motion.footer {...rise(3)} className="pt-2 text-center text-xs text-[var(--muted)] lg:col-span-5">Projeto independente · © 2026 Kalony Ferreira · MyFinance · Versão {pkg.version} · <Link to="/termos" className="hover:underline">Termos</Link> · <Link to="/privacidade" className="hover:underline">Privacidade</Link></motion.footer>
     </div>
   );
 }

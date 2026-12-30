@@ -7,6 +7,8 @@ import { FinanceCtx } from "./finance-context";
 import { LOCAL_SEED_MAX_ID } from "../data/seed";
 import { supabase } from "./supabase";
 import { CATS, OUT, PALETTE } from "./constants";
+import { occurrences } from "./recurrence";
+import { uid } from "./uid";
 
 const DEFAULT_BUDGETS: Record<string, number> = { Moradia: 1200, Mercado: 600, Lazer: 200, Transporte: 250, Outros: 150 };
 const ymd = (offsetDays = 0) => new Date(Date.now() + offsetDays * 864e5).toLocaleDateString("sv-SE");
@@ -20,26 +22,6 @@ type BRow = { category: string; monthly_limit: number | string; color: string | 
 const defaultMonth = () => { const d = ymd().slice(0, 7); return d >= "2026-01" && d <= "2027-12" ? d : "2026-12"; };
 const fromRow = (r: Row): Tx => ({ id: r.id, desc: r.description, value: Number(r.amount), type: r.type, cat: r.category, date: r.date, status: r.status, due: r.due_date, rec: r.recurring_id });
 const toRow = (t: Tx, userId: string) => ({ id: t.id, user_id: userId, description: t.desc, amount: t.value, type: t.type, category: t.cat, date: t.date, status: t.status, due_date: t.due, paid_at: t.status === "paid" ? t.date : null, recurring_id: t.rec });
-const uid = () => "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
-
-// Datas de uma recorrência até o limite informado que ainda não viraram lançamento
-function occurrences(r: Recurring, until: string): string[] {
-  const out: string[] = [];
-  const [y0, m0, d0] = r.start.split("-").map(Number);
-  for (let k = 0; k < 600; k++) {
-    let d: Date;
-    if (r.freq === "weekly") d = new Date(Date.UTC(y0, m0 - 1, d0 + 7 * k));
-    else {
-      const ym = new Date(Date.UTC(y0, m0 - 1 + (r.freq === "yearly" ? 12 * k : k), 1));
-      const dim = new Date(Date.UTC(ym.getUTCFullYear(), ym.getUTCMonth() + 1, 0)).getUTCDate();
-      d = new Date(Date.UTC(ym.getUTCFullYear(), ym.getUTCMonth(), Math.min(d0, dim)));
-    }
-    const s = d.toISOString().slice(0, 10);
-    if (s > until || (r.end && s > r.end)) break;
-    if (!r.last || s > r.last) out.push(s);
-  }
-  return out;
-}
 
 // Traz para a conta o que o usuário lançou antes no navegador (ignora os dados de exemplo antigos)
 async function importLocal(userId: string): Promise<Tx[]> {
