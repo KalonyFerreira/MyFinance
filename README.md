@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Status: concluído e em refinamento" src="https://img.shields.io/badge/STATUS-CONCLU%C3%8DDO_E_EM_REFINAMENTO-16A34A?style=for-the-badge" />
+  <img alt="Status: concluído" src="https://img.shields.io/badge/STATUS-CONCLU%C3%8DDO-16A34A?style=for-the-badge" />
   <img alt="React 19" src="https://img.shields.io/badge/REACT-19-0EA5C6?style=for-the-badge&logo=react&logoColor=white" />
   <img alt="TypeScript 7" src="https://img.shields.io/badge/TYPESCRIPT-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
   <img alt="Vite 8" src="https://img.shields.io/badge/VITE-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
@@ -24,118 +24,182 @@
 </p>
 
 <p align="center">
-  <a href="#sobre-o-projeto">Sobre o projeto</a> ·
-  <a href="#funcionalidades">Funcionalidades</a> ·
-  <a href="#tecnologias">Tecnologias</a> ·
-  <a href="#executar-localmente">Executar localmente</a> ·
-  <a href="#desafios-técnicos">Desafios técnicos</a> ·
-  <a href="#aprendizados-na-prática">Aprendizados</a>
+  <a href="#1-visão-geral">Visão geral</a> ·
+  <a href="#2-levantamento-de-requisitos">Requisitos</a> ·
+  <a href="#3-arquitetura">Arquitetura</a> ·
+  <a href="#4-modelo-de-dados">Dados</a> ·
+  <a href="#7-qualidade-e-testes">Qualidade</a> ·
+  <a href="#9-executar-localmente">Executar localmente</a>
 </p>
 
 ---
 
-## Sobre o projeto
+## 1. Visão geral
 
-O MyFinance mostra, em uma tela, o dinheiro que você tem hoje, o que ainda vai entrar e sair nos próximos dias e quanto vai sobrar depois de pagar as faturas. Ele reúne transações, contas a pagar, cartões com parcelamento, orçamentos, metas e análises, tudo calculado a partir de uma única fonte de dados.
+O MyFinance mostra, em uma tela, o dinheiro disponível hoje, o que ainda vai entrar e sair nos próximos dias e quanto vai sobrar depois de pagar as faturas. Reúne transações, contas a pagar, cartões com parcelamento, orçamentos, metas e análises, tudo calculado a partir dos mesmos lançamentos.
 
 <!-- Demo: quando houver o link da Vercel, adicione "Veja funcionando" como primeiro item da navegação acima -->
 
-### O problema
+### Problema
 
-Aplicativos de finanças costumam falhar de duas formas: ou são planilhas bonitas que obrigam a pessoa a fazer as contas sozinha, ou misturam coisas diferentes e passam números que não conferem. O exemplo mais comum é o cartão de crédito: a compra é lançada como despesa, depois o pagamento da fatura vira outra despesa, e o mesmo gasto aparece duas vezes.
+Aplicativos de finanças costumam ser planilhas bonitas, que deixam as contas para a pessoa, ou misturam coisas diferentes e mostram números que não conferem. O caso mais comum é o cartão de crédito: a compra é lançada como despesa, o pagamento da fatura vira outra, e o mesmo gasto aparece duas vezes.
 
-### O que quis resolver
+### Objetivos
 
-- **Saber o que realmente posso gastar.** Separar o dinheiro que existe agora (saldo atual) do que ainda vai acontecer (saldo projetado).
-- **Nunca contar o mesmo gasto duas vezes.** Compra, parcela, fatura e pagamento são coisas distintas e cada uma tem o seu papel.
-- **Um produto só, em qualquer tela.** Nada de versão reduzida no celular: todas as funções existem nos dois formatos, com layouts pensados para cada um.
-
-### Decisões de desenvolvimento
-
-- **Sem servidor próprio.** O aplicativo fala direto com o Supabase, e o isolamento entre usuários é garantido pelo banco, não por código no navegador.
-- **Uma fonte de verdade.** Saldos, totais, faturas e projeções são valores derivados dos lançamentos, nunca cópias guardadas.
-- **Regras financeiras isoladas e testadas.** A lógica de parcelas, faturas e pagamentos fica separada da interface, o que permite testá-la sozinha.
-- **Interface com identidade própria,** com tema escuro em azul-noite e tema claro, vidro translúcido sobre um fundo em degradê azul, sem brilhos decorativos, e animações curtas e funcionais.
-- **Gráficos feitos no próprio projeto,** em SVG e sem biblioteca externa, para controlar tamanho, interação e cores em cada tema.
-
-## Funcionalidades
-
-| Área | O que o aplicativo oferece |
+| Objetivo | Como o produto atende |
 |---|---|
-| **Início** | Saldo atual, saldo projetado para 30 dias em destaque separado, resultado do mês, receitas e despesas com comparativo mensal, despesas por categoria e próximos lançamentos, incluindo faturas a vencer |
-| **Transações** | Criação, edição e exclusão (com desfazer), busca, filtros de realizadas e futuras, janelas de 10, 30 e 90 dias, receitas previstas e despesas pendentes, exportação em CSV |
-| **Pagamentos** | Contas pendentes (pagar, receber e antecipar), faturas de cartão abertas, futuras e pagas com pagamento integral ou parcial, cartões com compras à vista e parceladas, e recorrências semanais, mensais ou anuais |
-| **Planejamento** | Orçamentos por categoria, criados e excluídos pelo usuário, cada um com cor própria; metas com prazo, aportes e histórico |
-| **Relatórios** | Gráficos interativos com tooltips e legendas: receitas versus despesas, evolução do saldo dia a dia, despesas por categoria, comparação com o período anterior, distribuição por dia da semana e acompanhamento de orçamentos com percentual usado, filtros de período, intervalo de datas, categoria e tipo, e insights calculados somente com os dados reais do usuário |
-| **Conta e segurança** | Cadastro e login por e-mail ou com Google e Apple, política de senha com medidor de força, recuperação de senha com link de uso único, troca de senha com confirmação da senha atual e desconexão dos outros aparelhos, cadastro inicial guiado com escolha de vários objetivos financeiros e perfil com dados pessoais |
-| **Privacidade (LGPD)** | Termos de Uso e Política de Privacidade públicos, aceite registrado com versão e data, confirmação de maioridade, coleta mínima de dados, exportação dos dados, exclusão dos dados financeiros e exclusão completa da conta |
-| **Configurações** | Tema escuro, claro ou do sistema; backup completo dos dados; encerramento de sessão em todos os aparelhos; exclusão dos dados financeiros |
-| **Experiência** | Navegação própria para desktop e celular, seletor de período por ano, semestre e mês, datas no padrão brasileiro, explicação curta nas páginas internas, alternância entre tema claro e escuro na tela inicial com transição animada, fundo animado na entrada, respeito à preferência de movimento reduzido, instalável como aplicativo (PWA) |
+| Saber quanto realmente se pode gastar | Saldo atual separado do saldo projetado |
+| Nunca contar o mesmo gasto duas vezes | Compra, parcela, fatura e pagamento tratados como eventos distintos |
+| Ter o produto completo em qualquer tela | Navegação própria para computador e celular, com as mesmas funções |
 
-<!-- Quando houver capturas de tela, salve em docs/screenshots/ e referencie aqui. -->
+### Público e escopo
 
-## Tecnologias
+Pessoas físicas que controlam as próprias finanças, com lançamentos registrados manualmente. Cada usuário vê apenas os próprios dados.
 
-| Tecnologia | Como é usada no projeto |
+**Fora do escopo desta versão:** integração com bancos (Open Finance), uso offline, juros e rotativo do cartão, notificações de vencimento e exportação em PDF.
+
+## 2. Levantamento de requisitos
+
+Os requisitos partem do problema descrito acima e registram o que a versão atual entrega.
+
+### Requisitos funcionais
+
+| ID | Módulo | O sistema deve |
+|---|---|---|
+| RF01 | Acesso | Permitir cadastro e login por e-mail ou provedores sociais (Google e Apple, quando ativados) |
+| RF02 | Acesso | Recuperar a senha por link de uso único e trocá-la mediante a senha atual |
+| RF03 | Cadastro inicial | Registrar vários objetivos financeiros e preferências, editáveis depois no perfil |
+| RF04 | Início | Exibir saldo atual, saldo projetado para 30 dias, receitas, despesas, categorias e próximos lançamentos |
+| RF05 | Transações | Criar, editar e excluir (com desfazer), buscar, filtrar e exportar em CSV |
+| RF06 | Pagamentos | Pagar, receber e antecipar lançamentos pendentes |
+| RF07 | Recorrências | Gerar lançamentos semanais, mensais ou anuais |
+| RF08 | Cartões | Registrar cartões e compras à vista ou parceladas |
+| RF09 | Faturas | Acompanhar faturas abertas, futuras e pagas, com pagamento integral ou parcial |
+| RF10 | Planejamento | Manter orçamentos por categoria e metas com prazo, aportes e histórico |
+| RF11 | Relatórios | Apresentar gráficos interativos com filtros e insights calculados com dados reais |
+| RF12 | Privacidade | Registrar o aceite dos termos, exportar dados, excluir dados financeiros e excluir a conta |
+| RF13 | Configurações | Alternar tema (escuro, claro ou do sistema), gerar backup e encerrar as sessões |
+
+### Requisitos não funcionais
+
+| ID | Categoria | Requisito |
+|---|---|---|
+| RNF01 | Segurança | Isolamento por usuário aplicado no banco (Row Level Security) |
+| RNF02 | Segurança | Cabeçalhos HTTP restritivos (CSP, HSTS e bloqueio de incorporação em frames) |
+| RNF03 | Privacidade | Conformidade com a LGPD: coleta mínima, consentimento versionado e eliminação dos dados |
+| RNF04 | Usabilidade | Interface responsiva, em português, com datas e valores no padrão brasileiro |
+| RNF05 | Acessibilidade | Navegação por teclado nos gráficos e respeito à redução de movimento |
+| RNF06 | Confiabilidade | Atualização otimista, revertida quando a gravação falha |
+| RNF07 | Portabilidade | Instalável como aplicativo (PWA) |
+
+### Regras de negócio
+
+| ID | Regra |
 |---|---|
-| **React e TypeScript** | Interface em componentes, com tipagem nas regras financeiras para evitar erros de valor, data e situação |
-| **Vite** | Ambiente de desenvolvimento e compilação de produção |
-| **React Router** | Navegação entre áreas, com redirecionamento de endereços antigos |
-| **Tailwind CSS** | Design system próprio com variáveis de cor, raio, sombra e tema claro e escuro |
-| **Framer Motion** | Transições entre telas, valores animados, abas e janelas |
-| **SVG** | Gráficos próprios de linha, colunas e rosca, com mouse, toque e teclado |
-| **Supabase (Auth)** | Cadastro, login, sessões e recuperação de senha |
-| **Supabase (PostgreSQL)** | Persistência, Row Level Security e restrições de integridade |
-| **Vercel** | Hospedagem estática com cabeçalhos de segurança |
-| **Testes automatizados** | Verificação da lógica de parcelas, faturas, pagamentos e análises |
+| RN01 | O saldo atual considera apenas lançamentos realizados e pagamentos de fatura |
+| RN02 | Compra no cartão não reduz o saldo; o pagamento da fatura reduz, sem virar nova despesa nos gráficos |
+| RN03 | Compra até o dia do fechamento entra na fatura do mês; depois dele, na seguinte |
+| RN04 | Compra à vista conta no mês da compra; cada parcela conta no mês da sua fatura |
+| RN05 | As parcelas somam exatamente o total, com a diferença de centavos na última |
+| RN06 | Compras aceitam de 1 a 48 parcelas; fechamento e vencimento vão do dia 1 ao 28 |
+| RN07 | O pagamento de uma fatura não pode passar do valor restante |
+| RN08 | Uma recorrência nunca gera o mesmo vencimento duas vezes |
+| RN09 | A senha exige 8 caracteres, letra e número, e não pode ser uma senha comum |
 
-## Aprendizados na prática
+## 3. Arquitetura
 
-- **Modelagem de dados financeiros.** Aprendi, errando e corrigindo, a diferença entre *caixa* (o que saiu da conta) e *competência* (a que mês o gasto pertence), e como o cartão de crédito vive nesses dois mundos ao mesmo tempo.
-- **Segurança desde o banco.** Entendi na prática por que uma chave exposta no navegador só é segura se o banco isolar cada usuário, e passei a pensar em permissões antes de pensar em telas.
-- **Estado compartilhado e otimista.** Construí uma interface que responde na hora e desfaz a mudança quando o servidor recusa, sem deixar a tela e os dados divergirem.
-- **Dinheiro e arredondamento.** Trabalhar com centavos inteiros, dividir parcelas e fechar a conta sem diferença de um centavo.
-- **Responsividade de verdade.** Projetar duas navegações diferentes para o mesmo produto, em vez de apenas encolher o layout.
-- **Testar o que importa.** Descobrir que os testes mais valiosos são os da regra de negócio, e que um teste que falha pode estar errado tanto quanto o código.
-- **Ciclo completo.** Do desenho da interface ao banco, à publicação e à correção de problemas reais em produção.
+Aplicação de página única, sem servidor próprio: o navegador conversa direto com o Supabase, e o banco garante o isolamento entre usuários.
 
-## Desafios técnicos
+```mermaid
+flowchart LR
+  U[Usuário] --> UI[Interface em React]
+  UI --> R[Regras financeiras em TypeScript]
+  UI --> A[Supabase Auth]
+  UI --> D[(PostgreSQL com RLS)]
+  V[Vercel] -. entrega os arquivos .-> UI
+```
 
-**Regras financeiras**
-- Saldo atual, saldo projetado e despesas do mês respondem a perguntas diferentes e precisam de regras próprias.
-- Uma compra no cartão não reduz o saldo; o pagamento da fatura reduz, mas não pode virar uma nova despesa nos gráficos e orçamentos.
-- Compra à vista conta no mês da compra; cada parcela conta no mês da fatura em que aparece, e as parcelas precisam somar exatamente o valor total.
-- Faturas parcialmente pagas, vencidas ou que atravessam meses e anos precisam manter o saldo restante correto.
+| Camada | Responsabilidade |
+|---|---|
+| **Interface** | Telas, componentes, gráficos em SVG próprios e temas |
+| **Estado** | Carrega os dados, aplica atualizações otimistas e calcula os valores derivados |
+| **Regras** | Saldos, faturas, parcelas, recorrências e análises, isoladas da interface e testadas |
+| **Dados** | Autenticação, persistência, restrições de integridade e políticas de acesso |
 
-**Arquitetura**
-- Garantir que Início, Transações e Pagamentos leiam os mesmos registros e nunca discordem.
-- Fazer as recorrências gerarem lançamentos futuros sem duplicar o mesmo vencimento, mesmo se o aplicativo for aberto várias vezes.
-- Migrar de um modelo com contas, transferências e vencimentos em tabelas separadas para um modelo único, sem perder dados.
+### Decisões técnicas
 
-**Persistência**
-- Atualizações otimistas com reversão quando a gravação falha.
-- Isolamento por usuário e limites de valores aplicados no próprio banco.
-- Evolução do banco em etapas versionadas, preservando o que já existia.
+| Decisão | Motivo |
+|---|---|
+| Supabase no lugar de um back-end próprio | Autenticação e banco prontos, com segurança aplicada nos próprios dados |
+| Saldos e faturas calculados, nunca armazenados | Evita que telas diferentes mostrem números diferentes |
+| Gráficos em SVG, sem biblioteca | Controle de tamanho, interação e cores em cada tema |
+| Lançamentos realizados e pendentes na mesma tabela | Início, Transações e Pagamentos leem os mesmos registros |
 
-**Experiência do usuário**
-- Navegação que funciona bem no polegar (celular) e no mouse (desktop) sem esconder nenhuma função.
-- Formulários e listas que cabem em telas pequenas, sem cortar opções.
-- Explicar áreas e regras financeiras sem poluir a tela.
-- Gráficos que se ajustam a qualquer largura e mantêm o tooltip sempre dentro da área visível.
-- Cores de categoria que continuam distinguíveis no tema escuro, inclusive para pessoas com daltonismo.
+## 4. Modelo de dados
 
-## Em evolução
+```mermaid
+erDiagram
+  USUARIO ||--o{ TRANSACTIONS : registra
+  USUARIO ||--o{ BUDGETS : define
+  USUARIO ||--o{ GOALS : cria
+  USUARIO ||--o{ CARDS : possui
+  USUARIO ||--o{ RECURRING : agenda
+  GOALS ||--o{ GOAL_CONTRIBUTIONS : recebe
+  RECURRING ||--o{ TRANSACTIONS : gera
+  CARDS ||--o{ CARD_PURCHASES : tem
+  CARD_PURCHASES ||--o{ CARD_INSTALLMENTS : divide
+  CARDS ||--o{ CARD_PAYMENTS : recebe
+```
 
-O que ainda estou estudando e pretendo aprimorar:
+A fatura não é uma tabela: é calculada a partir das parcelas e dos pagamentos. Os objetivos e preferências do perfil ficam nos metadados do usuário, na autenticação.
 
-- Uso offline com sincronização segura dos dados
-- Proteção contra bots no cadastro e no login
-- Testes automatizados da interface e integração contínua
-- Juros e rotativo no cartão, e edição de compras já registradas
-- Notificações de vencimentos
-- Exportação de relatórios em PDF
+## 5. Tecnologias
 
-## Executar localmente
+| Tecnologia | Uso no projeto |
+|---|---|
+| **React 19 e TypeScript** | Interface em componentes e tipagem das regras financeiras |
+| **Vite** | Desenvolvimento e compilação |
+| **React Router** | Navegação e redirecionamento de endereços antigos |
+| **Tailwind CSS** | Design system com variáveis de cor e temas |
+| **Framer Motion** | Transições e animações |
+| **Supabase** | Autenticação e PostgreSQL |
+| **Vercel** | Hospedagem com cabeçalhos de segurança |
+| **oxlint** | Análise estática |
+
+## 6. Etapas de desenvolvimento
+
+O desenvolvimento foi incremental, com commits no padrão Conventional Commits.
+
+| Etapa | Entregas |
+|---|---|
+| 1. Base | Navegação responsiva, login, dados no Supabase e publicação na Vercel |
+| 2. Núcleo financeiro | Transações, orçamentos, metas, recorrências, relatórios e insights |
+| 3. Conta e design | Perfil, configurações, temas e redesenho da interface |
+| 4. Pagamentos | Cartões, parcelamento e faturas; unificação dos lançamentos |
+| 5. Privacidade | Termos, política e exclusão de conta |
+| 6. Refinamento | Identidade visual, gráficos interativos, login e objetivos múltiplos |
+
+## 7. Qualidade e testes
+
+| Suíte | O que verifica |
+|---|---|
+| `tests/cards.test.mts` | Cartões, parcelas e faturas |
+| `tests/analytics.test.mts` | Períodos, evolução do saldo e categorias |
+| `tests/demo.test.mts` | Recorrências, senhas e gerador de dados de teste |
+| `tests/objectives.test.mts` | Objetivos financeiros do perfil |
+
+A cada entrega, a compilação (com verificação de tipos), o lint e os testes são executados manualmente.
+
+## 8. Desafios e aprendizados
+
+- **Caixa e competência.** O cartão de crédito vive nos dois mundos: o que saiu da conta e o mês a que o gasto pertence.
+- **Segurança desde o banco.** Uma chave exposta no navegador só é segura se o banco isolar cada usuário.
+- **Estado otimista.** Responder na hora e desfazer quando o servidor recusa, sem deixar tela e dados divergirem.
+- **Dinheiro e arredondamento.** Dividir parcelas em centavos inteiros e fechar a conta sem diferença.
+- **Responsividade de verdade.** Duas navegações para o mesmo produto, em vez de só encolher o layout.
+- **Testar o que importa.** Os testes mais valiosos são os da regra de negócio.
+
+## 9. Executar localmente
 
 **Pré-requisitos:** Node.js (versão LTS), Git e uma conta gratuita no [Supabase](https://supabase.com).
 
@@ -145,7 +209,7 @@ cd myfinance
 npm install
 ```
 
-1. No Supabase, crie um projeto e execute, **em ordem numérica**, os scripts SQL da pasta `supabase/migrations` no *SQL Editor*.
+1. No Supabase, crie um projeto e execute, **em ordem numérica**, os scripts SQL da pasta `supabase/migrations` no *SQL Editor*. Eles começam no `002` e pressupõem as tabelas iniciais `transactions` e `budgets`, cujo script ainda não está no repositório.
 2. Crie o arquivo `.env.local` na raiz do projeto, com os dados de *Project Settings > API*:
 
 ```env
@@ -171,7 +235,7 @@ node tests/objectives.test.mts  # testes dos objetivos financeiros do perfil
 >
 > Para publicar na Vercel, cadastre as mesmas variáveis no projeto e, no Supabase, informe o endereço do site em *Authentication > URL Configuration*.
 
-## Desenvolvedor
+## 10. Desenvolvedor
 
 **Kalony Ferreira** · Estudante de Ciência da Computação na UNICSUL · [GitHub](https://github.com/KalonyFerreira)
 
