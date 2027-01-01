@@ -47,7 +47,7 @@ export default function Goals() {
               <input className={`${FIELD}`} placeholder="Nome (ex.: Viagem, Notebook)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <input className={FIELD} placeholder="Valor desejado" inputMode="decimal" value={form.target} onChange={(e) => setForm({ ...form, target: e.target.value })} />
               <DateField label="Prazo (opcional)" value={form.deadline} onChange={(v) => setForm({ ...form, deadline: v })} />
-              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-3">Criar meta</button>
+              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition active:scale-95 md:col-span-3">Criar meta</button>
             </div>
           </motion.form>
         )}
@@ -73,7 +73,7 @@ export default function Goals() {
                   )}
                 </div>
                 <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10">
-                  <motion.div className="h-full rounded-full" initial={{ width: 0 }} animate={{ width: `${pct * 100}%`, backgroundColor: done ? "#6fd6a5" : "#7aa7ff" }} transition={{ duration: 0.8, ease: EASE }} />
+                  <motion.div className="h-full rounded-full" style={{ background: done ? "var(--pos)" : "var(--accent)" }} initial={{ width: 0 }} animate={{ width: `${pct * 100}%` }} transition={{ duration: 0.8, ease: EASE }} />
                 </div>
                 <p className="mt-2 text-sm">{brl(saved)} <span className="text-[var(--muted)]">de {brl(g.target)} · {Math.round(pct * 100)}%</span></p>
                 {done && <p className="mt-1 text-xs text-[var(--pos)]">Meta concluída!</p>}

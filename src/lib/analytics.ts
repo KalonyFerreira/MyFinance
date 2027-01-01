@@ -38,10 +38,12 @@ export function buckets(r: Range): Bucket[] {
 export const sumIn = (txs: Tx[], k: Kind) => round2(txs.filter((t) => t.type === k).reduce((s, t) => s + t.value, 0));
 export const byCategory = (txs: Tx[], k: Kind) => txs.filter((t) => t.type === k).reduce<Record<string, number>>((m, t) => ({ ...m, [t.cat]: round2((m[t.cat] || 0) + t.value) }), {});
 
-/** Saldo em caixa ao fim de cada bloco: lançamentos realizados (sem as despesas do cartão) menos pagamentos de fatura. Nunca passa de hoje. */
+/** Saldo em caixa ao fim de cada dia: lançamentos realizados (sem as despesas do cartão) menos pagamentos de fatura. Nunca passa de hoje. */
 export function balanceSeries(txs: Tx[], pays: Payment[], r: Range, today: string) {
   const cash = txs.filter((t) => t.src !== "card" && t.status === "paid");
   const upTo = (d: string) => round2(cash.filter((t) => t.date <= d).reduce((s, t) => s + (t.type === "in" ? t.value : -t.value), 0) - pays.filter((p) => p.date <= d).reduce((s, p) => s + p.amount, 0));
   const end = r.end > today ? today : r.end;
-  return r.start > end ? [] : buckets({ start: r.start, end }).map((b) => ({ label: b.label, date: b.end, value: upTo(b.end) }));
+  const out: { date: string; value: number }[] = [];
+  for (let date = r.start; date <= end; date = addDays(date, 1)) out.push({ date, value: upTo(date) });
+  return out;
 }

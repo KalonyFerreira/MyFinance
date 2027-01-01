@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import type { Tx } from "../lib/types";
-import { CATS, EASE } from "../lib/constants";
+import { catColor, EASE } from "../lib/constants";
 import { brl, dateLabel } from "../lib/format";
 import { RowMenu } from "./RowMenu";
 import { useFinance } from "../lib/finance-context";
@@ -11,7 +11,7 @@ import { useFinance } from "../lib/finance-context";
     <motion.li key={t.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.3, ease: EASE }}
       className="group flex items-center justify-between rounded-2xl px-3 py-3 transition hover:bg-white/5">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ color: CATS[t.cat], background: `${CATS[t.cat]}26` }}>{t.cat[0]}</span>
+        <span className="cat-badge grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ "--c": catColor(t.cat) } as React.CSSProperties}>{t.cat[0]}</span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{t.desc}</p>
           <p className="text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}{t.src === "card" ? " · cartão" : ""}</p>

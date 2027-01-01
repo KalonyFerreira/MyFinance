@@ -11,12 +11,12 @@ import { NewTxModal } from "../NewTxModal";
 import { Toaster } from "../Toaster";
 import { PeriodPicker } from "../PeriodPicker";
 import { Sk } from "../ui/Feedback";
+import { ThemeToggle } from "../ui/ThemeToggle";
 import { useFinance } from "../../lib/finance-context";
 import { useAuth } from "../../lib/auth-context";
 
 const MONTH_PAGES = ["/", "/transacoes", "/planejamento", "/analises"];
 const INFO: Record<string, string> = {
-  "/": "Seu início: o dinheiro disponível agora, a projeção dos próximos 30 dias e o que entra e sai neste mês.",
   "/transacoes": "Tudo o que já aconteceu e o que está por vir. Use os filtros para ver lançamentos realizados, futuros ou ambos.",
   "/pagamentos": "Tudo o que precisa ser pago ou recebido: contas pendentes, faturas de cartão, compras parceladas e recorrências. O saldo só diminui quando você paga.",
   "/planejamento": "Defina limites de gasto por categoria (orçamentos) e acompanhe objetivos com aportes (metas).",
@@ -57,7 +57,7 @@ export function Layout() {
   }, [modalOpen, setModalOpen, canAdd]);
 
   const avatar = (
-    <NavLink to="/perfil" aria-label={late ? "Perfil (há vencimentos atrasados)" : "Perfil"} className="relative grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] bg-gradient-to-br from-[#45aeff]/30 to-[#3ddc97]/20 text-sm font-semibold">
+    <NavLink to="/perfil" aria-label={late ? "Perfil (há vencimentos atrasados)" : "Perfil"} className="relative grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] bg-white/10 text-sm font-semibold">
       {initials}
       {late && <i className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-2 ring-[var(--bg)]" />}
     </NavLink>
@@ -70,6 +70,7 @@ export function Layout() {
         <div className="mb-5 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2.5"><Logo size={34} /></div>
           <div className="flex items-center gap-2">
+            {home && <ThemeToggle />}
             <button onClick={() => setDrawer(true)} aria-label="Abrir menu" className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] bg-white/5 text-[var(--muted)] active:scale-95"><LayoutGrid size={18} /></button>
             {avatar}
           </div>
@@ -85,6 +86,7 @@ export function Layout() {
             <AnimatePresence>{infoOpen && info && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">{info}</motion.p>}</AnimatePresence>
           </motion.div>
           <div className="flex shrink-0 items-center gap-3">
+            {home && <ThemeToggle className="hidden lg:flex" />}
             {showMonth && <PeriodPicker value={month} onChange={setMonth} />}
             {canAdd && <button onClick={() => setModalOpen(true)} className="btn-glow hidden items-center gap-2 px-5 py-2.5 text-sm lg:inline-flex"><Plus size={16} />Nova transação</button>}
             <span className="hidden lg:block">{avatar}</span>

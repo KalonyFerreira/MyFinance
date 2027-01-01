@@ -25,7 +25,7 @@ export function PeriodPicker({ value, onChange }: { value: string; onChange: (m:
               <div className="grid grid-cols-3 gap-2">
                 {Array.from({ length: 6 }, (_, i) => Number(sem) * 6 + i + 1).map((n) => {
                   const key = `${vy}-${String(n).padStart(2, "0")}`;
-                  return <button key={key} onClick={() => { onChange(key); setOpen(false); }} className={`rounded-xl py-2 text-sm transition ${key === value ? "bg-[var(--accent)] font-semibold text-[#0b1020]" : "bg-white/5 hover:bg-white/10"}`}>{MONTH_NAMES[n - 1]}</button>;
+                  return <button key={key} onClick={() => { onChange(key); setOpen(false); }} className={`rounded-xl py-2 text-sm transition ${key === value ? "bg-[var(--accent)] font-semibold text-[var(--accent-ink)]" : "bg-white/5 hover:bg-white/10"}`}>{MONTH_NAMES[n - 1]}</button>;
                 })}
               </div>
             </motion.div>

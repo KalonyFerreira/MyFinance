@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import type { Tx } from "../lib/types";
-import { CATS, EASE } from "../lib/constants";
+import { catColor, EASE } from "../lib/constants";
 import { brl, daysUntil, dateLabel } from "../lib/format";
 import { useFinance } from "../lib/finance-context";
 import { RowMenu } from "./RowMenu";
@@ -13,7 +13,7 @@ export function ScheduledRow({ t }: { t: Tx }) {
   return (
     <motion.li layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.3, ease: EASE }} className="border-b border-[var(--line)] px-1 py-3.5 last:border-0">
       <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ color: CATS[t.cat], background: `${CATS[t.cat]}26` }}>{t.cat[0]}</span>
+        <span className="cat-badge grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" style={{ "--c": catColor(t.cat) } as React.CSSProperties}>{t.cat[0]}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{t.desc}</p>
           <p className="truncate text-xs text-[var(--muted)]">{t.cat} · {dateLabel(t.date)}{t.rec ? " · recorrente" : ""}</p>

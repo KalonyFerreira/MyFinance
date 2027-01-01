@@ -9,7 +9,7 @@ const PRIVACIDADE: Sec[] = [
   ["1. Quem é o controlador", [`O MyFinance é um projeto independente de ${CONTROLLER}, pessoa física, que atua como controlador dos dados pessoais tratados no aplicativo, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Canal para dúvidas e para exercer seus direitos: ${CONTACT_EMAIL}.`]],
   ["2. Quais dados tratamos", [
     "Conta: e-mail e senha (guardada somente em forma criptografada, com hash) ou, se você usar Google ou Apple, os dados que esses serviços compartilham, como nome e e-mail.",
-    "Perfil: nome, data de nascimento (usada apenas para confirmar a maioridade) e, se você quiser, celular e suas preferências de uso (objetivo, rotina de acompanhamento e meio principal de gastos).",
+    "Perfil: nome, data de nascimento (usada apenas para confirmar a maioridade) e, se você quiser, celular e suas preferências de uso (objetivos financeiros, rotina de acompanhamento e meio principal de gastos).",
     "Dados financeiros que você mesmo registra: lançamentos, contas a pagar, cartões, compras, faturas, orçamentos, metas e recorrências. O MyFinance não acessa suas contas bancárias nem movimenta dinheiro.",
     "Dados técnicos: endereço IP, navegador e horários de acesso, registrados pelos provedores de autenticação e hospedagem para segurança e funcionamento.",
   ]],

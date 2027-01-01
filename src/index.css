@@ -3,34 +3,77 @@
 
 /* ===== MyFinance · Design tokens ===== */
 :root {
-  /* Base: grafite e azul-marinho */
-  --bg: #0f121a;
-  --surface: #171b27;
-  --surface-2: #1e2536;
-  --text: #e8ebf4;
-  --muted: #8f98b3;
-  --line: rgba(255, 255, 255, 0.08);
-  --glass: rgba(255, 255, 255, 0.06);
-  --card: rgba(255, 255, 255, 0.04);
-  --drawer: rgba(23, 27, 39, 0.92);
-  --hi: rgba(255, 255, 255, 0.07);
-  --sheet: rgba(20, 26, 42, 0.97);
+  /* Escuro: azul-noite com três níveis (fundo, superfície, elemento elevado) */
+  --bg: #070a14;
+  --surface: #10172a;
+  --surface-2: #1a2542;
+  --text: #f0f4ff;
+  --muted: #a3b0d4;
+  --line: rgba(170, 198, 255, 0.12);
+  /* Vidro: superfícies quase transparentes, que deixam o fade azul do fundo aparecer; só um fio de luz na borda de cima */
+  --glass: rgba(160, 188, 255, 0.07);
+  --card: rgba(160, 188, 255, 0.05);
+  --drawer: rgba(15, 22, 43, 0.82);
+  --sheet: rgba(20, 29, 58, 0.82);
+  --hero: rgba(58, 130, 255, 0.12);
+  --hero-line: rgba(112, 170, 255, 0.3);
+  --pill: rgba(98, 138, 240, 0.28);
+  --pill-shadow: 0 0 0 1px var(--line);
+  --glow-1: rgba(40, 108, 255, 0.36);
+  --glow-2: rgba(26, 128, 224, 0.3);
   color-scheme: dark;
 
-  /* Acento e cores semânticas (suaves, sem neon) */
-  --accent: #45aeff;
-  --pos: #6fd6a5;
-  --neg: #ff8a8a;
-  --warn: #f5c26b;
+  /* Acento e cores semânticas */
+  --accent: #3aabff;
+  --accent-ink: #04121f; /* texto sobre o acento */
+  --pos: #00b596;
+  --neg: #ee6370;
+  --warn: #f2a516;
+  --avatar: #2a6fd0;
+  --avatar-ink: #ffffff;
+
+  /* Categorias: saturação média, conferidos contra o fundo escuro (contraste e daltonismo) */
+  --cat-moradia: #5a9ef7;
+  --cat-mercado: #00af96;
+  --cat-lazer: #c79222;
+  --cat-transporte: #a668c5;
+  --cat-outros: #c9505f;
+  --cat-none: #7a87ab;
+  /* cores dos orçamentos criados pelo usuário */
+  --cat-extra-1: #9e7be8; --cat-extra-2: #cf68a8; --cat-extra-3: #dc7c3e; --cat-extra-4: #69a63f;
+  --cat-extra-5: #14aaa4; --cat-extra-6: #b76cce; --cat-extra-7: #b99a1e; --cat-extra-8: #6f85e4;
+  --cat-extra-9: #dc6285; --cat-extra-10: #8b9f2a; --cat-extra-11: #1ea1cb; --cat-extra-12: #ad69bf;
 
   /* Raios, sombras e movimento */
   --r-sm: 12px;
   --r-md: 20px;
   --r-lg: 28px;
-  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --shadow-float: inset 0 1px 0 rgba(205, 222, 255, 0.1), 0 20px 48px -28px rgba(0, 0, 0, 0.7);
+  --shadow-card: inset 0 1px 0 rgba(205, 222, 255, 0.07), 0 12px 28px -24px rgba(0, 0, 0, 0.7);
   --dur-fast: 150ms;
   --dur-base: 300ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== Tema claro ===== */
+[data-theme="light"] {
+  --bg: #eef1f8; --surface: #ffffff; --surface-2: #e4e9f4;
+  --text: #131a2e; --muted: #535d7a; --line: rgba(28, 52, 110, 0.12);
+  --glass: rgba(255, 255, 255, 0.54); --card: rgba(255, 255, 255, 0.58); --drawer: rgba(255, 255, 255, 0.86); --sheet: rgba(255, 255, 255, 0.88);
+  --hero: rgba(26, 115, 217, 0.07);
+  --hero-line: rgba(26, 115, 217, 0.26);
+  --pill: #ffffff;
+  --pill-shadow: 0 1px 2px rgba(22, 40, 90, 0.16), 0 0 0 1px rgba(28, 52, 110, 0.08);
+  --glow-1: rgba(120, 150, 230, 0.22); --glow-2: rgba(150, 190, 240, 0.18);
+  --avatar: #4f86dc; --avatar-ink: #ffffff;
+  --cat-moradia: #7aa7ff; --cat-mercado: #6fd6a5; --cat-lazer: #f5c26b; --cat-transporte: #5fd0e0; --cat-outros: #ff8a8a; --cat-none: #a3a9c2;
+  --cat-extra-1: #b99cff; --cat-extra-2: #ff9de2; --cat-extra-3: #ffb36b; --cat-extra-4: #9be564;
+  --cat-extra-5: #4fd1c5; --cat-extra-6: #e6a0ff; --cat-extra-7: #ffd166; --cat-extra-8: #8fb8ff;
+  --cat-extra-9: #ff7a90; --cat-extra-10: #c3e88d; --cat-extra-11: #7fdbda; --cat-extra-12: #d4a5ff;
+  --accent: #1670d2; --accent-ink: #ffffff; --pos: #0e7d50; --neg: #cc353d; --warn: #945c00;
+  --shadow-float: 0 20px 48px -28px rgba(30, 45, 90, 0.3);
+  --shadow-card: 0 12px 28px -24px rgba(30, 50, 110, 0.3);
+  color-scheme: light;
 }
 
 body {
@@ -39,89 +82,95 @@ body {
   color: var(--text);
   font-family: "SF Pro Display", -apple-system, Inter, system-ui, sans-serif;
   background:
-    radial-gradient(1000px 650px at 0% 0%, rgba(40, 100, 220, 0.3), transparent 60%),
-    radial-gradient(900px 600px at 100% 100%, rgba(30, 120, 200, 0.26), transparent 60%),
+    radial-gradient(1000px 650px at 0% 0%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, var(--glow-2), transparent 60%),
     var(--bg);
   background-attachment: fixed;
 }
 
-/* Glass: só em elementos flutuantes (sidebar, modais, avisos) */
+/* Vidro líquido. O desfoque fica só no que flutua sobre conteúdo (menu, barra, janelas):
+   num card, o que há atrás é o fundo em degradê, e backdrop-filter prenderia menus abertos dentro dele. */
 .glass {
   background: var(--glass);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(34px) saturate(150%);
+  -webkit-backdrop-filter: blur(34px) saturate(150%);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-float);
 }
 
-/* Superfície de dados: mais sólida, sem blur */
+/* Superfície de dados: translúcida, deixa o fundo colorir o card */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-
-/* ===== Tema claro ===== */
-[data-theme="light"] {
-  --bg: #eef1f8; --surface: #ffffff; --surface-2: #e4e9f4;
-  --text: #151a2b; --muted: #5c6580; --line: rgba(15, 23, 42, 0.1);
-  --accent: #1a73d9; --pos: #17915f; --neg: #d9444a; --warn: #a96a00;
-  --glass: rgba(255, 255, 255, 0.72); --card: rgba(255, 255, 255, 0.72); --drawer: rgba(255, 255, 255, 0.94); --hi: rgba(255, 255, 255, 0.9); --sheet: rgba(255, 255, 255, 0.98);
-  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 60px -28px rgba(30, 45, 90, 0.35);
-  color-scheme: light;
-}
-[data-theme="light"] body {
-  background:
-    radial-gradient(1000px 650px at 0% 0%, rgba(120, 150, 230, 0.35), transparent 60%),
-    radial-gradient(900px 600px at 100% 100%, rgba(150, 190, 240, 0.4), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
-}
-[data-theme="light"] :is(.bg-white\/5, .bg-white\/10, .bg-white\/12, .bg-white\/15, .bg-white\/20) { background-color: rgba(15, 23, 42, 0.06); }
-[data-theme="light"] :is(.hover\:bg-white\/5:hover, .hover\:bg-white\/10:hover, .hover\:bg-white\/15:hover, .hover\:bg-white\/20:hover) { background-color: rgba(15, 23, 42, 0.11); }
-[data-theme="light"] .border-white\/10 { border-color: var(--line); }
-[data-theme="light"] .hover\:text-white:hover { color: var(--text); }
-[data-theme="light"] .text-\[\#0b1020\] { color: #fff; }
-
-/* ===== Visual v2 ===== */
-.card { border-radius: 22px; box-shadow: inset 0 1px 0 var(--hi); }
 .hero {
-  border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(69, 174, 255, 0.1), rgba(255, 255, 255, 0.03) 65%);
-  box-shadow: inset 0 1px 0 var(--hi);
+  border: 1px solid var(--hero-line);
+  background: linear-gradient(var(--hero), var(--hero)), var(--card); /* tom chapado sobre o card */
+  box-shadow: var(--shadow-card);
 }
 .sheet {
   background: var(--sheet);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-float);
 }
 .btn-glow {
   background: var(--accent);
-  color: #06101f;
+  color: var(--accent-ink);
   font-weight: 600;
   border-radius: 9999px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s, filter 0.15s;
 }
 .btn-glow:hover { filter: brightness(1.08); }
 .btn-glow:active { transform: scale(0.96); }
 .btn-glow:disabled { opacity: 0.6; }
-[data-theme="light"] .btn-glow { color: #fff; }
-[data-theme="light"] .hero { background: linear-gradient(160deg, rgba(26, 115, 217, 0.12), rgba(255, 255, 255, 0.7) 60%); }
+
+/* Marcador da opção ativa nas abas */
+.pill-on { background: var(--pill); box-shadow: var(--pill-shadow); }
+
+/* Selo de categoria: a cor vem em --c; no claro o texto escurece para ter contraste */
+.cat-badge { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+[data-theme="light"] .cat-badge { color: color-mix(in srgb, var(--c) 48%, #0b1020); background: color-mix(in srgb, var(--c) 30%, transparent); }
+:root:not([data-theme="light"]) .cat-badge { color: color-mix(in srgb, var(--c) 62%, #ffffff); background: color-mix(in srgb, var(--c) 28%, transparent); }
+
+/* ===== Telas de entrada (login, nova senha, cadastro inicial) ===== */
+.auth-bg { position: relative; isolation: isolate; overflow: hidden; }
+.auth-bg::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(38% 34% at 50% 30%, var(--glow-1), transparent 70%),
+    radial-gradient(30% 30% at 68% 66%, var(--glow-2), transparent 70%);
+  animation: auth-drift 18s ease-in-out infinite alternate;
+}
+@keyframes auth-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Tema claro: utilitários "white/x" do Tailwind viram tons de azul-escuro */
+[data-theme="light"] :is(.bg-white\/5, .bg-white\/10, .bg-white\/15, .bg-white\/20) { background-color: rgba(28, 52, 110, 0.065); }
+[data-theme="light"] .bg-white\/30 { background-color: rgba(28, 52, 110, 0.26); }
+[data-theme="light"] :is(.hover\:bg-white\/5:hover, .hover\:bg-white\/10:hover, .hover\:bg-white\/15:hover, .hover\:bg-white\/20:hover, .hover\:bg-white\/\[0\.07\]:hover) { background-color: rgba(28, 52, 110, 0.11); }
+[data-theme="light"] .border-white\/10 { border-color: var(--line); }
+[data-theme="light"] .hover\:text-white:hover { color: var(--text); }
 
 /* ===== Tokens de interação e utilitários ===== */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* ===== Troca de tema suave ===== */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); mix-blend-mode: normal; }
+/* ===== Troca de tema (ver lib/themeTransition.ts) ===== */
+.theme-reveal::view-transition-old(root), .theme-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
   transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important;
 }

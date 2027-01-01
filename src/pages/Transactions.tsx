@@ -72,7 +72,7 @@ export default function Transactions() {
         <div className="relative shrink-0">
           <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/5 px-4 py-2 text-sm font-medium transition hover:bg-white/10">
             <SlidersHorizontal size={16} />Filtros
-            {active > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-semibold text-[#0b1020]">{active}</span>}
+            {active > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-semibold text-[var(--accent-ink)]">{active}</span>}
           </button>
           <AnimatePresence>
             {open && (

@@ -57,7 +57,7 @@ export default function Budgets() {
                     ) : <button onClick={() => setConfirm(c)} aria-label={`Excluir orçamento ${c}`} className="ml-1 rounded-lg p-1.5 text-[var(--muted)] hover:bg-white/10 hover:text-white"><Trash2 size={15} /></button>}
                   </div>
                 </div>
-                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" initial={false} animate={{ width: `${Math.min(spent / lim, 1) * 100}%`, backgroundColor: over ? "#ff8a8a" : CATS[c] }} transition={{ duration: 0.7, ease: EASE }} /></div>
+                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" style={{ backgroundColor: over ? "var(--neg)" : CATS[c] }} initial={false} animate={{ width: `${Math.min(spent / lim, 1) * 100}%` }} transition={{ duration: 0.7, ease: EASE }} /></div>
                 <p className="mt-2 text-xs text-[var(--muted)]">{brl(spent)} gastos · {over ? `passou ${brl(spent - lim)}` : `restam ${brl(lim - spent)}`}</p>
               </motion.div>
             );

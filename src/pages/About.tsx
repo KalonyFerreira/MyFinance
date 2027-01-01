@@ -27,7 +27,7 @@ export default function About() {
 
       <div className="space-y-4 lg:col-span-3">
         <motion.section {...rise(1)} className="card flex items-center gap-5 p-6">
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#45aeff]/30 to-[#3ddc97]/20 text-xl font-semibold">KF</div>
+          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-white/10 text-xl font-semibold">KF</div>
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-widest text-[var(--muted)]">Desenvolvido por</p>
             <h3 className="mt-0.5 text-xl font-semibold">Kalony Ferreira</h3>

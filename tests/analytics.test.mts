@@ -25,8 +25,11 @@ const dez = all.filter((t) => inRange(t.date, { start: "2026-12-01", end: "2026-
 eq(sumIn(dez, "out"), 150, "dezembro: lançamento (50) + 1ª parcela do cartão (100)");
 eq(byCategory(all, "out"), { Mercado: 150, Lazer: 300 }, "categorias somam cada valor uma vez");
 const series = balanceSeries(all, [pay], { start: "2026-11-01", end: "2027-03-31" }, "2026-12-20");
-eq(series.map((s) => s.value), [900, 750], "saldo: ignora compras no cartão, desconta o pagamento da fatura e para em hoje");
-eq(series[1].value, cashBalance(all.filter((t) => t.src !== "card"), [pay], "2026-12-31"), "série e saldo principal usam a mesma regra");
+const at = (d: string) => series.find((s) => s.date === d)?.value;
+eq([at("2026-11-30"), at("2026-12-20")], [900, 750], "saldo: ignora compras no cartão, desconta o pagamento da fatura e para em hoje");
+eq([series.length, series[0].date, series[series.length - 1].date], [50, "2026-11-01", "2026-12-20"], "um ponto por dia, do início do período até hoje");
+eq([at("2026-11-09"), at("2026-11-10"), at("2026-12-11"), at("2026-12-12")], [1000, 900, 850, 750], "o saldo muda exatamente no dia do lançamento e do pagamento");
+eq(series[series.length - 1].value, cashBalance(all.filter((t) => t.src !== "card"), [pay], "2026-12-31"), "série e saldo principal usam a mesma regra");
 eq(balanceSeries(all, [], { start: "2027-02-01", end: "2027-03-01" }, "2026-12-20"), [], "período totalmente futuro não inventa saldo");
 console.log(fail ? `\n${fail} teste(s) falharam` : "\nTodos os testes passaram");
 process.exit(fail ? 1 : 0);

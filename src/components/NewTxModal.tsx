@@ -40,7 +40,7 @@ export function NewTxModal() {
                 <Select value={form.cat} options={form.type === "out" ? outCats : INC} onChange={(c) => setForm({ ...form, cat: c })} />
               </motion.div>
               <AnimatePresence>{err && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-3 text-sm text-[var(--neg)]">{err}</motion.p>}</AnimatePresence>
-              <button className="mt-4 w-full rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[#0b1020] transition hover:brightness-110 active:scale-95">Salvar transação</button>
+              <button className="mt-4 w-full rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[var(--accent-ink)] transition hover:brightness-110 active:scale-95">Salvar transação</button>
             </motion.form>
           </motion.div>
         )}

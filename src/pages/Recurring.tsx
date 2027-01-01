@@ -48,7 +48,7 @@ export default function Recurring() {
               <DateField label="Início" value={f.start} onChange={(v) => setF({ ...f, start: v })} />
               <DateField label="Término (opcional)" value={f.end} onChange={(v) => setF({ ...f, end: v })} />
               {err && <p className="text-sm text-[var(--neg)] md:col-span-2">{err}</p>}
-              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[#0b1020] transition active:scale-95 md:col-span-2">Criar recorrência</button>
+              <button className="rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition active:scale-95 md:col-span-2">Criar recorrência</button>
             </div>
           </motion.form>
         )}

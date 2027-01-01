@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { EASE } from "../../lib/constants";
 
 export const Check = () => (
-  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="#6fd6a5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="var(--pos)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.1, ease: EASE }} />
   </svg>
 );

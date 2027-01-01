@@ -1,12 +1,13 @@
 import { useState } from "react";
 import logoMark from "../assets/logo-mark.png";
 import { AnimatePresence, motion } from "framer-motion";
-import { EASE, GOALS, ROUTINES, SPENDS } from "../lib/constants";
+import { EASE, ROUTINES, SPENDS } from "../lib/constants";
+import { OBJECTIVES, objectivesPatch, readObjectives } from "../lib/objectives";
 import { useAuth } from "../lib/auth-context";
 import { supabase } from "../lib/supabase";
 import { FIELD } from "../components/ui/styles";
 import { DateField } from "../components/ui/DateField";
-import { Choice } from "../components/ui/Choice";
+import { Choice, MultiChoice } from "../components/ui/Choice";
 import { LEGAL_VERSION } from "../lib/legal";
 
 const maskPhone = (s: string) => {
@@ -19,7 +20,7 @@ export default function Onboarding() {
   const { user } = useAuth();
   const m = (user?.user_metadata ?? {}) as Record<string, string | undefined>;
   const [step, setStep] = useState(0);
-  const [f, setF] = useState({ name: m.full_name ?? "", birth: m.birth ?? "", phone: m.phone ?? "", goal: m.goal ?? "", routine: m.routine ?? "", spend: m.spend ?? "" });
+  const [f, setF] = useState({ name: m.full_name ?? "", birth: m.birth ?? "", phone: m.phone ?? "", objectives: readObjectives(user?.user_metadata), routine: m.routine ?? "", spend: m.spend ?? "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [agree, setAgree] = useState(false);
@@ -37,13 +38,13 @@ export default function Onboarding() {
   };
   const finish = async () => {
     setBusy(true); setErr("");
-    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, goal: f.goal, routine: f.routine, spend: f.spend, onboarded: true, ...(hasConsent ? {} : { consent: { version: LEGAL_VERSION, at: new Date().toISOString() } }) } });
+    const { error } = await supabase.auth.updateUser({ data: { full_name: f.name.trim(), birth: f.birth, phone: f.phone, ...objectivesPatch(f.objectives), routine: f.routine, spend: f.spend, onboarded: true, ...(hasConsent ? {} : { consent: { version: LEGAL_VERSION, at: new Date().toISOString() } }) } });
     setBusy(false);
     if (error) setErr("Não foi possível salvar. Tente de novo.");
   };
 
   return (
-    <div className="grid min-h-dvh place-items-center p-4">
+    <div className="auth-bg grid min-h-dvh place-items-center p-4">
       <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.45, ease: EASE }} className="sheet w-full max-w-md space-y-5 rounded-3xl p-7">
         <div className="flex items-center gap-3">
           <img src={logoMark} alt="" className="h-12 w-12 object-contain" />
@@ -68,7 +69,7 @@ export default function Onboarding() {
               </>
             ) : (
               <>
-                <Choice label="Objetivo principal" options={GOALS} value={f.goal} onChange={(v) => setF({ ...f, goal: v })} />
+                <MultiChoice label="Objetivos financeiros" options={OBJECTIVES} value={f.objectives} onChange={(objectives) => setF({ ...f, objectives })} />
                 <Choice label="Rotina de acompanhamento" options={ROUTINES} value={f.routine} onChange={(v) => setF({ ...f, routine: v })} />
                 <Choice label="Meio principal de gastos" options={SPENDS} value={f.spend} onChange={(v) => setF({ ...f, spend: v })} />
                 <p className="text-xs text-[var(--muted)]">Tudo opcional. Usamos suas respostas só para destacar o que importa para você.</p>
@@ -80,7 +81,7 @@ export default function Onboarding() {
         {err && <p className="text-sm text-[var(--neg)]">{err}</p>}
         <div className="flex gap-3">
           {step === 1 && <button onClick={() => setStep(0)} className="rounded-xl bg-white/10 px-5 py-2.5 text-sm font-medium transition hover:bg-white/15 active:scale-95">Voltar</button>}
-          <button disabled={busy} onClick={step === 0 ? next : finish} className="flex-1 rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[#0b1020] transition hover:brightness-110 active:scale-95 disabled:opacity-60">{step === 0 ? "Continuar" : busy ? "Salvando..." : "Concluir e entrar"}</button>
+          <button disabled={busy} onClick={step === 0 ? next : finish} className="flex-1 rounded-xl bg-[var(--accent)] py-2.5 font-semibold text-[var(--accent-ink)] transition hover:brightness-110 active:scale-95 disabled:opacity-60">{step === 0 ? "Continuar" : busy ? "Salvando..." : "Concluir e entrar"}</button>
         </div>
       </motion.div>
     </div>

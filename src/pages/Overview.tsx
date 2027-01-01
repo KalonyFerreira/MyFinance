@@ -28,9 +28,9 @@ export default function Overview() {
   const dueInvoices = invoices.filter((i) => i.remaining > 0 && i.due <= in10);
   const shortcuts: [string, typeof FileText, string][] = [["Extrato", FileText, "/transacoes"], ["Pagamentos", CreditCard, "/pagamentos"]];
   const stat = (label: string, Icon: typeof TrendingUp, tone: string, value: number, d: string) => (
-    <div className="card flex flex-col justify-between p-4 lg:p-5">
+    <div className={`card flex flex-col justify-between p-4 lg:p-5`}>
       <p className="flex items-center gap-2 text-sm text-[var(--muted)]"><Icon size={16} className={tone} />{label}</p>
-      <div><p className={`mt-3 text-xl font-semibold lg:text-3xl ${tone}`}><Money value={value} /></p>{d && <p className="mt-1 text-xs text-[var(--muted)]">{d}</p>}</div>
+      <div><p className={`mt-3 text-xl font-semibold lg:text-2xl xl:text-3xl ${tone}`}><Money value={value} /></p>{d && <p className="mt-1 text-xs text-[var(--muted)]">{d}</p>}</div>
     </div>
   );
 

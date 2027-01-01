@@ -2,7 +2,8 @@ import { useState } from "react";
 import { isAdmin, useAuth } from "../lib/auth-context";
 import { useFinance } from "../lib/finance-context";
 import { supabase } from "../lib/supabase";
-import { applyTheme, getTheme } from "../lib/theme";
+import { getTheme } from "../lib/theme";
+import { chooseTheme } from "../lib/useTheme";
 import type { Theme } from "../lib/theme";
 import { FIELD } from "../components/ui/styles";
 import { Pills } from "../components/ui/Pills";
@@ -22,7 +23,7 @@ export default function Settings() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
 
-  const choose = (t: Theme) => { setTheme(t); applyTheme(t, true); supabase.auth.updateUser({ data: { theme: t } }); };
+  const choose = (t: Theme) => { setTheme(t); chooseTheme(t); };
   const backup = () => {
     const data = { exportadoEm: new Date().toISOString(), transacoes: fin.all, orcamentos: fin.budgets, metas: fin.goals, agendados: fin.scheduled, cartoes: fin.cards, comprasCartao: fin.purchases, pagamentosFatura: fin.payments, recorrencias: fin.recurring };
     const a = document.createElement("a");

@@ -6,7 +6,7 @@ import { buildInvoices, canPay, cashBalance, chargesFrom, makeInstallments, proj
 import { FinanceCtx } from "./finance-context";
 import { LOCAL_SEED_MAX_ID } from "../data/seed";
 import { supabase } from "./supabase";
-import { CATS, OUT, PALETTE } from "./constants";
+import { CATS, OUT, PALETTE, themedColor } from "./constants";
 import { occurrences } from "./recurrence";
 import { uid } from "./uid";
 
@@ -106,7 +106,7 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
           await supabase.auth.updateUser({ data: { budgets_seeded: true } });
         }
       }
-      rows.forEach((r) => { if (r.color && !CATS[r.category]) CATS[r.category] = r.color; });
+      rows.forEach((r) => { if (r.color && !CATS[r.category]) CATS[r.category] = themedColor(r.color); });
       setSaved(Object.fromEntries(rows.map((r) => [r.category, Number(r.monthly_limit)])));
       const cs = (c.data ?? []) as CRow[];
       setGoals(((g.data ?? []) as GRow[]).map((r) => ({ id: r.id, name: r.name, target: Number(r.target), deadline: r.deadline,
@@ -310,8 +310,8 @@ export function FinanceProvider({ children, userId }: { children: ReactNode; use
   const addBudget = (name: string, limit: number) => {
     if (Object.keys(saved).some((c) => c.toLowerCase() === name.toLowerCase())) return false;
     const taken = Object.values(CATS);
-    const color = CATS[name] ? null : PALETTE.find((c) => !taken.includes(c)) ?? "#a3a9c2";
-    if (color) CATS[name] = color;
+    const color = CATS[name] ? null : PALETTE.find((c) => !taken.includes(themedColor(c))) ?? "#a3a9c2";
+    if (color) CATS[name] = themedColor(color);
     setSaved((b) => ({ ...b, [name]: limit }));
     supabase.from("budgets").insert({ user_id: userId, category: name, monthly_limit: limit, color }).then(({ error }) => {
       if (error) { setSaved((b) => { const n = { ...b }; delete n[name]; return n; }); notify("Não foi possível criar o orçamento."); }
