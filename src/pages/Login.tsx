@@ -17,9 +17,9 @@ const AppleIcon = () => <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden
 
 type Mode = "in" | "up" | "reset";
 const COPY: Record<Mode, [string, string, string]> = {
-  in: ["Entrar", "Acesse sua conta para ver seu saldo e seus próximos pagamentos.", "Entrar"],
-  up: ["Criar conta", "Leva menos de um minuto.", "Criar conta"],
-  reset: ["Recuperar acesso", "Informe seu e-mail. Se houver uma conta, enviaremos um link para criar uma nova senha.", "Enviar link"],
+  in: ["Entrar", "", "Entrar"],
+  up: ["Criar conta", "", "Criar conta"],
+  reset: ["Recuperar acesso", "Enviaremos um link para o seu e-mail.", "Enviar link"],
 };
 const SOCIAL: { id: Provider; label: string; icon: React.ReactNode }[] = [{ id: "google", label: "Google", icon: <GoogleIcon /> }, { id: "apple", label: "Apple", icon: <AppleIcon /> }];
 
@@ -68,13 +68,12 @@ export default function Login() {
         <header className="mb-6 text-center">
           <div className="flex items-center justify-center gap-3"><Logo size={44} /></div>
           <h1 className="mt-4 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">Saiba quanto sobra antes de gastar.</h1>
-          <p className="mx-auto mt-2 max-w-sm text-balance text-sm leading-relaxed text-[var(--muted)]">Seu saldo de hoje, o que ainda vai entrar e sair e as faturas do cartão, em um só lugar.</p>
         </header>
 
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }} className="sheet w-full space-y-5 rounded-3xl p-6 sm:p-8">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">{COPY[mode][0]}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{COPY[mode][1]}</p>
+            {COPY[mode][1] && <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{COPY[mode][1]}</p>}
           </div>
 
           {mode !== "reset" && social.length > 0 && (
@@ -92,7 +91,7 @@ export default function Login() {
           {mode !== "reset" && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-sm"><label htmlFor="pw">Senha</label>{mode === "in" && <button type="button" onClick={() => go("reset")} className={`text-xs ${link}`}>Esqueci a senha</button>}</div>
-              <PasswordField id="pw" autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder={mode === "up" ? "Mínimo de 8 caracteres, com letra e número" : "Sua senha"} value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <PasswordField id="pw" autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder={mode === "up" ? "8 ou mais, com letra e número" : "Sua senha"} value={password} onChange={(e) => setPassword(e.target.value)} required />
               {mode === "up" && <Strength value={password} />}
             </div>
           )}
@@ -116,7 +115,6 @@ export default function Login() {
       </main>
 
       <footer className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
-        <span>Projeto independente de Kalony Ferreira</span>
         <Link to="/termos" className="hover:underline">Termos de Uso</Link>
         <Link to="/privacidade" className="hover:underline">Privacidade</Link>
       </footer>
