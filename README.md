@@ -37,26 +37,26 @@
 
 ## Demonstração
 
-As prévias abaixo não têm som. Clique em uma delas para abrir o vídeo completo.
+As prévias abaixo não têm som. Clique em uma delas para assistir ao vídeo completo, com som, no YouTube.
 
 ### O sistema completo
 
 <p align="center">
-  <a href="docs/videos/overview.mp4"><img src="docs/videos/overview.webp" alt="Prévia do overview: início, cartões, relatórios e troca de tema no computador e no celular" width="100%" /></a>
+  <a href="https://youtu.be/cBWsdJJg7E4"><img src="docs/videos/overview.webp" alt="Prévia do overview: início, cartões, relatórios e troca de tema no computador e no celular" width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/videos/overview.mp4"><b>▶ Assistir ao overview com som</b></a> · 1 min
+  <a href="https://youtu.be/cBWsdJJg7E4"><b>▶ Assistir ao overview no YouTube</b></a> · 1 min
 </p>
 
 ### Um dia de uso
 
 <p align="center">
-  <a href="docs/videos/dia-a-dia.mp4"><img src="docs/videos/dia-a-dia.webp" alt="Prévia do uso no dia a dia: pagar uma conta, registrar uma compra e consultar o saldo" width="100%" /></a>
+  <a href="https://youtu.be/VhH8K0xN2AI"><img src="docs/videos/dia-a-dia.webp" alt="Prévia do uso no dia a dia: pagar uma conta, registrar uma compra e consultar o saldo" width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/videos/dia-a-dia.mp4"><b>▶ Assistir ao dia a dia com som</b></a> · 45 s
+  <a href="https://youtu.be/VhH8K0xN2AI"><b>▶ Assistir ao dia a dia no YouTube</b></a> · 45 s
 </p>
 
 <sub>Gravado com as telas reais do aplicativo e dados fictícios.</sub>
