@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { EASE } from "../lib/constants";
 import { OAUTH } from "../lib/config";
+import { REPO_URL } from "../lib/links";
 import { passwordIssues } from "../lib/password";
 import { useAuth } from "../lib/auth-context";
 import type { Provider } from "../lib/auth-context";
@@ -117,6 +118,7 @@ export default function Login() {
       <footer className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
         <Link to="/termos" className="hover:underline">Termos de Uso</Link>
         <Link to="/privacidade" className="hover:underline">Privacidade</Link>
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">Direitos reservados © Kalony Ferreira</a>
       </footer>
     </div>
   );

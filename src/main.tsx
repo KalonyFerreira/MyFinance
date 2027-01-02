@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
+import "./lib/install";
 import App from "./App";
 import { applyTheme, getTheme } from "./lib/theme";
 import { AuthProvider } from "./lib/AuthProvider";

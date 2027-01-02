@@ -5,6 +5,7 @@ import { supabase } from "../lib/supabase";
 import { getTheme } from "../lib/theme";
 import { chooseTheme } from "../lib/useTheme";
 import type { Theme } from "../lib/theme";
+import { InstallApp } from "../components/InstallApp";
 import { FIELD } from "../components/ui/styles";
 import { Pills } from "../components/ui/Pills";
 import { Link } from "react-router-dom";
@@ -52,6 +53,11 @@ export default function Settings() {
       <div className="card space-y-4 p-5">
         <p className="text-sm text-[var(--muted)]">Aparência</p>
         <div className={row}><div><p className="text-sm font-medium">Tema</p><p className="text-xs text-[var(--muted)]">Escuro, claro ou o mesmo do seu aparelho. Fica salvo na sua conta.</p></div><Pills items={THEMES} value={theme} onChange={choose} id="theme" /></div>
+      </div>
+
+      <div className="card space-y-4 p-5">
+        <p className="text-sm text-[var(--muted)]">Aplicativo</p>
+        <div className={row}><div><p className="text-sm font-medium">Instalar o MyFinance</p><p className="text-xs text-[var(--muted)]">Abre em tela cheia, direto pelo ícone, sem a barra do navegador.</p></div><InstallApp /></div>
       </div>
 
       <div className="card space-y-4 p-5">

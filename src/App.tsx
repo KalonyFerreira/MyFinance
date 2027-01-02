@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { applyTheme } from "./lib/theme";
 import type { Theme } from "./lib/theme";
@@ -25,6 +25,7 @@ const REDIRECTS: [string, string][] = [["contas", "/"], ["agenda", "/pagamentos"
 export default function App() {
   const { user, loading, recovering } = useAuth();
   const { pathname } = useLocation();
+  const [offering, setOffering] = useState(false); // mantém o cadastro aberto na etapa de instalar o app
   const savedTheme = user?.user_metadata?.theme as Theme | undefined;
   useEffect(() => { if (savedTheme) applyTheme(savedTheme); }, [savedTheme]);
   if (pathname === "/privacidade" || pathname === "/termos") return <Legal kind={pathname.slice(1) as "privacidade" | "termos"} />;
@@ -37,7 +38,7 @@ export default function App() {
   if (loading) return <div className="grid min-h-dvh place-items-center"><div className="flex animate-pulse items-center gap-3"><Logo size={48} /></div></div>;
   if (recovering) return <NewPassword />;
   if (!user) return <Login />;
-  if (!user.user_metadata?.onboarded) return <Onboarding />;
+  if (!user.user_metadata?.onboarded || offering) return <Onboarding onOffer={setOffering} />;
   return (
     <FinanceProvider key={user.id} userId={user.id}>
       <Routes>
